@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>개인정보 처리방침</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE formal document, plain and calm
+   IDEA a printed policy notice from the firm, same letterhead as the homepage
+   PICTURE none: the summary table at the top is the picture
+   COLOUR white page, night header bar, brand blue for headings, gold only on the header rule
+   TYPE Noto Sans KR 800 titles + Noto Sans KR body
+   LAYOUT one reading column, summary table first, articles below */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #121315);
+        --soft: light-dark(#f3f5f8, #1a1c20);
+        --ink: light-dark(#15171a, #eceef1);
+        --mute: light-dark(#555b66, #a4aab4);
+        --line: light-dark(#dfe3ea, #2b2f36);
+        --blue: light-dark(#0b47a1, #7aa6f2);
+        --gold: #e8a91c;
+        --warn: light-dark(#fff4dc, #2b2414);
+        --warnink: light-dark(#6b4700, #f1cf86);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.75 "Noto Sans KR",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+        word-break: keep-all;
+      }
+      a {
+        color: var(--blue);
+      }
+      header {
+        background: #1b1b1b;
+        color: #fff;
+        border-bottom: 3px solid var(--gold);
+      }
+      .bar {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 14px max(5vw, 16px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .bar b {
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .bar a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        padding: 10px 0;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px max(5vw, 16px) 72px;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 40px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      .intro {
+        color: var(--mute);
+        margin: 14px 0 0;
+      }
+      .draft {
+        background: var(--warn);
+        color: var(--warnink);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin: 28px 0 0;
+        font-size: 15px;
+      }
+      .draft b {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+      .draft ol {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--blue);
+        margin: 44px 0 10px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 8px 0;
+      }
+      ul,
+      ol {
+        margin: 8px 0;
+        padding-left: 22px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      .scroll {
+        overflow-x: auto;
+        margin: 12px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        min-width: 560px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--soft);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .sum {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 28px 0 0;
+      }
+      .sum div {
+        background: var(--soft);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .sum b {
+        display: block;
+        color: var(--blue);
+      }
+      .sum span {
+        font-size: 15px;
+      }
+      .meta {
+        color: var(--mute);
+        font-size: 14px;
+        margin-top: 48px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      @media (max-width: 600px) {
+        .sum {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        table {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <b>정수회계사무소</b><a href="index.html">← 홈페이지로</a>
+      </div>
+    </header>
+    <main>
+      <h1>개인정보 처리방침</h1>
+      <p class="intro">
+        정수회계사무소(이하 "사무소")는 「개인정보 보호법」 제30조에 따라
+        정보주체의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여
+        다음과 같이 개인정보 처리방침을 수립·공개합니다.
+      </p>
+
+      <div class="draft">
+        <b>초안입니다. 게시 전에 아래 사항을 확인해 주세요.</b>
+        <ol>
+          <li>
+            사무소가 쓰는 세무·회계 프로그램, 클라우드, 이메일 서비스 가운데
+            고객 정보를 저장하는 곳이 있으면 제6조에 수탁자로 적어야 합니다.
+            해외 서비스라면 국외 이전 사항도 함께 적어야 합니다.
+          </li>
+          <li>
+            상담 문의 메일의 보관 기간(제3조, 초안은 1년)과 개인정보
+            보호책임자(제10조)를 확정해 주세요.
+          </li>
+          <li>게시일을 시행일로 적어 주세요.</li>
+        </ol>
+      </div>
+
+      <div class="sum" aria-label="요약">
+        <div>
+          <b>홈페이지</b
+          ><span>개인정보를 입력받지 않고 쿠키를 쓰지 않습니다.</span>
+        </div>
+        <div>
+          <b>상담</b
+          ><span>전화·이메일로 주신 연락처와 문의 내용만 회신에 씁니다.</span>
+        </div>
+        <div>
+          <b>업무 수행</b
+          ><span
+            >세무·회계 업무에 필요한 범위에서만 처리하고 법정 기간 후
+            파기합니다.</span
+          >
+        </div>
+      </div>
+
+      <h2>제1조 개인정보의 처리 목적</h2>
+      <p>
+        사무소는 다음 목적을 위해서만 개인정보를 처리하며, 목적이 바뀌면
+        「개인정보 보호법」 제18조에 따라 필요한 조치를 합니다.
+      </p>
+      <ol>
+        <li>
+          상담 문의 회신: 전화·이메일로 받은 문의에 대한 답변과 제안서 제공
+        </li>
+        <li>
+          세무·회계 용역 수행: 기장, 결산, 법인세·부가가치세 등 신고, 세무조사
+          대리, 회계 아웃소싱, 자금 관리 및 지급 대행, 자문
+        </li>
+        <li>법령상 의무 이행: 세법에 따른 신고와 장부·증거서류 보존 등</li>
+      </ol>
+
+      <h2>제2조 처리하는 개인정보 항목</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>항목</th>
+              <th>수집 방법</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>상담 문의</td>
+              <td>
+                이름, 회사·기관명, 연락처(전화번호 또는 이메일), 문의 내용
+              </td>
+              <td>정보주체가 보낸 이메일 또는 전화</td>
+            </tr>
+            <tr>
+              <td>용역 계약</td>
+              <td>대표자와 담당자의 이름, 직위, 연락처</td>
+              <td>계약 체결 시 고객사 제공</td>
+            </tr>
+            <tr>
+              <td>용역 수행</td>
+              <td>
+                세무 신고와 회계 처리에 필요한 임직원, 주주, 거래처 정보 등.
+                주민등록번호 등 고유식별정보는 법령에 근거가 있는 경우에만
+                처리합니다.
+              </td>
+              <td>수임 후 고객사가 정해진 방법으로 전달</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        홈페이지는 회원가입, 로그인, 상담 신청서가 없으며 방문자의 개인정보를
+        입력받지 않습니다.
+      </p>
+
+      <h2>제3조 개인정보의 처리 및 보유 기간</h2>
+      <ul>
+        <li>
+          상담 문의: 상담 종료 후 1년. 계약으로 이어지면 아래 용역 기준을
+          따릅니다.
+        </li>
+        <li>
+          용역 계약과 수행 자료: 계약 종료 시까지. 다만 세법에 따라 보존해야
+          하는 장부와 증거서류는 「국세기본법」 제85조의3에 따라 해당 국세의
+          법정신고기한이 지난 날부터 5년(역외거래는 7년) 동안 보존합니다.
+        </li>
+        <li>다른 법령이 더 긴 보존을 정한 경우에는 그 기간을 따릅니다.</li>
+      </ul>
+
+      <h2>제4조 개인정보의 파기 절차 및 방법</h2>
+      <p>
+        보유 기간이 지나거나 처리 목적을 이루면 지체 없이 파기합니다. 전자
+        파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄하거나
+        소각합니다. 법령에 따라 계속 보존해야 하는 정보는 다른 정보와 분리하여
+        보관합니다.
+      </p>
+
+      <h2>제5조 개인정보의 제3자 제공</h2>
+      <p>
+        사무소는 정보주체의 동의가 있거나 법률에 특별한 규정이 있는 경우(예:
+        세법에 따른 과세관청 신고·제출) 외에는 개인정보를 제3자에게 제공하지
+        않습니다.
+      </p>
+
+      <h2>제6조 개인정보 처리의 위탁과 국외 이전</h2>
+      <p>
+        사무소가 개인정보 처리 업무를 외부에 맡기는 경우, 수탁자와 위탁 업무의
+        내용을 이 방침에 공개하고 「개인정보 보호법」 제26조에 따라
+        관리·감독합니다. 개인정보를 국외로 이전하는 경우에는 같은 법 제28조의8에
+        따른 근거와 이전받는 자, 국가, 항목, 시기와 방법, 보유 기간을 이 방침에
+        공개합니다.
+      </p>
+
+      <h2>제7조 정보주체의 권리·의무와 행사 방법</h2>
+      <p>
+        정보주체는 언제든지 개인정보의 열람, 정정·삭제, 처리정지와 동의 철회를
+        요구할 수 있습니다. 아래 제10조의 연락처로 서면, 전화, 이메일로
+        요청하시면 지체 없이 조치합니다. 다만 법령에서 보존을 정한 정보는 삭제를
+        요구할 수 없습니다.
+      </p>
+
+      <h2>제8조 개인정보의 안전성 확보 조치</h2>
+      <ul>
+        <li>관리적 조치: 내부 관리계획 수립, 업무 담당자 최소화와 정기 교육</li>
+        <li>
+          기술적 조치: 접근 권한 관리, 비밀번호와 파일 암호화, 보안 프로그램
+          설치와 갱신, 접속 기록 보관
+        </li>
+        <li>물리적 조치: 서류 보관함 잠금, 사무실 출입 통제</li>
+      </ul>
+
+      <h2>제9조 개인정보 자동 수집 장치의 설치·운영과 거부</h2>
+      <p>
+        사무소 홈페이지는 쿠키 등 이용자 정보를 자동으로 수집하는 장치를
+        설치·운영하지 않습니다. 무료 세무 프로그램은 이용자가 입력한 값을 다음
+        방문 때 다시 보여 주기 위해 이용자 브라우저의 저장소(localStorage)에만
+        보관하며, 이 값은 사무소로 전송되지 않습니다. 브라우저 설정에서 사이트
+        데이터를 삭제하면 지워집니다. 홈페이지 안의 유튜브, 네이버 지도 등 외부
+        사이트 링크를 누르면 해당 사이트의 방침이 적용됩니다.
+      </p>
+
+      <h2>제10조 개인정보 보호책임자</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>성명·직위</th>
+              <th>연락처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>개인정보 보호책임자</td>
+              <td>김정수 대표공인회계사</td>
+              <td>031-911-9751 · cpa@js-accounting.co.kr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>제11조 권익침해 구제 방법</h2>
+      <p>
+        개인정보 침해에 대한 신고나 상담이 필요하시면 아래 기관에 문의하실 수
+        있습니다.
+      </p>
+      <ul>
+        <li>개인정보 침해신고센터: (국번 없이) 118, privacy.kisa.or.kr</li>
+        <li>개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr</li>
+        <li>대검찰청: (국번 없이) 1301, www.spo.go.kr</li>
+        <li>경찰청: (국번 없이) 182, ecrm.police.go.kr</li>
+      </ul>
+
+      <h2>제12조 개인정보 처리방침의 변경</h2>
+      <p>
+        이 방침을 바꾸는 경우 시행 전에 홈페이지에 변경 내용과 시행일을 알리고,
+        이전 방침도 계속 확인할 수 있게 합니다.
+      </p>
+      <p class="meta">
+        시행일: 게시일에 확정 · 정수회계사무소 · 경기도 고양시 일산동구 백마로
+        195 엠시티타워 섹션동 8005호
+      </p>
+    </main>
+  </body>
+</html>

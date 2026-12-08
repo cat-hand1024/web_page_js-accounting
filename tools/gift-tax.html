@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상장주식 증여세 계산기</title>
+<meta name="description" content="배우자와 자녀에게 상장주식을 증여할 때 사람별 증여세를 미리 계산하는 정수회계사무소의 무료 세무 프로그램입니다.">
+<link rel="canonical" href="https://js-accounting.co.kr/tools/gift-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정수회계사무소">
+<meta property="og:title" content="상장주식 증여세 계산기 · 정수회계사무소 무료 세무 프로그램">
+<meta property="og:description" content="배우자·자녀 주식 증여 전에 사람별 증여세를 미리 확인하세요. 입력값은 내 브라우저에만 저장됩니다.">
+<meta property="og:url" content="https://js-accounting.co.kr/tools/gift-tax.html">
+<meta property="og:image" content="https://js-accounting.co.kr/assets/og-gift-tax.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the firm's own tool, in the house style of 정수회계사무소 CEO 한 장 요약
+   IDEA the firm's executive summary sheet: dark bronze header, gold-edged takeaway, black/gold table heads
+   PICTURE the live result sheet on the right: family total in the takeaway box, one split bar per person
+   COLOUR warm paper #F8F8F6, white cards, black #0D0C08, gold #C9A227 / deep #96751E, cream #FBF3DE
+   TYPE Noto Serif KR for titles, Noto Sans KR for everything else
+   LAYOUT laptop: inputs panel left (380px), summary sheet right; phone: stacked, slim total bar fixed at bottom */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F8F8F6,#0f0e0b);--card:light-dark(#ffffff,#17150f);--ink:light-dark(#2C2C2A,#ECE8DC);--mut:light-dark(#5F5E5A,#ABA798);--faint:light-dark(#888780,#8a877d);
+ --line:light-dark(#D3D1C7,#2f2b22);--line2:light-dark(#F1EFE8,#221f18);--soft:light-dark(#F8F8F6,#1d1a13);
+ --cream:light-dark(#FBF3DE,#2a2415);--creamb:light-dark(#E8CE8B,#5c4b22);--gold:#C9A227;--goldd:light-dark(#96751E,#D4AF37);--black:#0D0C08;
+ --cob:var(--goldd);--zone:light-dark(#FBF3DE,#211d12);
+ --ded:light-dark(#E8CE8B,#6b5826);--tax:light-dark(#96751E,#D4AF37);--net:light-dark(#F1EFE8,#2a2720);
+ --sh1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--sh2:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.num,td.num,.big,.kp b{font-variant-numeric:tabular-nums}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.nav{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.92),rgba(23,21,15,.92));backdrop-filter:blur(12px);border-bottom:1px solid var(--line);height:60px;padding:0 max(2rem,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-badge{background:#96751E;color:#FBF3DE;font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.logo-t{font-size:14px;font-weight:600;line-height:1.3}
+.logo-s{font-size:12px;color:var(--faint)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.home{font-size:13px;font-weight:600;color:var(--goldd);text-decoration:none;padding:10px 4px;white-space:nowrap}
+.home:hover{text-decoration:underline}
+.nav-badge{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--cream);color:var(--goldd);border:1px solid var(--creamb);font-weight:500;white-space:nowrap}
+
+.hero{background:linear-gradient(160deg,#0D0C08 0%,#1A1710 55%,#262013 100%);color:#fff;padding:3.2rem max(2rem,16px) 2.6rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.12em;color:#E8CE8B;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font:600 clamp(26px,4vw,38px)/1.3 "Noto Serif KR",serif;margin:0 0 12px;text-wrap:balance}
+.hero h1 span{color:#E8CE8B}
+.hero p{font-size:15px;color:rgba(255,255,255,.75);max-width:580px;margin:0 auto 1.8rem;line-height:1.7}
+.steps{display:flex;justify-content:center;max-width:480px;margin:0 auto 1.8rem}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:14px;left:calc(50% + 14px);width:calc(100% - 28px);height:1px;background:rgba(255,255,255,.25)}
+.step b{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.step span{font-size:13px;color:rgba(255,255,255,.72);line-height:1.35}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:0 auto;border:1px solid rgba(232,206,139,.45);border-radius:10px;overflow:hidden;text-align:left}
+.tabs button{padding:11px 18px;min-height:60px;background:transparent;color:#fff;border:0;cursor:pointer;font-family:inherit}
+.tabs button+button{border-left:1px solid rgba(232,206,139,.45)}
+.tabs b{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.tabs span{font-size:13px;color:rgba(255,255,255,.62)}
+.tabs button[aria-selected=true]{background:#E8CE8B;color:#0D0C08}
+.tabs button[aria-selected=true] span{color:#5a4a22}
+
+.main{max-width:1180px;margin:0 auto;padding:2.2rem max(2rem,16px) 4rem;display:grid;grid-template-columns:380px minmax(0,1fr);gap:1.75rem;align-items:start}
+.lp,.rp{display:flex;flex-direction:column;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh1);overflow:hidden}
+.ch{padding:14px 20px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:8px;color:var(--goldd)}
+.ch b{font-size:14px;font-weight:600;color:var(--ink)}
+.ch .cnt{margin-left:auto;font-size:12px;color:var(--faint);font-weight:500}
+.cb{padding:16px 20px}
+.fg{margin-bottom:14px}
+.fg:last-child{margin-bottom:0}
+label.fl,.fl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:15px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 10px;height:42px;outline:none;transition:border-color .15s}
+textarea{height:auto;min-height:96px;padding:9px 10px;line-height:1.5;resize:vertical}
+input.r{text-align:right}
+input:focus,select:focus,textarea:focus{border-color:#B8912A;background:var(--card);box-shadow:0 0 0 3px rgba(201,162,39,.14)}
+input[readonly]{background:var(--cream);color:var(--goldd);font-weight:600}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hint{font-size:13px;color:var(--faint);margin-top:5px;line-height:1.5}
+.hint a{color:var(--goldd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap;transition:all .12s}
+.btn:hover{border-color:var(--faint);background:var(--soft)}
+.btn.pri{background:#96751E;border-color:#96751E;color:#fff}
+.btn.pri:hover{background:#1A1710;border-color:#1A1710}
+.btn.sm{height:34px;padding:0 11px;font-size:13px}
+.btn.x{color:var(--faint)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.run{width:100%;height:46px;font-weight:600;font-size:15px}
+
+.drop{border:2px dashed var(--line);border-radius:8px;padding:1.6rem 1.2rem;text-align:center;background:var(--soft);transition:all .2s}
+.drop.over,.drop:hover{border-color:#B8912A;background:var(--cream)}
+.drop-ic{width:52px;height:52px;border-radius:8px;background:var(--cream);border:1px solid var(--creamb);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--goldd)}
+.drop-ic svg{width:24px;height:24px}
+.drop-t b{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+.drop-t span{font-size:13px;color:var(--faint)}
+.chips{display:flex;gap:6px;justify-content:center;margin:12px 0 14px}
+.chips span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--card);border:1px solid var(--line);color:var(--mut);letter-spacing:.04em}
+.drop-a{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.map{margin-top:12px;padding:12px 14px;border:1px solid var(--creamb);border-radius:8px;background:var(--cream)}
+.map-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.map-h b{font-size:13px;color:light-dark(#1A1710,#ECE8DC);overflow-wrap:anywhere}
+.map-h span{font-size:12.5px;color:var(--goldd)}
+.map-g{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:10px}
+.map-g label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px;font-weight:600}
+.map select{height:38px;background:var(--card)}
+.chk{display:flex;gap:9px;align-items:center;min-height:40px;font-size:14px;cursor:pointer;color:var(--ink)}
+.chk input{width:18px;height:18px;flex:none;accent-color:#96751E}
+.msg{font-size:13px;color:var(--goldd);min-height:0;margin-top:8px}
+.msg:empty{display:none}
+.cpaste{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.cpaste summary{cursor:pointer;font-size:13px;color:var(--mut);min-height:34px;display:flex;align-items:center}
+.cpaste textarea{font:13px/1.5 "Noto Sans KR",monospace;margin-top:6px}
+.cpaste .row{display:flex;flex-direction:column;gap:6px;margin-top:8px;align-items:flex-start}
+.foot{font-size:13px;color:var(--faint);line-height:1.55}
+
+.pc{border:1px solid var(--line2);border-radius:8px;background:var(--soft);padding:12px 14px 14px;margin-bottom:10px}
+.pc-h{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 9px;border-radius:10px;background:var(--cream);color:var(--goldd);font-weight:700;white-space:nowrap;border:1px solid var(--creamb)}
+.pc-b{display:flex;gap:6px;flex-wrap:wrap}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 10px}
+.pg label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.pg input{background:var(--card)}
+.pg .full{grid-column:1/-1}
+.pc-r{font-size:13px;color:var(--mut);line-height:1.5;margin-top:-2px}
+.pc-r b{color:var(--goldd);font-weight:700;white-space:nowrap}
+.more{margin-top:6px}
+.more summary{cursor:pointer;font-size:13px;color:var(--goldd);min-height:32px;display:flex;align-items:center}
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tips li{display:flex;gap:8px;font-size:13px;color:var(--mut);line-height:1.55}
+.tips li svg{color:#B8912A;margin-top:3px;width:14px;height:14px}
+
+.rh{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh1);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rh-l{display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#B8912A;box-shadow:0 0 0 3px rgba(201,162,39,.18);flex:none}
+.rh-t{font-size:14px;font-weight:600}
+.rh-s{font-size:13px;color:var(--faint)}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);overflow:hidden}
+.dh{background:linear-gradient(135deg,#1A1710 0%,#96751E 100%);padding:22px;position:relative;overflow:hidden}
+.dh::after{content:"";position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05)}
+.dh-f{font-size:11px;font-weight:700;letter-spacing:.12em;color:#E8CE8B;text-transform:uppercase;margin-bottom:6px}
+.dh-r{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh-t{font:600 21px/1.3 "Noto Serif KR",serif;color:#fff;margin:0}
+.dh-m{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.dh-d{font-size:12px;color:#E8CE8B;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:4px;white-space:nowrap}
+.dh-b{font-size:11px;font-weight:700;color:#1A1710;background:#E8CE8B;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.ds{padding:16px 22px;border-bottom:1px solid var(--line2)}
+.ds:last-child{border-bottom:0}
+.se{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--goldd);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.se::after{content:"";flex:1;height:1px;background:var(--cream)}
+.take{background:#1A1714;color:#F4EBD9;border-radius:8px;padding:16px 20px;border-left:4px solid var(--gold)}
+.take .se{color:var(--gold);margin-bottom:6px}
+.take .se::after{background:rgba(201,162,39,.25)}
+.big{font-weight:700;font-size:clamp(34px,4.6vw,48px);line-height:1.1;letter-spacing:-.02em;color:#fff;margin:2px 0 6px}
+.take .sub{font-size:14px;color:rgba(244,235,217,.78);line-height:1.55}
+.take .sub:empty{display:none}
+#r-cmp{color:#E8CE8B;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kp{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:var(--soft)}
+.kp b{display:block;font-size:18px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.kp span{font-size:12.5px;color:var(--faint)}
+.bars{display:grid;gap:14px}
+.br-h{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.br-h b{font-weight:600}
+.br-h .sub{font-weight:400;color:var(--faint);font-size:13px}
+.br-h .num{white-space:nowrap;font-weight:700;color:var(--goldd)}
+.track{display:flex;height:20px;border-radius:3px;overflow:hidden;background:transparent}
+.track i{display:block;height:100%}
+.s-ded{background:var(--ded)}.s-tax{background:var(--tax)}.s-net{background:var(--net)}
+.br-f{font-size:13px;color:var(--faint);margin-top:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl th{background:#0D0C08;color:#C9A227;font-size:12px;font-weight:600;letter-spacing:.03em;text-align:right;padding:8px 12px;border-bottom:1.5px solid #C9A227;white-space:nowrap}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;color:var(--ink)}
+.tbl td:first-child{text-align:left;white-space:nowrap;color:var(--mut)}
+.tbl th:first-child,.tbl td:first-child{position:sticky;left:0;z-index:1}
+.tbl td:first-child{background:var(--card)}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+.tbl tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+.tbl tr.tot td{font-weight:700;color:var(--goldd);background:var(--cream)!important}
+.tbl tr.tot td:first-child{color:var(--ink)}
+.sens td.cur{color:var(--goldd);font-weight:700}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tl div{border-top:3px solid var(--creamb);padding:9px 10px 0 0}
+.tl div.on{border-top-color:#96751E}
+.tl b{display:block;font-size:15px;font-weight:700;white-space:nowrap}
+.tl span{font-size:12.5px;color:var(--faint)}
+.rules{background:var(--cream);border:1px solid var(--creamb);border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.75}
+.rules p{margin:0 0 8px}
+.rules p:last-child{margin:0}
+.rules b{font-weight:700}
+.disc{font-size:12px;color:var(--faint);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-style:italic}
+
+.ch-h{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.lead{margin:0;color:var(--faint);font-size:13px}
+.cstat{display:flex;gap:10px 22px;flex-wrap:wrap}
+.cstat b{display:block;font-size:20px;font-weight:700;color:var(--goldd);white-space:nowrap;line-height:1.2}
+.cstat span{font-size:12.5px;color:var(--faint)}
+.fig{position:relative;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cfig{background:var(--zone);border-radius:8px}
+.cfig text{font:12.5px "Noto Sans KR",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--zone);stroke-width:4px}
+.mon{margin-top:18px}
+.mon h3{font-size:14px;font-weight:600;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.mon h3 span{font-size:12.5px;color:var(--faint);font-weight:400}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:7px}
+.day{display:block;border:1px solid var(--line);border-radius:6px;padding:5px 7px 7px;background:var(--card)}
+.day span{display:block;font-size:12.5px;color:var(--faint);white-space:nowrap}
+.day input{height:34px;padding:0 7px;font-size:14px}
+.day.fut{background:var(--soft)}
+.day.gift{border-color:#B8912A;box-shadow:inset 0 0 0 1px #B8912A}
+.day.gift span{color:var(--goldd);font-weight:700}
+.day input::placeholder{color:var(--faint);opacity:.8}
+[data-mode=scen] .rep-only{display:none!important}
+
+.footer{text-align:center;padding:2rem 16px;font-size:13px;color:var(--faint);border-top:1px solid var(--line);background:var(--card)}
+.footer strong{color:var(--goldd)}
+.mobbar{display:none}
+@media(max-width:1024px){.main{grid-template-columns:minmax(0,1fr);padding-top:1.5rem}.logo-s{display:none}
+.mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#0D0C08;color:#F4EBD9;border-top:2px solid #C9A227;padding:10px 16px;justify-content:space-between;align-items:center;font-size:14px;gap:10px}
+.mobbar b{font-size:19px;color:#E8CE8B;white-space:nowrap}body{padding-bottom:56px}}
+@media(max-width:600px){.nav-badge{display:none}.logo-badge{display:none}.hero{padding-top:2.2rem}.tabs button{padding:10px 12px}.tabs span{display:none}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.tbl{font-size:12.5px}.tbl th,.tbl td{padding:6px 7px}.dh-r{flex-direction:column}.dh-m{align-items:flex-start;flex-direction:row}.ds{padding:14px 16px}.cb{padding:14px 16px}}
+@media(hover:none) and (pointer:coarse){input,select,textarea{font-size:16px}.btn{min-height:42px}.btn.sm{min-height:38px}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .35s ease}}
+</style>
+</head>
+<body data-mode="scen">
+
+<nav class="nav">
+ <div class="logo">
+  <span class="logo-badge">정수회계사무소 세무이야기</span>
+  <div><div class="logo-t">상장주식 증여세 계산기</div><div class="logo-s">배우자·자녀 주식 증여 · 시나리오와 신고용</div></div>
+ </div>
+ <span class="nav-r"><span class="nav-badge">2026년 11월 현행 세법</span><a class="home" href="../index.html">정수회계사무소 홈</a></span>
+</nav>
+
+<header class="hero">
+ <div class="eyebrow">Listed Shares Gift Tax Simulator</div>
+ <h1>주식을 나눠 주기 전에,<br><span>증여세부터</span> 확인하세요</h1>
+ <p>상장사 주주가 배우자와 자녀에게 주식을 증여할 때 사람별 증여세를 계산합니다. 예상 종가로 미리 판단하고, 실제 종가 엑셀로 신고액을 확정합니다.</p>
+ <div class="steps">
+  <div class="step"><b>1</b><span>방식<br>선택</span></div>
+  <div class="step"><b>2</b><span>종가<br>입력</span></div>
+  <div class="step"><b>3</b><span>주식 수<br>배분</span></div>
+  <div class="step"><b>4</b><span>세액<br>확인</span></div>
+ </div>
+ <div class="tabs" role="tablist" aria-label="계산 방식">
+  <button role="tab" id="m-scen" type="button"><b>시나리오</b><span>예상 종가와 주식 수로 미리 판단</span></button>
+  <button role="tab" id="m-rep" type="button"><b>신고용</b><span>실제 일별 종가 엑셀로 확정 계산</span></button>
+ </div>
+</header>
+
+<div class="main">
+ <div class="lp">
+  <div class="card">
+   <div class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></svg><b>종목 정보</b></div>
+   <div class="cb">
+    <div class="fg"><label class="fl" for="s-name">종목명</label><input id="s-name" type="text"></div>
+    <div class="fg"><label class="fl" for="s-price" id="s-price-l">예상 평균 종가 (1주)</label><input id="s-price" class="r" inputmode="decimal" type="text"><div class="hint" id="s-price-k"></div></div>
+    <div class="fg"><label class="fl" for="s-date">증여일</label><input id="s-date" type="date"></div>
+    <div class="fg"><label class="fl" for="s-corp">회사 구분 (최대주주 할증)</label>
+     <select id="s-corp">
+      <option value="sme">중소기업 · 할증 없음</option>
+      <option value="mid">중견기업 할증 제외 대상 · 할증 없음</option>
+      <option value="big">그 외 기업의 최대주주 · 20% 할증</option>
+      <option value="none">최대주주 아님 · 할증 없음</option>
+     </select><div class="hint" id="s-unit"></div></div>
+    <p class="hint" id="m-note"></p>
+   </div>
+  </div>
+
+  <div class="card rep-only" id="closes">
+   <div class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 15v4h14v-4"/></svg><b>종가 엑셀 업로드</b></div>
+   <div class="cb">
+    <div class="drop" id="c-drop">
+     <div class="drop-ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+     <div class="drop-t"><b>파일을 끌어다 놓거나 선택</b><span>첫 행의 "일자"·"종가" 열을 자동으로 찾습니다</span></div>
+     <div class="chips"><span>.XLSX</span><span>.XLS</span><span>.CSV</span></div>
+     <div class="drop-a"><button class="btn pri sm" id="c-filebtn" type="button">엑셀 파일 선택</button><button class="btn sm" id="c-tpl" type="button">입력 양식 복사</button></div>
+     <input id="c-file" type="file" accept=".xlsx,.xls,.xlsm,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+    </div>
+    <div class="map" id="c-map" hidden>
+     <div class="map-h"><b id="c-fname"></b><span id="c-sum"></span></div>
+     <div class="map-g">
+      <div><label for="c-sheet">시트</label><select id="c-sheet"></select></div>
+      <div><label for="c-dcol">날짜 열</label><select id="c-dcol"></select></div>
+      <div><label for="c-ccol">종가 열</label><select id="c-ccol"></select></div>
+     </div>
+     <div class="scroll"><table class="tbl" id="c-prev"></table></div>
+     <label class="chk"><input type="checkbox" id="c-repl" checked>평가기간의 기존 종가를 지우고 바꾸기</label>
+     <div class="acts"><button class="btn pri sm" id="c-ok" type="button">반영</button><button class="btn sm x" id="c-cancel" type="button">취소</button></div>
+    </div>
+    <div class="msg" id="c-msg"></div>
+    <div class="fg" style="margin-top:14px"><label class="fl" for="c-assume">아직 없는 날의 가정 종가</label><input id="c-assume" class="r" inputmode="decimal" type="text"><div class="hint">오늘 이후 빈칸은 이 가격으로 채워 계산합니다.</div></div>
+    <button class="btn sm x" id="c-clear" type="button">평가기간 종가 모두 지우기</button>
+    <details class="cpaste">
+     <summary>엑셀 대신 시세표를 붙여넣기</summary>
+     <textarea id="c-paste" placeholder="예)&#10;2026.11.27  32,850  ▲150&#10;2026-11-26, 32700&#10;20261125 32,550"></textarea>
+     <div class="row"><button class="btn sm" id="c-apply" type="button">붙여넣은 종가 반영</button><span class="foot">한 줄에 날짜와 종가. 날짜 뒤 첫 숫자를 종가로 읽습니다.</span></div>
+    </details>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="ch"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .6 3 2.4 3 5"/></svg><b>받는 사람</b><span class="cnt" id="p-cnt"></span></div>
+   <div class="cb">
+    <div id="people"></div>
+    <div class="acts" style="margin-top:4px">
+     <button class="btn sm" id="add-sp" type="button">배우자 추가</button>
+     <button class="btn sm" id="add-ch" type="button">자녀 추가</button>
+     <button class="btn sm x" id="reset" type="button">예시로 되돌리기</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="ch"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>활용 팁</b></div>
+   <div class="cb">
+    <ul class="tips">
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>「공제 한도만큼 채우기」로 세금 없이 줄 수 있는 주식 수를 바로 넣을 수 있습니다</li>
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>미성년 자녀 세금을 부모가 내면 그 돈도 다시 증여한 것으로 보아 합산합니다</li>
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>주가가 크게 오르면 신고기한 안에 주식을 돌려받아 증여를 없던 것으로 할 수 있습니다</li>
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>입력값은 이 브라우저에만 저장됩니다</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+
+ <div class="rp">
+  <div class="rh">
+   <div class="rh-l"><span class="dot"></span><div><div class="rh-t" id="h-title">시나리오 계산 · 예상 종가 기준</div><div class="rh-s" id="r-sub"></div></div></div>
+   <button class="btn pri sm" id="copy" type="button">결과 요약 복사</button>
+  </div>
+  <div class="msg" id="toast"></div>
+
+  <div class="doc" aria-live="polite">
+   <div class="dh">
+    <div class="dh-f">정수회계사무소 · JS CPA FIRM · Gift Tax Simulation</div>
+    <div class="dh-r">
+     <h2 class="dh-t">가족 주식 증여세 요약</h2>
+     <div class="dh-m"><span class="dh-d" id="d-date"></span><span class="dh-b" id="d-badge">시나리오</span></div>
+    </div>
+   </div>
+   <div class="ds">
+    <div class="take">
+     <div class="se" id="r-lab">가족 합계 예상 납부세액</div>
+     <div class="big" id="r-total">0원</div>
+     <div class="sub" id="r-cmp"></div>
+    </div>
+   </div>
+   <div class="ds">
+    <div class="se">핵심 수치</div>
+    <div class="kpis">
+     <div class="kp"><b id="k-val">0</b><span>증여재산 평가액</span></div>
+     <div class="kp"><b id="k-ded">0</b><span>공제로 비과세</span></div>
+     <div class="kp"><b id="k-eff">0%</b><span>실효세율</span></div>
+    </div>
+   </div>
+   <div class="ds">
+    <div class="se">사람별 배분</div>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i class="s-ded"></i>증여재산공제</span><span><i class="s-tax"></i>증여세</span><span><i class="s-net"></i>세후 남는 몫</span></div>
+   </div>
+   <div class="ds">
+    <div class="se">사람별 계산 내역</div>
+    <div class="scroll"><table class="tbl" id="detail"></table></div>
+   </div>
+   <div class="ds">
+    <div class="se">평가기간과 신고기한</div>
+    <div class="tl" id="tl"></div>
+    <p class="foot" id="tl-note" style="margin:10px 0 0"></p>
+   </div>
+   <div class="ds">
+    <div class="se">주가가 바뀌면 세금은</div>
+    <div class="scroll"><table class="tbl sens" id="sens"></table></div>
+    <p class="foot" style="margin:8px 0 0">평가액은 증여일 후 2개월까지의 종가로 확정되므로, 증여 직후 주가 흐름에 따라 세액이 달라집니다.</p>
+   </div>
+   <div class="ds">
+    <div class="se">계산 기준</div>
+    <div class="rules">
+     <p><b>평가</b> 상장주식은 증여일 전후 각 2개월, 총 4개월 종가 평균으로 평가합니다. 최대주주 주식은 20% 할증되지만 중소기업 주식과 일정 요건의 중견기업 주식은 할증하지 않습니다.</p>
+     <p><b>증여재산공제 (10년 합산)</b> 배우자 6억원, 성년 자녀 5천만원, 미성년 자녀(증여일 현재 만 19세 미만) 2천만원. 자녀 공제는 부모·조부모 등 모든 직계존속에게서 받은 증여를 합쳐 한 번만 적용됩니다.</p>
+     <p><b>세율</b> 과세표준 1억 이하 10%, 5억 이하 20%(누진공제 1천만), 10억 이하 30%(6천만), 30억 이하 40%(1억6천만), 30억 초과 50%(4억6천만). 과세표준 50만원 미만은 과세하지 않습니다.</p>
+     <p><b>10년 합산</b> 같은 사람에게서 10년 안에 받은 증여(합계 1천만원 이상)는 합산하고, 그때 낸 세금은 기납부세액으로 뺍니다. 자녀에게는 아버지와 어머니를 같은 사람으로 봅니다.</p>
+     <p><b>신고·납부</b> 기한(증여일이 속한 달의 말일부터 3개월) 안에 신고하면 산출세액의 3%를 공제합니다. 납부세액 1천만원 초과 시 분납, 2천만원 초과 시 담보를 제공하고 최장 5년 연부연납을 신청할 수 있습니다.</p>
+     <p><b>개정 예정</b> 2026년 세제개편안에는 장기간 PBR이 낮은 상장사의 평가기간을 늘리는 안이 있으며, 통과되면 2027년 4월 1일 이후 증여분부터 적용될 예정입니다.</p>
+    </div>
+    <div class="disc">본 계산은 입력값과 2026년 11월 현행 상속세및증여세법에 근거한 추정이며 정식 세무 자문을 대체하지 않습니다. 예시 데이터는 가상 종목·가상 인물입니다. 실제 신고 전에는 담당 회계사와 상의하시기 바랍니다.</div>
+   </div>
+  </div>
+
+  <div class="card rep-only">
+   <div class="ch"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>평가기간 일별 종가</b></div>
+   <div class="cb">
+    <div class="ch-h"><p class="lead" id="c-range"></p><div class="cstat" id="c-stat"></div></div>
+    <div class="fig cfig"><svg id="c-svg" role="img" aria-label="평가기간 종가 차트"></svg></div>
+    <div id="c-grid"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="footer"><strong>정수회계사무소</strong> · 상장주식 증여세 계산기 · 본 계산은 참고용 추정이며, 최종 세액은 담당 회계사와 상의하시기 바랍니다.<br>입력한 값은 이 브라우저에만 저장되고 사무소로 전송되지 않습니다. · 상담 031-911-9751 · <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a><div style="margin-top:12px"><button class="btn sm" type="button" data-share="https://js-accounting.co.kr/tools/gift-tax.html" data-title="상장주식 증여세 계산기 · 정수회계사무소" data-status="shf">이 프로그램 링크 공유</button><div class="msg" id="shf" role="status" style="margin-top:6px"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<div class="mobbar"><span>가족 합계 증여세</span><b id="m-total">0원</b></div>
+<script>
+{
+const KEY='gifttax-v1';
+const today=new Date();
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(today);
+const pd0=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const addM0=(d,n)=>{const t=new Date(d.getFullYear(),d.getMonth()+n,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),last));return t};
+const genCloses=ds=>{const g=pd0(ds),out={};if(!g)return out;let s=7,p=31200;const b=addM0(g,2);for(let d=addM0(g,-2);d<=b;d.setDate(d.getDate()+1)){const k=iso(d);if(d.getDay()%6===0||k>=TODAY)continue;s=s*16807%2147483647;p=p*(1+(s/2147483647-.47)*.028);out[k]=Math.round(p/50)*50}return out};
+const sampleDate=iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()+10));
+const sample=()=>({closes:genCloses(sampleDate),assume:32500,stock:{name:'예시정밀 (가상)',price:32500,date:sampleDate,corp:'sme',mode:'scen'},scenPrice:32500,
+ people:[
+  {id:1,name:'배우자',rel:'sp',birth:'1975-04-02',shares:18000,prior:0,priorTax:0,otherUsed:0,pay:false},
+  {id:2,name:'첫째',rel:'ch',birth:'2013-06-15',shares:20000,prior:0,priorTax:0,otherUsed:0,pay:true},
+  {id:3,name:'둘째',rel:'ch',birth:'2017-09-01',shares:10000,prior:0,priorTax:0,otherUsed:0,pay:true}]});
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}
+if(!st||!st.stock||!Array.isArray(st.people))st=sample();
+if(!st.closes||typeof st.closes!=='object')st.closes={};
+if(typeof st.assume!=='number')st.assume=0;
+st.stock.mode=st.stock.mode==='daily'||st.stock.mode==='rep'?'rep':'scen';
+if(typeof st.scenPrice!=='number')st.scenPrice=st.stock.price||0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const kor=n=>{n=Math.round(n);if(n<1e4)return n.toLocaleString('ko-KR')+'원';const e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4);return((e?e.toLocaleString('ko-KR')+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만':'')).trim()+'원'};
+const pnum=v=>{const x=parseFloat(String(v).replace(/[^\d.]/g,''));return isFinite(x)?x:0};
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const addM=(d,n)=>{const t=new Date(d.getFullYear(),d.getMonth()+n,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),last));return t};
+const fmtD=d=>d?d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate():'-';
+const age=(b,g)=>{if(!b||!g)return null;let a=g.getFullYear()-b.getFullYear();if(g.getMonth()<b.getMonth()||(g.getMonth()===b.getMonth()&&g.getDate()<b.getDate()))a--;return a};
+const BR=[[1e8,.1,0],[5e8,.2,1e7],[10e8,.3,6e7],[30e8,.4,1.6e8],[Infinity,.5,4.6e8]];
+const rate=b=>BR.find(r=>b<=r[0]);
+const taxOf=b=>{if(b<5e5)return 0;const r=rate(b);return Math.floor(b*r[1]-r[2])};
+
+function calc(p,unit,gdate){
+ const V=Math.floor(p.shares*unit);
+ const a=p.rel==='ch'?age(pd(p.birth),gdate):null;
+ const minor=p.rel==='ch'&&a!==null&&a<19;
+ const limit=p.rel==='sp'?6e8:minor?2e7:5e7;
+ const avail=Math.max(0,limit-(p.rel==='ch'?p.otherUsed:0));
+ const core=cash=>{const tot=V+cash+p.prior;const ded=Math.min(avail,tot);const base=tot-ded;const calcT=taxOf(base);const cred=Math.min(p.priorTax,calcT);const rep=Math.floor((calcT-cred)*.03);return{V,cash,tot,ded,base,calcT,cred,rep,pay:calcT-cred-rep,limit,avail,minor,age:a,mr:base>=5e5?rate(base)[1]:0}};
+ let r=core(0);
+ if(p.pay){let c=0;for(let i=0;i<60;i++){r=core(c);if(Math.abs(r.pay-c)<1)break;c=r.pay}}
+ const room=avail-p.prior;r.free=unit>0&&room>0?Math.floor(room/unit):0;
+ const t=r.pay;r.inst=t>2e7?'분납(절반) 또는 연부연납 가능':t>1e7?'분납 가능 ('+kor(t-1e7)+')':'-';
+ return r;
+}
+const unitPrice=()=>st.stock.price*(st.stock.corp==='big'?1.2:1);
+
+function card(p){
+ const sp=p.rel==='sp';const f=(k,l,v,extra='')=>`<div class="${extra}"><label for="p${p.id}-${k}">${l}</label><input id="p${p.id}-${k}" data-id="${p.id}" data-k="${k}" class="r" inputmode="numeric" type="text" value="${v?Math.round(v).toLocaleString('ko-KR'):''}"></div>`;
+ return `<div class="pc"><div class="pc-h"><span class="tag" id="p${p.id}-tag">${sp?'배우자':'자녀'}</span><span class="pc-b"><button class="btn sm" type="button" data-fill="${p.id}">공제 한도만큼 채우기</button><button class="btn sm x" type="button" data-del="${p.id}" aria-label="${esc(p.name)} 삭제">삭제</button></span></div>
+ <div class="pg">
+  <div><label for="p${p.id}-name">이름</label><input id="p${p.id}-name" data-id="${p.id}" data-k="name" type="text" value="${esc(p.name)}"></div>
+  ${sp?'<div></div>':`<div><label for="p${p.id}-birth">생년월일</label><input id="p${p.id}-birth" data-id="${p.id}" data-k="birth" type="date" value="${esc(p.birth||'')}"></div>`}
+  ${f('shares','증여 주식 수 (주)',p.shares,'full')}
+  <div class="full pc-r" id="p${p.id}-res"></div>
+  ${sp?'':`<label class="chk full"><input type="checkbox" data-id="${p.id}" data-k="pay" ${p.pay?'checked':''}>증여자가 증여세 대납 (재차증여로 합산)</label>`}
+ </div>
+ <details class="more"${p.prior||p.priorTax||p.otherUsed?' open':''}><summary>10년 내 사전증여 입력</summary>
+  <div class="pg">
+   ${f('prior',sp?'10년 내 배우자에게 받은 증여액':'10년 내 부모에게 받은 증여액',p.prior)}
+   ${f('priorTax','그때 낸 증여세(산출세액)',p.priorTax)}
+   ${sp?'':f('otherUsed','조부모 등 다른 직계존속 증여로 쓴 공제액',p.otherUsed,'full')}
+  </div></details></div>`;
+}
+function renderPeople(){$('people').innerHTML=st.people.length?st.people.map(card).join(''):'<p class="foot">받는 사람을 추가하세요.</p>'}
+
+function compute(unit){const g=pd(st.stock.date)||today;return st.people.map(p=>({p,r:calc(p,unit,g)}))}
+
+const WD='일월화수목금토';
+function pdates(){const g=pd(st.stock.date);if(!g)return[];const out=[],b=addM(g,2);for(let d=addM(g,-2);d<=b;d.setDate(d.getDate()+1)){const k=iso(d);if(d.getDay()%6!==0||st.closes[k]>0)out.push(k)}return out}
+function cavg(){const ds=pdates();let n=0,sum=0,ent=0,ass=0,skip=0;for(const d of ds){const v=st.closes[d];if(v>0){sum+=v;n++;ent++}else if(d>=TODAY&&st.assume>0){sum+=st.assume;n++;ass++}else skip++}return{avg:n?sum/n:0,n,ent,ass,skip,ds}}
+function segSync(){const rep=st.stock.mode==='rep';$('m-scen').setAttribute('aria-selected',!rep);$('m-rep').setAttribute('aria-selected',rep);$('s-price').readOnly=rep;document.body.dataset.mode=rep?'rep':'scen';$('d-badge').textContent=rep?'신고용':'시나리오';$('h-title').textContent=rep?'신고용 계산 · 실제 종가 기준':'시나리오 계산 · 예상 종가 기준';
+ $('s-price-l').textContent=rep?'평가기간 평균 종가 (엑셀 반영)':'예상 평균 종가 (1주)';
+ $('r-lab').textContent=rep?'가족 합계 납부세액 · 신고용 (신고세액공제 3% 반영)':'가족 합계 예상 납부세액 · 시나리오 (신고세액공제 3% 반영)';
+ $('m-note').innerHTML=rep?'실제 종가 엑셀을 올리면 평가기간 평균이 자동으로 1주 가액이 됩니다. <a href="#closes">종가 엑셀 올리기</a>':'증여일 전후 2개월 평균이 될 것으로 보는 가격을 넣고, 아래에 사람별 주식 수만 적으면 됩니다.'}
+function renderCloses(){
+ const ds=pdates();const g=st.stock.date;
+ if(!ds.length){$('c-grid').innerHTML='<p class="foot">증여일을 입력하면 평가기간 날짜가 나타납니다.</p>';return}
+ const months={};ds.forEach(d=>{(months[d.slice(0,7)]=months[d.slice(0,7)]||[]).push(d)});
+ const ph=st.assume?Math.round(st.assume).toLocaleString('ko-KR'):'';
+ $('c-grid').innerHTML=Object.entries(months).map(([m,list])=>`<div class="mon"><h3>${+m.slice(0,4)}년 ${+m.slice(5)}월 <span data-m="${m}"></span></h3><div class="days">${list.map(d=>{const dt=pd(d),v=st.closes[d];const fut=d>=TODAY;
+  return `<label class="day${fut?' fut':''}${d===g?' gift':''}"><span>${dt.getMonth()+1}.${dt.getDate()} (${WD[dt.getDay()]})${d===g?' 증여일':''}</span><input id="c-${d}" data-d="${d}" class="r" inputmode="decimal" type="text" value="${v>0?Math.round(v*100)/100:''}" placeholder="${fut?ph:'휴장'}" aria-label="${d} 종가"></label>`}).join('')}</div></div>`).join('');
+ document.querySelectorAll('#c-grid input').forEach(i=>{if(i.value)i.value=pnum(i.value).toLocaleString('ko-KR')});
+}
+function drawChart(){
+ const s=$('c-svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const ds=pdates(),N=ds.length;const c=cavg();
+ const pts=ds.map((d,i)=>{const v=st.closes[d];return v>0?{i,v,est:false}:(d>=TODAY&&st.assume>0?{i,v:st.assume,est:true}:null)}).filter(Boolean);
+ if(!pts.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">종가를 입력하면 여기에 그려집니다</text>`;return}
+ const m={l:W<520?52:68,r:16,t:26,b:30};
+ let lo=Math.min(...pts.map(p=>p.v),c.avg),hi=Math.max(...pts.map(p=>p.v),c.avg);if(hi-lo<1){lo*=.98;hi*=1.02}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+ const raw=(hi-lo)/4,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].find(k=>k*mag>=raw)*mag;
+ const X=i=>m.l+(N>1?i/(N-1):.5)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+ let o='';
+ for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${W<520?(t/1000).toLocaleString('ko-KR')+'천':Math.round(t).toLocaleString('ko-KR')}</text>`;
+ ds.forEach((d,i)=>{if(i===0||d.slice(5,7)!==ds[i-1].slice(5,7))o+=`<text x="${X(i)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}">${+d.slice(5,7)}월</text>`});
+ const gi=ds.indexOf(st.stock.date);
+ if(gi>=0)o+=`<line x1="${X(gi)}" x2="${X(gi)}" y1="${m.t-6}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".6"/><text x="${X(gi)}" y="${m.t-10}" text-anchor="middle" style="fill:var(--ink)">증여일</text>`;
+ const act=pts.filter(p=>!p.est),est=pts.filter(p=>p.est);
+ if(act.length)o+=`<path d="${act.map((p,k)=>(k?'L':'M')+X(p.i).toFixed(1)+' '+Y(p.v).toFixed(1)).join('')}" fill="none" stroke="var(--cob)" stroke-width="2.2" stroke-linejoin="round"/>`;
+ if(est.length){const e=(act.length&&act[act.length-1].i<est[0].i?[act[act.length-1]]:[]).concat(est);o+=`<path d="${e.map((p,k)=>(k?'L':'M')+X(p.i).toFixed(1)+' '+Y(p.v).toFixed(1)).join('')}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/>`}
+ if(act.length<=60)o+=act.map(p=>`<circle cx="${X(p.i)}" cy="${Y(p.v)}" r="2.6" fill="var(--cob)"/>`).join('');
+ const ay=Y(c.avg);o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ay}" y2="${ay}" stroke="var(--ink)" stroke-width="1.5"/><text x="${W-m.r}" y="${ay-8}" text-anchor="end" style="fill:var(--ink);font-weight:600">평균 ${Math.round(c.avg).toLocaleString('ko-KR')}원</text>`;
+ s.innerHTML=o;
+}
+function closesInfo(){
+ const g=pd(st.stock.date),c=cavg();
+ $('c-range').textContent=g?`${fmtD(addM(g,-2))} ~ ${fmtD(addM(g,2))} · 주말 제외 ${c.ds.length}일 (평가기준일 포함)`:'';
+ $('c-stat').innerHTML=`<div><b>${c.n?Math.round(c.avg).toLocaleString('ko-KR')+'원':'-'}</b><span>평가기간 평균 종가</span></div><div><b>${c.ent}일</b><span>입력한 종가</span></div><div><b>${c.ass}일</b><span>가정 종가로 채움</span></div><div><b>${c.skip}일</b><span>빈칸 · 제외</span></div>`;
+ document.querySelectorAll('#c-grid h3 span[data-m]').forEach(sp=>{const mm=sp.dataset.m;const n=c.ds.filter(d=>d.startsWith(mm)&&st.closes[d]>0).length;sp.textContent=`${n}일 입력`});
+ return c;
+}
+function update(){
+ const s=st.stock,g=pd(s.date);
+ const c=closesInfo();
+ const repAvg=c.ent?Math.round(c.avg*100)/100:0;
+ s.price=s.mode==='rep'?(c.n?Math.round(c.avg*100)/100:0):st.scenPrice;
+ if(document.activeElement!==$('s-price'))$('s-price').value=s.price?s.price.toLocaleString('ko-KR'):'';
+ const unit=unitPrice();
+ drawChart();
+ $('s-price-k').textContent=s.mode==='rep'?(c.n?`일별 종가 ${c.n}일 평균 (입력 ${c.ent}일${c.ass?' · 가정 '+c.ass+'일':''})`:'아래에서 종가 엑셀을 올려 주세요'):(s.price?won(s.price)+' 가정':'예상 종가를 입력하세요');
+ $('s-unit').textContent='1주 평가액 '+won(unit)+(s.corp==='big'?' (할증 포함)':'');
+ const rows=compute(unit);
+ const T=rows.reduce((a,x)=>a+x.r.pay,0),V=rows.reduce((a,x)=>a+x.r.V+x.r.cash,0),D=rows.reduce((a,x)=>a+Math.min(x.r.ded,x.r.V+x.r.cash),0);
+ const S=rows.reduce((a,x)=>a+x.p.shares,0);
+ $('r-total').textContent=won(T);$('m-total').textContent=kor(T);
+ $('r-sub').textContent=`${s.name} ${S.toLocaleString('ko-KR')}주 · ${rows.length}명 · 약 ${kor(T)}`;
+ const prem=st.stock.corp==='big'?1.2:1;const oth=s.mode==='rep'?st.scenPrice:repAvg;
+ if(oth>0&&rows.length){const T2=compute(oth*prem).reduce((a,x)=>a+x.r.pay,0);const dlt=T-T2;$('r-cmp').textContent=s.mode==='rep'?`시나리오(예상 ${Math.round(oth).toLocaleString('ko-KR')}원) ${kor(T2)} 대비 ${dlt>=0?'+':'−'}${kor(Math.abs(dlt))}`:`신고용 탭(종가 평균 ${Math.round(oth).toLocaleString('ko-KR')}원${c.ass?', 미래분 가정 포함':''})으로는 ${kor(T2)}`}else $('r-cmp').textContent='';
+ rows.forEach(({p,r})=>{const el=$('p'+p.id+'-res');if(!el)return;const more=r.free-p.shares;el.innerHTML=p.shares?`평가액 <b>${kor(r.V)}</b> · 증여세 <b>${kor(r.pay)}</b>${r.pay===0&&more>0?` · ${more.toLocaleString('ko-KR')}주 더 줘도 세금 없음`:''}${r.pay>0&&r.free?` · 공제 한도는 ${r.free.toLocaleString('ko-KR')}주`:''}`:`공제 한도만큼이면 ${r.free.toLocaleString('ko-KR')}주까지 세금이 없습니다`});
+ $('p-cnt').textContent=st.people.length+'명';
+ $('k-val').textContent=kor(V);$('k-ded').textContent=kor(D);$('k-eff').textContent=(V?(T/V*100):0).toFixed(1)+'%';
+ const mx=Math.max(1,...rows.map(x=>x.r.V+x.r.cash));
+ $('bars').innerHTML=rows.map(({p,r})=>{const w=r.V+r.cash,d=Math.min(r.ded,w),t=Math.min(r.pay,w-d);const pc=v=>(v/mx*100).toFixed(2)+'%';
+  const tag=p.rel==='sp'?'배우자':r.minor?'미성년 자녀':r.age!==null?'성년 자녀':'자녀';
+  return `<div><div class="br-h"><b>${esc(p.name)} <span class="sub">${tag}${r.age!==null?' · 만 '+r.age+'세':''}</span></b><span class="num">${kor(r.pay)}</span></div>
+  <div class="track" role="img" aria-label="${esc(p.name)} 평가액 ${kor(w)}, 공제 ${kor(d)}, 세금 ${kor(r.pay)}"><i class="s-ded" style="width:${pc(d)}"></i><i class="s-tax" style="width:${pc(t)}"></i><i class="s-net" style="width:${pc(w-d-t)}"></i></div>
+  <div class="br-f">평가액 ${kor(r.V)}${r.cash?' + 대납분 '+kor(r.cash):''} · 한계세율 ${Math.round(r.mr*100)}%${r.free?' · 공제 한도 안 '+r.free.toLocaleString('ko-KR')+'주까지 세금 없음':''}</div></div>`}).join('')||'<p class="foot">받는 사람이 없습니다.</p>';
+ st.people.forEach(p=>{const el=$('p'+p.id+'-tag');if(el){const r=rows.find(x=>x.p.id===p.id).r;el.textContent=p.rel==='sp'?'배우자 · 공제 6억':r.minor?'미성년 자녀 · 공제 2천만':r.age!==null?'성년 자녀 · 공제 5천만':'자녀 · 생년월일 입력'}});
+ const L=[['증여 주식 수',r=>r.V/unit||0,'주'],['1주 평가액',()=>unit,'원'],['증여재산가액',r=>r.V],['대납 증여세 (재차증여)',r=>r.cash],['10년 내 합산 사전증여',(r,p)=>p.prior],['증여세 과세가액',r=>r.tot],['증여재산공제',r=>-r.ded],['과세표준',r=>r.base],['한계세율',r=>r.mr,'%'],['산출세액',r=>r.calcT],['기납부세액공제',r=>-r.cred],['신고세액공제 (3%)',r=>-r.rep],['납부할 세액',r=>r.pay,'t']];
+ const fm=(v,u)=>u==='%'?Math.round(v*100)+'%':u==='주'?Math.round(v).toLocaleString('ko-KR')+'주':(v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString('ko-KR');
+ $('detail').innerHTML=rows.length?`<thead><tr><th>항목 (원)</th>${rows.map(x=>`<th>${esc(x.p.name)}</th>`).join('')}<th>합계</th></tr></thead><tbody>`+L.map(([l,f,u])=>{const vs=rows.map(x=>f(x.r,x.p));const sum=u==='%'||l==='1주 평가액'?'':fm(vs.reduce((a,b)=>a+b,0),u);return `<tr class="${u==='t'?'tot':''}"><td>${l}</td>${vs.map(v=>`<td class="num">${fm(v,u)}</td>`).join('')}<td class="num">${sum}</td></tr>`}).join('')+`<tr><td>분납·연부연납</td>${rows.map(x=>`<td>${x.r.inst}</td>`).join('')}<td></td></tr></tbody>`:'';
+ if(g){const a=addM(g,-2),b=addM(g,2),dl=new Date(g.getFullYear(),g.getMonth()+4,0);const now=today;
+  $('tl').innerHTML=[[a,'평가기간 시작'],[g,'증여일'],[b,'평가액 확정 (평가기간 끝)'],[dl,'신고·납부기한 · 반환기한']].map(([d,l])=>`<div class="${d<=now?'on':''}"><b>${fmtD(d)}</b><span>${l}</span></div>`).join('');
+  $('tl-note').textContent=`${fmtD(a)}부터 ${fmtD(b)}까지 종가 평균이 1주 가액이 됩니다. 증여일이 미래라면 지금 입력한 가격은 추정치입니다.`}
+ else{$('tl').innerHTML='';$('tl-note').textContent='증여일을 입력하세요.'}
+ const steps=[-30,-20,-10,0,10,20,30];
+ $('sens').innerHTML=`<thead><tr><th>주가 변화</th><th>평균 종가</th><th>가족 합계 세액</th><th>차이</th></tr></thead><tbody>`+steps.map(k=>{const u=unit*(1+k/100);const t=compute(u).reduce((a,x)=>a+x.r.pay,0);return `<tr><td>${k>0?'+':''}${k}%</td><td class="num${k?'':' cur'}">${Math.round(s.price*(1+k/100)).toLocaleString('ko-KR')}</td><td class="num${k?'':' cur'}">${kor(t)}</td><td class="num">${k?(t>=T?'+':'−')+kor(Math.abs(t-T)):'-'}</td></tr>`}).join('')+'</tbody>';
+ save();
+}
+
+function bindStock(){
+ const s=st.stock;$('s-name').value=s.name;$('s-price').value=s.price?s.price.toLocaleString('ko-KR'):'';$('s-date').value=s.date;$('s-corp').value=s.corp;$('c-assume').value=st.assume?st.assume.toLocaleString('ko-KR'):'';
+}
+$('s-name').addEventListener('input',e=>{st.stock.name=e.target.value;update()});
+$('s-price').addEventListener('input',e=>{if(st.stock.mode==='rep')return;st.scenPrice=pnum(e.target.value);update()});
+$('s-price').addEventListener('blur',e=>{e.target.value=st.stock.price?st.stock.price.toLocaleString('ko-KR'):''});
+$('s-date').addEventListener('change',e=>{st.stock.date=e.target.value;renderCloses();update()});
+$('s-corp').addEventListener('change',e=>{st.stock.corp=e.target.value;update()});
+$('m-scen').addEventListener('click',()=>{st.stock.mode='scen';segSync();update()});
+$('m-rep').addEventListener('click',()=>{st.stock.mode='rep';segSync();update()});
+const toDaily=()=>{if(st.stock.mode!=='rep'){st.stock.mode='rep';segSync()}};
+const cg=$('c-grid');
+cg.addEventListener('input',e=>{const d=e.target.dataset.d;if(!d)return;const v=pnum(e.target.value);if(v>0)st.closes[d]=v;else delete st.closes[d];toDaily();update()});
+cg.addEventListener('focusout',e=>{const d=e.target.dataset.d;if(d)e.target.value=st.closes[d]>0?st.closes[d].toLocaleString('ko-KR'):''});
+cg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.d){e.preventDefault();const all=[...cg.querySelectorAll('input')];const n=all[all.indexOf(e.target)+(e.shiftKey?-1:1)];if(n){n.focus();n.select()}}});
+$('c-assume').addEventListener('input',e=>{st.assume=pnum(e.target.value);document.querySelectorAll('#c-grid .fut input').forEach(i=>i.placeholder=st.assume?Math.round(st.assume).toLocaleString('ko-KR'):'');update()});
+$('c-assume').addEventListener('blur',e=>{e.target.value=st.assume?st.assume.toLocaleString('ko-KR'):''});
+$('c-clear').addEventListener('click',()=>{const ds=pdates();ds.forEach(d=>delete st.closes[d]);renderCloses();update();$('c-msg').textContent=`평가기간 종가 ${ds.length}일을 지웠습니다.`});
+const DRE=/(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?|(20\d{2})(\d{2})(\d{2})/;
+function ingest(text,src){
+ const ds=pdates(),inP=new Set(ds),g=pd(st.stock.date);if(!g){$('c-msg').textContent='증여일을 먼저 입력하세요.';return}
+ const lo=iso(addM(g,-2)),hi=iso(addM(g,2));
+ let dated=0,out=0;const und=[];
+ for(const line of String(text).split(/\r?\n/)){
+  const m=DRE.exec(line);
+  const rest=m?line.slice(0,m.index)+' '+line.slice(m.index+m[0].length):line;
+  const nums=(rest.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(pnum).filter(x=>x>0);
+  if(!nums.length)continue;
+  if(m){const y=m[1]||m[4],mo=m[2]||m[5],da=m[3]||m[6];const k=y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0');
+   if(k>=lo&&k<=hi){st.closes[k]=nums[0];dated++}else out++}
+  else und.push(nums[0]);
+ }
+ let seq=0;if(!dated&&und.length){ds.forEach((d,i)=>{if(i<und.length){st.closes[d]=und[i];seq++}})}
+ if(!dated&&!seq){$('c-msg').textContent=src+'에서 종가를 찾지 못했습니다.';return}
+ toDaily();renderCloses();update();
+ $('c-msg').textContent=dated?`${src}: ${dated}일 반영${out?` · 평가기간 밖 ${out}줄 제외`:''}`:`${src}: 날짜가 없어 첫날부터 ${seq}일 순서대로 채웠습니다`;
+}
+$('c-apply').addEventListener('click',()=>ingest($('c-paste').value,'붙여넣기'));
+const readText=(f,cb)=>{const rd=(enc,k)=>{const r=new FileReader();r.onload=()=>k(r.result);r.onerror=()=>{$('c-msg').textContent='파일을 읽지 못했습니다.'};r.readAsText(f,enc)};rd('utf-8',t=>{if(t.includes(String.fromCharCode(65533)))rd('euc-kr',cb);else cb(t)})};
+let pend=null;
+const colName=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const cellIso=v=>{
+ if(typeof v==='number'){if(v>36526&&v<73051&&window.XLSX){const o=XLSX.SSF.parse_date_code(v);if(o)return o.y+'-'+String(o.m).padStart(2,'0')+'-'+String(o.d).padStart(2,'0')}return null}
+ const m=DRE.exec(String(v||''));if(!m)return null;const y=m[1]||m[4],mo=+(m[2]||m[5]),da=+(m[3]||m[6]);if(mo<1||mo>12||da<1||da>31)return null;return y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0')};
+const cellNum=v=>typeof v==='number'?v:(/\d/.test(String(v))?pnum(v):0);
+function sheetRows(){const ws=pend.wb.Sheets[$('c-sheet').value];return ws?XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}):[]}
+function detect(rows){
+ let hr=-1,dc=-1,cc=-1;
+ for(let r=0;r<Math.min(rows.length,15)&&hr<0;r++){const row=rows[r].map(x=>String(x).replace(/\s/g,''));const a=row.findIndex(x=>/^(일자|날짜|거래일|기준일|date)/i.test(x));const b=row.findIndex(x=>/^(종가|close|현재가|종가\(원\))/i.test(x));if(a>=0&&b>=0){hr=r;dc=a;cc=b}}
+ const w=Math.max(0,...rows.slice(0,300).map(r=>r.length));
+ if(dc<0){let best=0;for(let c=0;c<w;c++){const n=rows.slice(0,300).filter(r=>cellIso(r[c])).length;if(n>best){best=n;dc=c}}}
+ if(cc<0&&dc>=0){let best=0;for(let c=0;c<w;c++){if(c===dc)continue;const n=rows.slice(0,300).filter(r=>cellIso(r[dc])&&cellNum(r[c])>0).length;if(n>best){best=n;cc=c}}}
+ return{hr,dc,cc,w};
+}
+function mapPairs(){const rows=sheetRows(),dc=+$('c-dcol').value,cc=+$('c-ccol').value,hr=pend.hr;const out=[];rows.forEach((r,i)=>{if(i<=hr)return;const d=cellIso(r[dc]),v=cellNum(r[cc]);if(d&&v>0)out.push([d,v])});return{rows,out}}
+function preview(){
+ const {rows,out}=mapPairs();const g=pd(st.stock.date);const lo=g?iso(addM(g,-2)):'',hi=g?iso(addM(g,2)):'';
+ const inP=out.filter(([d])=>d>=lo&&d<=hi);pend.inP=inP;
+ $('c-sum').textContent=`${rows.length}행 중 날짜·종가 인식 ${out.length}행 · 평가기간(${fmtD(g&&addM(g,-2))}~${fmtD(g&&addM(g,2))}) 안 ${inP.length}일`;
+ $('c-ok').textContent=inP.length?`${inP.length}일 종가 반영`:'반영할 날짜 없음';$('c-ok').disabled=!inP.length;
+ const sh=inP.slice().sort().slice(0,4).concat(inP.length>8?[['…','']]:[]).concat(inP.length>4?inP.slice().sort().slice(-Math.min(4,inP.length-4)):[]);
+ $('c-prev').innerHTML=`<thead><tr><th>날짜</th><th>종가</th></tr></thead><tbody>${sh.map(([d,v])=>`<tr><td>${esc(d)}</td><td class="num">${v===''?'':(Math.round(v*100)/100).toLocaleString('ko-KR')}</td></tr>`).join('')||'<tr><td colspan="2" class="bad">평가기간에 해당하는 행이 없습니다. 증여일이나 열 선택을 확인하세요.</td></tr>'}</tbody>`;
+}
+function openSheet(){
+ const rows=sheetRows();const det=detect(rows);pend.hr=det.hr;
+ const hdr=det.hr>=0?rows[det.hr]:[];
+ const opts=Array.from({length:Math.max(det.w,1)},(_,i)=>`<option value="${i}">${colName(i)}열${hdr[i]!==undefined&&String(hdr[i]).trim()?' · '+esc(String(hdr[i]).trim()):''}</option>`).join('');
+ $('c-dcol').innerHTML=opts;$('c-ccol').innerHTML=opts;$('c-dcol').value=String(Math.max(det.dc,0));$('c-ccol').value=String(Math.max(det.cc,det.dc>=0?Math.min(det.dc+1,det.w-1):0));
+ preview();
+}
+function loadFile(f){
+ if(!f)return;$('c-msg').textContent='';
+ if(!window.XLSX){if(/\.(csv|txt|tsv)$/i.test(f.name))readText(f,t=>ingest(t,f.name));else $('c-msg').textContent='엑셀 읽기 도구를 불러오지 못했습니다. 네트워크를 확인하거나 CSV로 저장해 올려 주세요.';return}
+ const r=new FileReader();
+ r.onload=()=>{try{const wb=XLSX.read(new Uint8Array(r.result),{type:'array'});pend={wb,name:f.name};$('c-fname').textContent=f.name;$('c-sheet').innerHTML=wb.SheetNames.map(n=>`<option>${esc(n)}</option>`).join('');$('c-map').hidden=false;openSheet();$('c-map').scrollIntoView({block:'nearest'})}catch(err){$('c-msg').textContent='파일을 읽지 못했습니다: '+err.message}};
+ r.readAsArrayBuffer(f);
+}
+$('c-filebtn').addEventListener('click',()=>$('c-file').click());
+$('c-file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+const dz=$('c-drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('c-sheet').addEventListener('change',openSheet);
+$('c-dcol').addEventListener('change',preview);$('c-ccol').addEventListener('change',preview);
+$('c-cancel').addEventListener('click',()=>{pend=null;$('c-map').hidden=true});
+$('c-ok').addEventListener('click',()=>{if(!pend||!pend.inP)return;if($('c-repl').checked)pdates().forEach(d=>delete st.closes[d]);pend.inP.forEach(([d,v])=>{st.closes[d]=v});const n=pend.inP.length,nm=pend.name;pend=null;$('c-map').hidden=true;toDaily();renderCloses();update();$('c-msg').textContent=`${nm}: ${n}일 종가를 반영했습니다.`});
+$('c-tpl').addEventListener('click',async()=>{const ds=pdates();const t='일자\t종가\n'+ds.map(d=>d+'\t'+(st.closes[d]>0?st.closes[d]:'')).join('\n');try{await navigator.clipboard.writeText(t);$('c-msg').textContent=`평가기간 ${ds.length}일 양식을 복사했습니다. 엑셀 A1 칸에 붙여넣고 종가를 채운 뒤 저장해 올려 주세요.`}catch(err){$('c-msg').textContent='복사가 막혀 있습니다. 엑셀에 "일자", "종가" 두 열을 만들어 주세요.'}});
+const pp=$('people');
+pp.addEventListener('input',e=>{const t=e.target,id=+t.dataset.id,k=t.dataset.k;if(!k)return;const p=st.people.find(x=>x.id===id);if(!p)return;
+ if(k==='name'||k==='birth')p[k]=t.value;else if(k==='pay')p.pay=t.checked;else p[k]=pnum(t.value);update()});
+pp.addEventListener('change',e=>{const t=e.target;if(t.dataset.k==='pay'){const p=st.people.find(x=>x.id===+t.dataset.id);if(p){p.pay=t.checked;update()}}});
+pp.addEventListener('focusout',e=>{const t=e.target,k=t.dataset.k;if(k&&!['name','birth','pay'].includes(k)){const p=st.people.find(x=>x.id===+t.dataset.id);if(p)t.value=p[k]?Math.round(p[k]).toLocaleString('ko-KR'):''}});
+pp.addEventListener('click',e=>{const fi=e.target.dataset.fill;if(fi){const p=st.people.find(x=>x.id===+fi);if(p){const r=calc(p,unitPrice(),pd(st.stock.date)||today);p.shares=r.free;const el=$('p'+p.id+'-shares');if(el)el.value=p.shares?p.shares.toLocaleString('ko-KR'):'';update()}return}const d=e.target.dataset.del;if(d){st.people=st.people.filter(x=>x.id!==+d);renderPeople();update()}});
+const nid=()=>Math.max(0,...st.people.map(x=>x.id))+1;
+$('add-sp').addEventListener('click',()=>{st.people.push({id:nid(),name:'배우자',rel:'sp',birth:'',shares:0,prior:0,priorTax:0,otherUsed:0,pay:false});renderPeople();update()});
+$('add-ch').addEventListener('click',()=>{st.people.push({id:nid(),name:'자녀'+(st.people.filter(x=>x.rel==='ch').length+1),rel:'ch',birth:'',shares:0,prior:0,priorTax:0,otherUsed:0,pay:true});renderPeople();update()});
+$('reset').addEventListener('click',()=>{st=sample();bindStock();renderPeople();renderCloses();segSync();update()});
+const cro=new ResizeObserver(drawChart);cro.observe($('c-svg'));
+$('copy').addEventListener('click',async()=>{const unit=unitPrice(),rows=compute(unit);const T=rows.reduce((a,x)=>a+x.r.pay,0);
+ const txt=[`[증여세 ${st.stock.mode==='rep'?'신고용 계산':'시나리오'}] ${st.stock.name} / 증여일 ${st.stock.date} / 1주 평가액 ${won(unit)}`,...rows.map(({p,r})=>`- ${p.name}: ${p.shares.toLocaleString('ko-KR')}주, 평가액 ${won(r.V)}${r.cash?', 대납분 '+won(r.cash):''}, 공제 ${won(r.ded)}, 과세표준 ${won(r.base)}, 납부세액 ${won(r.pay)}`),`합계 납부세액: ${won(T)} (신고세액공제 3% 반영, 추정치)`].join('\n');
+ try{await navigator.clipboard.writeText(txt);$('toast').textContent='요약을 복사했습니다.'}catch(err){$('toast').textContent='복사가 막혀 있습니다. 표를 직접 선택해 복사하세요.'}});
+{const t=new Date();$('d-date').textContent=t.getFullYear()+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0')}
+bindStock();renderPeople();renderCloses();segSync();update();
+}
+</script>
+<script>
+{
+  for (const b of document.querySelectorAll('[data-share]')) {
+    b.addEventListener('click', async () => {
+      const url = b.dataset.share, title = b.dataset.title || document.title;
+      const st = document.getElementById(b.dataset.status);
+      const say = t => { if (st) st.textContent = t; };
+      try {
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title, url }); say(''); return; }
+        await navigator.clipboard.writeText(url);
+        say('링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 보내세요.');
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        say('복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.');
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>

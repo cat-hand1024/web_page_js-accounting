@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>정수회계사무소</title>
+    <meta
+      name="description"
+      content="정수회계사무소는 EY·KPMG 세무본부 15년 경력의 대표 공인회계사가 법인세, 부가가치세·국제조세, 세무조사 대리, 회계 아웃소싱을 직접 수행하는 세무·회계 전문 회계사무소입니다."
+    />
+    <link rel="canonical" href="https://js-accounting.co.kr/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="정수회계사무소" />
+    <meta
+      property="og:title"
+      content="정수회계사무소 · 세무·회계 전문 회계사무소"
+    />
+    <meta
+      property="og:description"
+      content="EY·KPMG 세무본부 15년 경력의 대표 공인회계사가 법인세, 국제조세, 세무조사 대리, 회계 아웃소싱을 직접 수행합니다."
+    />
+    <meta property="og:url" content="https://js-accounting.co.kr/" />
+    <meta
+      property="og:image"
+      content="https://js-accounting.co.kr/assets/og-home.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE formal and calm: a senior partner's practice, few hues, much air
+   IDEA the firm's own brochure: a dark night building with one warm lit edge, then crisp white report pages
+   PICTURE the brochure's building photo, full height on the right of the first screen, title in the dark sky
+   COLOUR night charcoal hero, white pages, brand blue for structure, warm gold only for figures and the lit edge
+   TYPE Noto Sans KR 800 titles + Noto Sans KR body
+   LAYOUT laptop: hero text left over dark, photo bleeding right, stats band under it; phone: title, photo, stats stacked */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #121315);
+        --soft: light-dark(#f3f5f8, #1a1c20);
+        --ink: light-dark(#15171a, #eceef1);
+        --mute: light-dark(#555b66, #a4aab4);
+        --line: light-dark(#dfe3ea, #2b2f36);
+        --blue: light-dark(#0b47a1, #7aa6f2);
+        --gold: #e8a91c;
+        --night: #1b1b1b;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 72px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 "Noto Sans KR",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+        word-break: keep-all;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 800;
+      }
+      h3 {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0;
+      }
+      .band {
+        padding-block: clamp(48px, 6vw, 96px);
+        padding-left: max(5vw, 16px);
+        padding-right: max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .lead {
+        color: var(--mute);
+        margin-top: 10px;
+        max-width: 60ch;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: end;
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .nw {
+        white-space: nowrap;
+      }
+      /* header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--night) 92%, transparent);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        border-bottom: 1px solid #ffffff1a;
+      }
+      .bar {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px max(5vw, 16px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex: none;
+      }
+      .brand img {
+        height: 30px;
+        width: auto;
+      }
+      .brand b {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-left: auto;
+      }
+      nav a {
+        flex: none;
+        text-decoration: none;
+        font-size: 15px;
+        padding: 10px 12px;
+        border-radius: 6px;
+        color: #d9dce1;
+      }
+      nav a:hover,
+      nav a:focus-visible {
+        background: #ffffff14;
+        color: #fff;
+      }
+      .call {
+        flex: none;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15px;
+        background: var(--gold);
+        color: #1b1b1b;
+        padding: 10px 16px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      /* hero */
+      .hero {
+        position: relative;
+        background: var(--night);
+        color: #fff;
+        overflow: hidden;
+      }
+      .hero .in {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        min-height: min(78svh, 680px);
+        padding: 0 max(5vw, 16px);
+      }
+      .copy {
+        align-self: center;
+        padding: 64px 0;
+        position: relative;
+        z-index: 2;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 6.4vw, 84px);
+        font-weight: 800;
+        line-height: 1.05;
+      }
+      .hero .sub {
+        font-size: clamp(18px, 1.8vw, 22px);
+        color: #d4d7dc;
+        margin-top: 14px;
+      }
+      .rule {
+        width: 56px;
+        height: 4px;
+        background: var(--gold);
+        margin: 28px 0;
+      }
+      .hero .say {
+        max-width: 34ch;
+        color: #c4c8cf;
+        font-size: 17px;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 6px;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 16px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn.gold {
+        background: var(--gold);
+        color: #1b1b1b;
+      }
+      .btn.ghost {
+        border-color: #ffffff59;
+        color: #fff;
+        background: transparent;
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      .btn:focus-visible,
+      .call:focus-visible,
+      nav a:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      .photo {
+        position: relative;
+      }
+      .photo img {
+        position: absolute;
+        right: calc(-1 * max(5vw, 16px));
+        bottom: 0;
+        height: 100%;
+        width: auto;
+        max-width: none;
+        object-fit: cover;
+      }
+      .stats {
+        background: #141414;
+        color: #fff;
+        border-top: 1px solid #ffffff14;
+      }
+      .stats .wrap {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 0 max(5vw, 16px);
+      }
+      .stat {
+        padding: 28px 20px 30px;
+        border-left: 1px solid #ffffff1a;
+      }
+      .stat:first-child {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .stat b {
+        display: block;
+        font-size: clamp(34px, 3.6vw, 48px);
+        font-weight: 800;
+        color: var(--gold);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .stat span {
+        display: block;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+      .stat p {
+        color: #a9aeb6;
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      /* about */
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 80px);
+      }
+      .letter p {
+        margin-top: 16px;
+        max-width: 62ch;
+      }
+      .letter .sign {
+        margin-top: 28px;
+        color: var(--mute);
+      }
+      .letter .sign b {
+        color: var(--ink);
+        font-size: 18px;
+      }
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        position: relative;
+      }
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 21px;
+        top: 22px;
+        bottom: 22px;
+        width: 2px;
+        background: var(--line);
+      }
+      .steps li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 18px;
+        padding: 0 0 28px;
+      }
+      .steps li:last-child {
+        padding-bottom: 0;
+      }
+      .steps i {
+        font-style: normal;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--blue);
+        color: var(--bg);
+        font-weight: 800;
+        position: relative;
+      }
+      .steps h3 {
+        margin-top: 9px;
+      }
+      .steps p {
+        color: var(--mute);
+        margin-top: 6px;
+      }
+      .box {
+        background: var(--soft);
+        border-radius: 10px;
+        padding: clamp(24px, 3vw, 36px);
+      }
+      .box > h3 {
+        font-size: 22px;
+        margin-bottom: 24px;
+      }
+      /* services */
+      .svc {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .svc article {
+        background: var(--bg);
+        padding: 30px 28px 32px;
+      }
+      .svc svg {
+        width: 40px;
+        height: 40px;
+        color: var(--blue);
+        margin-bottom: 20px;
+      }
+      .svc p {
+        color: var(--mute);
+        margin-top: 10px;
+      }
+      /* ceo */
+      .ceo {
+        background: var(--soft);
+      }
+      .ceo .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .card {
+        background: var(--bg);
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .card img {
+        width: 100%;
+        aspect-ratio: 4/4.3;
+        object-fit: cover;
+        object-position: center 20%;
+        background: #e9ebee;
+      }
+      .card .id {
+        padding: 24px 26px 28px;
+      }
+      .card h3 {
+        font-size: 28px;
+        font-weight: 800;
+      }
+      .card .role {
+        color: var(--blue);
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .creds {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 18px;
+        margin: 18px 0 0;
+        color: var(--mute);
+      }
+      .creds dt {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .creds dd {
+        margin: 0;
+      }
+      .tl {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+      }
+      .tl li {
+        display: grid;
+        grid-template-columns: 8.5em minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .tl li:first-child .y,
+      .tl li:first-child .w {
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .tl .y {
+        font-weight: 700;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .tl .w small {
+        display: block;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .note {
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .note::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: var(--gold);
+      }
+      /* history */
+      .years {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 3px solid var(--ink);
+      }
+      .yr {
+        padding: 22px 22px 8px 0;
+        position: relative;
+      }
+      .yr::before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: 0;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 3px solid var(--blue);
+      }
+      .yr:last-child::before {
+        background: var(--gold);
+        border-color: var(--gold);
+      }
+      .yr h3 {
+        font-size: 24px;
+        font-weight: 800;
+        margin: 10px 0 14px;
+      }
+      .yr ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .yr li {
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .yr li small {
+        display: block;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      /* clients */
+      .cl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .cl section {
+        border-top: 3px solid var(--blue);
+        padding-top: 18px;
+      }
+      .cl ul {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .cl li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cl li small {
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .cl .big {
+        display: block;
+        font-size: clamp(32px, 3.4vw, 44px);
+        font-weight: 800;
+        line-height: 1;
+        color: var(--blue);
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+        white-space: nowrap;
+      }
+      .fn {
+        color: var(--mute);
+        font-size: 14px;
+        margin-top: 20px;
+      }
+      /* video */
+      .vid {
+        background: var(--night);
+        color: #fff;
+      }
+      .vid .lead {
+        color: #b5bac2;
+      }
+      .vids {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .vids a {
+        text-decoration: none;
+        display: block;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #242526;
+        border: 1px solid #ffffff14;
+      }
+      .vids a:hover {
+        border-color: var(--gold);
+      }
+      .vids a:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .th {
+        aspect-ratio: 16/9;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(150deg, #22344f, #101820 70%);
+      }
+      .th::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: var(--gold);
+      }
+      .th span {
+        width: 64px;
+        height: 44px;
+        border-radius: 12px;
+        background: #ff0033;
+        display: grid;
+        place-items: center;
+      }
+      .th span::before {
+        content: "";
+        border-left: 16px solid #fff;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        margin-left: 4px;
+      }
+      .th em {
+        position: absolute;
+        left: 16px;
+        top: 14px;
+        font-style: normal;
+        font-size: 13px;
+        color: #cfd5de;
+      }
+      .vids h3 {
+        font-size: 17px;
+        padding: 16px 18px 4px;
+      }
+      .vids p {
+        color: #a9aeb6;
+        font-size: 14px;
+        padding: 0 18px 18px;
+      }
+      .ch {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        border: 1px solid #ffffff59;
+        border-radius: 6px;
+        padding: 0 18px;
+        min-height: 48px;
+      }
+      .small {
+        font-size: 14px;
+        color: #9aa0a9;
+        margin-top: 18px;
+      }
+      /* tools */
+      .tools {
+        background: var(--soft);
+      }
+      .tg {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 4vw, 56px);
+        align-items: center;
+      }
+      .tcard {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 24px 26px;
+        margin-top: 24px;
+      }
+      .tcard p {
+        color: var(--mute);
+        margin-top: 6px;
+      }
+      .tcard ul {
+        margin: 14px 0 20px;
+        padding-left: 20px;
+      }
+      .tcard li {
+        margin: 4px 0;
+      }
+      .tcard .btn.gold {
+        color: #1b1b1b;
+      }
+      .shot {
+        display: block;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35);
+      }
+      .shot:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .sh {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn.line {
+        background: transparent;
+        border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+        color: var(--ink);
+      }
+      .url {
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--mute);
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+      .ok {
+        font-size: 14px;
+        color: var(--blue);
+        min-height: 1.4em;
+        margin-top: 4px;
+      }
+      /* links */
+      .lk {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .lk a {
+        display: grid;
+        gap: 4px;
+        text-decoration: none;
+        padding: 20px 48px 20px 22px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        position: relative;
+        min-height: 44px;
+      }
+      .lk a::after {
+        content: "↗";
+        position: absolute;
+        right: 20px;
+        top: 18px;
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .lk a:hover {
+        border-color: var(--blue);
+      }
+      .lk a:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent);
+        outline-offset: 2px;
+      }
+      .lk b {
+        font-size: 17px;
+      }
+      .lk.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .lg {
+        font-size: 18px;
+        margin: 0 0 12px;
+        color: var(--blue);
+      }
+      .lk + .lg {
+        margin-top: 32px;
+      }
+      .lk span {
+        color: var(--mute);
+        font-size: 14px;
+      }
+      /* contact */
+      .ct {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 5vw, 72px);
+      }
+      .info dl {
+        margin: 28px 0 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 14px 20px;
+      }
+      .info dt {
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .info dd {
+        margin: 0;
+      }
+      .info .btns {
+        margin-top: 28px;
+      }
+      .info .btn.out {
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      .req {
+        display: grid;
+        gap: 20px;
+      }
+      .card2 {
+        background: var(--soft);
+        border-radius: 10px;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .card2 h3 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      .card2 > p {
+        color: var(--mute);
+      }
+      .ways {
+        display: grid;
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .ways a {
+        display: grid;
+        gap: 2px;
+        text-decoration: none;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px 18px;
+        min-height: 44px;
+      }
+      .ways a:hover {
+        border-color: var(--blue);
+      }
+      .ways a:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent);
+        outline-offset: 2px;
+      }
+      .ways b {
+        color: var(--blue);
+        font-size: 15px;
+      }
+      .ways span {
+        font-size: 16px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .tpl {
+        margin: 16px 0 0;
+        padding: 14px 18px;
+        background: var(--bg);
+        border-radius: 8px;
+        border: 1px dashed var(--line);
+        font-size: 15px;
+        color: var(--mute);
+      }
+      .tpl li {
+        margin: 2px 0;
+      }
+      .rules {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+      }
+      .rules li {
+        position: relative;
+        padding: 10px 0 10px 30px;
+        border-top: 1px solid var(--line);
+      }
+      .rules li:first-child {
+        border-top: 0;
+      }
+      .rules li::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 17px;
+        width: 12px;
+        height: 7px;
+        border-left: 2.5px solid var(--blue);
+        border-bottom: 2.5px solid var(--blue);
+        transform: rotate(-45deg);
+      }
+      .rules b {
+        display: block;
+      }
+      .rules small {
+        display: block;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      footer a.pp {
+        color: #fff;
+        font-weight: 700;
+      }
+      footer {
+        background: #141414;
+        color: #a9aeb6;
+        font-size: 14px;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 48px;
+        justify-content: space-between;
+        align-items: start;
+      }
+      footer b {
+        color: #fff;
+        font-size: 16px;
+      }
+      footer p {
+        margin-top: 4px;
+      }
+      @media (max-width: 900px) {
+        .hero .in {
+          grid-template-columns: minmax(0, 1fr);
+          min-height: 0;
+        }
+        .copy {
+          padding: 48px 0 8px;
+        }
+        .photo {
+          height: 300px;
+          margin: 0 calc(-1 * max(5vw, 16px));
+        }
+        .photo img {
+          position: static;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: right 70%;
+        }
+        .stats .wrap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stat:nth-child(3) {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .stat:nth-child(n + 3) {
+          border-top: 1px solid #ffffff1a;
+        }
+        .about,
+        .ceo .grid,
+        .ct,
+        .tg {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .svc,
+        .lk,
+        .lk.four {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .years {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          border-top: 0;
+        }
+        .yr {
+          border-top: 3px solid var(--ink);
+          margin-top: 20px;
+        }
+        .card {
+          display: grid;
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        }
+        .card img {
+          height: 100%;
+          aspect-ratio: auto;
+        }
+        .bar {
+          flex-wrap: wrap;
+          padding-bottom: 4px;
+        }
+        .call {
+          margin-left: auto;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          margin: 0 -12px;
+        }
+        nav a {
+          padding: 8px 12px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 600px) {
+        .bar {
+          gap: 12px;
+        }
+        .brand b {
+          font-size: 16px;
+        }
+        .svc,
+        .cl,
+        .vids,
+        .years,
+        .lk,
+        .lk.four {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card img {
+          aspect-ratio: 1/1;
+        }
+        .tl li {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2px;
+        }
+        .ways {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .stat {
+          padding: 22px 14px 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#top" aria-label="정수회계사무소 처음으로"
+          ><img
+            src="assets/logo.png"
+            alt="JS CPA FIRM 로고"
+            width="44"
+            height="30"
+          /><b>정수회계사무소</b></a
+        >
+        <nav aria-label="주요 메뉴">
+          <a href="#about">사무소 소개</a><a href="#services">서비스</a
+          ><a href="#ceo">대표 회계사</a><a href="#history">연혁</a
+          ><a href="#clients">고객</a><a href="#video">영상</a
+          ><a href="#tools">무료 프로그램</a><a href="#links">세무·회계 자료</a
+          ><a href="#contact">상담 문의</a>
+        </nav>
+        <a class="call" href="tel:0319119751">031-911-9751</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="소개">
+        <div class="in">
+          <div class="copy">
+            <h1>정수회계사무소</h1>
+            <p class="sub">세무·회계 전문 회계사무소</p>
+            <div class="rule"></div>
+            <p class="say">
+              EY와 KPMG 세무본부에서 15년, 20년 이상 자문해 온 대표 공인회계사가
+              모든 업무를 직접 수행합니다.
+            </p>
+            <div class="btns">
+              <a class="btn gold" href="#contact">상담 문의하기</a
+              ><a class="btn ghost" href="#services">서비스 보기</a>
+            </div>
+          </div>
+          <div class="photo">
+            <img
+              src="assets/building.jpg"
+              alt="야간 조명이 켜진 건물 모서리"
+              width="996"
+              height="902"
+            />
+          </div>
+        </div>
+      </section>
+      <section class="stats" aria-label="정수회계사무소 한눈에 보기">
+        <div class="wrap">
+          <div class="stat">
+            <b>2016</b><span>설립</span>
+            <p>외국계 기업과 소수의 고객에게 더 나은 서비스를 제공합니다.</p>
+          </div>
+          <div class="stat">
+            <b>15년</b><span>EY·KPMG 근무 경력</span>
+            <p>세계적인 회계법인 세무본부의 경험을 바탕으로 합니다.</p>
+          </div>
+          <div class="stat">
+            <b>20년+</b><span>회계·세무 자문 경력</span>
+            <p>다양한 산업 분야의 오랜 경험으로 자문합니다.</p>
+          </div>
+          <div class="stat">
+            <b>100%</b><span>대표 회계사 직접 수행</span>
+            <p>모든 자문은 대표 회계사가 직접 제공하거나 검수합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="about">
+        <div class="wrap about">
+          <div class="letter">
+            <h2>가치를 공유하는 고객과 함께합니다</h2>
+            <p>귀사의 번창하심을 기원합니다.</p>
+            <p>
+              정수회계사무소는 가치를 공유하는 고객에게 세무 및 회계 분야의 전문
+              서비스를 제공하기 위해 2016년 설립되었습니다. 세계적인 회계법인
+              EY와 KPMG 세무본부에서의 15년 근무 경험을 바탕으로, 설립 후
+              지금까지 깊이 있는 회계·세무 서비스를 제공하고 있습니다.
+            </p>
+            <p>
+              저희는 많은 고객을 받기보다 고객승인절차(Client Acceptance)와
+              용역승인절차(Engagement Acceptance)를 거쳐, 저희와 가치를 공유하는
+              고객에게만 회계 및 세무 자문을 제공합니다. 고객에게 전달되는 모든
+              자문은 20년 이상의 경력을 가진 회계사가 직접 제공하며, 앞으로도 이
+              원칙을 지켜 나가겠습니다.
+            </p>
+            <p class="sign">정수회계사무소 대표공인회계사 <b>김정수</b></p>
+          </div>
+          <div class="box">
+            <h3>업무 수임 절차</h3>
+            <ol class="steps">
+              <li>
+                <i>1</i>
+                <div>
+                  <h3>고객승인절차</h3>
+                  <p>
+                    제안서를 보내기 전에 적합성, 윤리성, 독립성을 먼저
+                    검토합니다.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <i>2</i>
+                <div>
+                  <h3>용역승인절차</h3>
+                  <p>
+                    각 용역은 건별로 업무 범위를 정하고 개별적으로 승인합니다.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <i>3</i>
+                <div>
+                  <h3>대표 회계사 직접 수행</h3>
+                  <p>
+                    수임한 업무는 주니어 직원에게 넘기지 않고 대표 회계사가 직접
+                    수행합니다.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="services" style="padding-top: 0">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>서비스 안내</h2>
+              <p class="lead">
+                국내 법인의 설립부터 운영 전반까지 세무·회계를 지원합니다.
+              </p>
+            </div>
+          </div>
+          <div class="svc">
+            <article>
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="8" y="5" width="24" height="30" rx="2" />
+                <path d="M13 13h14M13 19h14M13 25h8" />
+              </svg>
+              <h3>법인세 신고 및 자문</h3>
+              <p>
+                법인의 연말 결산과 법인세 신고, 세무 처리 자문을 제공합니다.
+              </p>
+            </article>
+            <article>
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="20" cy="20" r="14" />
+                <path d="M6 20h28M20 6c5 4 5 24 0 28M20 6c-5 4-5 24 0 28" />
+              </svg>
+              <h3>부가가치세 및 국제조세</h3>
+              <p>
+                외국인투자기업의 부가가치세 신고, 국경 간 거래, 원천징수와
+                조세조약 적용을 지원합니다.
+              </p>
+            </article>
+            <article>
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z" />
+                <path d="M14 20l4 4 8-8" />
+              </svg>
+              <h3>세무조사 대리</h3>
+              <p>
+                세무조사 때 국세청을 상대로 대리하며, 준비부터 대응, 사후
+                관리까지 지원합니다.
+              </p>
+            </article>
+            <article>
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="6" y="8" width="28" height="24" rx="2" />
+                <path d="M6 15h28M14 15v17M22 15v17" />
+              </svg>
+              <h3>회계 아웃소싱</h3>
+              <p>
+                프라이빗 어카운팅 서비스(Private Accounting Service)로 회계감사
+                대응, 회계 장부와 재무제표 작성을 맡습니다.
+              </p>
+            </article>
+            <article>
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="5" y="11" width="30" height="20" rx="2" />
+                <circle cx="20" cy="21" r="4" />
+                <path d="M10 7h20" />
+              </svg>
+              <h3>자금 관리 및 지급 대행</h3>
+              <p>
+                요청하시는 경우 자금 관리와 지급 대행으로 자금부서의 역할을
+                수행합니다.
+              </p>
+            </article>
+            <article>
+              <svg
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M5 16L20 7l15 9" />
+                <path d="M9 16v14M16 16v14M24 16v14M31 16v14M5 33h30" />
+              </svg>
+              <h3>비영리단체 및 학술단체</h3>
+              <p>
+                재단, 의학 학회, 국제학술대회 등 비영리 단체와 재단에 회계·세무
+                자문을 제공합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band ceo" id="ceo">
+        <div class="wrap grid">
+          <div class="card">
+            <img
+              src="assets/ceo.jpg"
+              alt="대표 공인회계사 김정수"
+              width="684"
+              height="839"
+            />
+            <div class="id">
+              <h3>김정수</h3>
+              <p class="role">정수회계사무소 대표</p>
+              <dl class="creds">
+                <dt>공인회계사</dt>
+                <dd>등록번호 7901</dd>
+                <dt>세무사</dt>
+                <dd>등록번호 16390</dd>
+              </dl>
+            </div>
+          </div>
+          <div>
+            <h2>대표 공인회계사</h2>
+            <p class="lead">
+              글로벌 회계법인 세무본부 이사 출신으로, 상장사 감사와 독립이사를
+              맡고 있습니다.
+            </p>
+            <ul class="tl">
+              <li>
+                <span class="y">2016 – 현재</span
+                ><span class="w">정수회계사무소 대표</span>
+              </li>
+              <li>
+                <span class="y">2023 – 현재</span
+                ><span class="w"
+                  >㈜좋은사람들 독립이사 <small>코스닥 상장</small></span
+                >
+              </li>
+              <li>
+                <span class="y">2021 – 2024</span
+                ><span class="w"
+                  >신일전자㈜ 감사 <small>코스피 상장</small></span
+                >
+              </li>
+              <li>
+                <span class="y">2018 – 2021</span
+                ><span class="w">한국재정정보원 비상임감사</span>
+              </li>
+              <li>
+                <span class="y">2006 – 2016</span
+                ><span class="w">EY한영 세무본부 이사</span>
+              </li>
+              <li>
+                <span class="y">2002 – 2006</span
+                ><span class="w">KPMG 새빛회계법인</span>
+              </li>
+            </ul>
+            <p class="note">파이낸셜뉴스 세무 칼럼 기고</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="history">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>주요 연혁</h2>
+              <p class="lead">
+                설립 이후 주요 수행 업무와 대표 회계사의 감사 선임 이력입니다.
+                고객명은 업종과 규모로 표시합니다.
+              </p>
+            </div>
+          </div>
+          <div class="years">
+            <div class="yr">
+              <h3>2016</h3>
+              <ul>
+                <li>정수회계사무소 설립 <small>1월</small></li>
+                <li>글로벌 전자상거래 기업 한국법인 <small>세무자문</small></li>
+                <li>
+                  글로벌 회계법인 세무자문 <small>현재까지 진행 중</small>
+                </li>
+              </ul>
+            </div>
+            <div class="yr">
+              <h3>2017 – 2018</h3>
+              <ul>
+                <li>다국적 자동차 부품기업 한국법인 <small>회계자문</small></li>
+                <li>세무조사 대리 <small>글로벌 회계법인</small></li>
+                <li>
+                  연결 매출 조 단위 제조 그룹 세무자문
+                  <small>현재까지 진행 중</small>
+                </li>
+                <li>
+                  대표 회계사 한국재정정보원 비상임감사 선임
+                  <small>개인 선임</small>
+                </li>
+              </ul>
+            </div>
+            <div class="yr">
+              <h3>2019 – 2020</h3>
+              <ul>
+                <li>
+                  국내 기업 회계 아웃소싱
+                  <small>Private Accounting Service 계약 체결</small>
+                </li>
+                <li>
+                  의학 분야 아시아태평양 국제학술대회
+                  <small>회계 및 세무자문 계약 체결</small>
+                </li>
+              </ul>
+            </div>
+            <div class="yr">
+              <h3>2021 – 현재</h3>
+              <ul>
+                <li>
+                  대표 회계사 신일전자㈜ 감사 취임 <small>개인 선임</small>
+                </li>
+                <li>
+                  의학 분야 아시아태평양 국제학회
+                  <small>회계 및 세무자문</small>
+                </li>
+                <li>코스닥 상장사 세무자문 계약 체결</li>
+                <li>
+                  부산·경남 지역 입주자대표회의 1,000여 곳
+                  <small>세무 계약 체결</small>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="clients" style="padding-top: 0">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>함께하는 고객</h2>
+              <p class="lead">
+                다국적 기업 자회사, 전문 서비스 기관, 비영리 기관과 함께합니다.
+              </p>
+            </div>
+          </div>
+          <div class="cl">
+            <section>
+              <b class="big">4곳</b>
+              <h3>다국적 기업 한국법인</h3>
+              <ul>
+                <li>전자상거래</li>
+                <li>자동차 부품</li>
+                <li>반도체 장비</li>
+              </ul>
+            </section>
+            <section>
+              <b class="big">4개 분야</b>
+              <h3>전문·기관 고객</h3>
+              <ul>
+                <li>글로벌 회계법인</li>
+                <li>코스닥 상장사</li>
+                <li>연결 매출 조 단위 제조 그룹</li>
+                <li>
+                  공동주택 입주자대표회의 <small>부산·경남, 약 60만 세대</small>
+                </li>
+              </ul>
+            </section>
+            <section>
+              <b class="big">8곳</b>
+              <h3>학술단체 및 재단</h3>
+              <ul>
+                <li>
+                  의학 분야 아시아태평양 국제학술대회·국제학회
+                  <small>2곳</small>
+                </li>
+                <li>국내 의학 학회 <small>5곳</small></li>
+                <li>의료 분야 재단 <small>1곳</small></li>
+              </ul>
+            </section>
+          </div>
+          <p class="fn">
+            고객사명은 고객의 동의를 받은 경우에만 공개합니다. 수행 사례는 상담
+            때 자세히 안내해 드립니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="band vid" id="video">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>영상으로 보는 세무</h2>
+              <p class="lead">
+                대표 회계사가 실무에서 자주 받는 질문을 짧은 영상으로
+                설명합니다.
+              </p>
+            </div>
+            <a
+              class="ch"
+              href="https://www.youtube.com/@%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C"
+              >유튜브 채널 바로가기</a
+            >
+          </div>
+          <div class="vids">
+            <a
+              href="https://www.youtube.com/@%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C"
+              ><div class="th"><em>국제조세</em><span></span></div>
+              <h3>외국인투자기업이 꼭 챙겨야 할 부가가치세</h3>
+              <p>국경 간 거래와 원천징수에서 자주 놓치는 부분</p></a
+            >
+            <a
+              href="https://www.youtube.com/@%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C"
+              ><div class="th"><em>세무조사</em><span></span></div>
+              <h3>세무조사 통지를 받았을 때 준비할 것</h3>
+              <p>조사 전 자료 정리부터 사후 관리까지</p></a
+            >
+            <a
+              href="https://www.youtube.com/@%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C"
+              ><div class="th"><em>비영리</em><span></span></div>
+              <h3>학회·재단 회계, 이것만은 꼭</h3>
+              <p>국제학술대회 수입과 지출 처리의 기본</p></a
+            >
+          </div>
+          <p class="small">
+            영상 제목은 예시이며, 누르면 정수회계사무소 유튜브 채널로
+            이동합니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="band tools" id="tools">
+        <div class="wrap tg">
+          <div>
+            <h2>정수회계사무소 무료 세무 프로그램</h2>
+            <p class="lead">
+              고객께 무료로 드리는 세무 프로그램입니다. 설치 없이 인터넷 창에서
+              바로 쓰고, 결과를 가지고 상담을 요청하시면 더 빠르게 검토해
+              드립니다.
+            </p>
+            <div class="tcard">
+              <h3>상장주식 증여세 계산기</h3>
+              <p>
+                배우자와 자녀에게 상장주식을 나눠 줄 때 사람별 증여세를 미리
+                계산합니다.
+              </p>
+              <ul>
+                <li>
+                  예상 종가로 미리 판단하는 시나리오, 실제 종가 엑셀로 확정하는
+                  신고용 계산
+                </li>
+                <li>공제 한도 안에서 세금 없이 줄 수 있는 주식 수 자동 계산</li>
+                <li>
+                  최대주주 할증, 10년 합산, 대납 증여세, 신고세액공제 반영
+                </li>
+              </ul>
+              <div class="sh">
+                <a class="btn gold" href="tools/gift-tax.html">프로그램 열기</a
+                ><button
+                  class="btn line"
+                  type="button"
+                  data-share="https://js-accounting.co.kr/tools/gift-tax.html"
+                  data-title="상장주식 증여세 계산기 · 정수회계사무소"
+                  data-status="sh1"
+                >
+                  링크 공유
+                </button>
+              </div>
+              <p class="url">js-accounting.co.kr/tools/gift-tax.html</p>
+              <p class="ok" id="sh1" role="status"></p>
+            </div>
+            <p class="fn">
+              입력한 값은 이용자의 브라우저에만 저장되고 사무소로 전송되지
+              않습니다. 결과는 참고용 추정이며, 실제 신고 전에는 상담을
+              받으세요.
+            </p>
+          </div>
+          <a
+            class="shot"
+            href="tools/gift-tax.html"
+            aria-label="상장주식 증여세 계산기 프로그램 열기"
+            ><img
+              src="assets/gift-tax.jpg"
+              alt="상장주식 증여세 계산기 화면: 가족 합계 예상 납부세액과 사람별 배분"
+              width="1200"
+              height="700"
+              loading="lazy"
+          /></a>
+        </div>
+      </section>
+
+      <section class="band" id="links">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>세무·회계 자료 바로가기</h2>
+              <p class="lead">
+                세법과 회계기준 원문, 해석례, 감리 사례, 공시를 확인할 수 있는
+                공공기관 사이트입니다.
+              </p>
+            </div>
+          </div>
+          <h3 class="lg">세무</h3>
+          <div class="lk">
+            <a href="https://www.law.go.kr"
+              ><b>국가법령정보센터</b
+              ><span>법제처 · 법령, 시행령, 판례, 조약 원문</span></a
+            >
+            <a href="https://taxlaw.nts.go.kr"
+              ><b>국세법령정보시스템</b
+              ><span>국세청 · 세법 조문, 해석례, 심판·판례, 서식</span></a
+            >
+            <a href="https://www.tt.go.kr"
+              ><b>조세심판원</b><span>심판청구 안내와 결정례 검색</span></a
+            >
+            <a href="https://www.hometax.go.kr"
+              ><b>홈택스</b
+              ><span>국세 신고·납부, 전자세금계산서, 민원증명</span></a
+            >
+            <a href="https://www.wetax.go.kr"
+              ><b>위택스</b><span>지방세 신고·납부와 지방소득세</span></a
+            >
+            <a href="https://www.nts.go.kr"
+              ><b>국세청</b><span>세무 일정, 신고 안내, 세법 개정 소식</span></a
+            >
+          </div>
+          <h3 class="lg">회계</h3>
+          <div class="lk four">
+            <a href="https://www.kasb.or.kr"
+              ><b>한국회계기준원</b
+              ><span>K-IFRS, 일반기업회계기준, 질의회신</span></a
+            >
+            <a href="https://www.fss.or.kr"
+              ><b>금융감독원</b
+              ><span>회계심사·감리 지적사례, 회계 감독 소식</span></a
+            >
+            <a href="https://dart.fss.or.kr"
+              ><b>DART 전자공시</b
+              ><span>감사보고서, 사업보고서, 재무제표 공시</span></a
+            >
+            <a href="https://www.kicpa.or.kr"
+              ><b>한국공인회계사회</b
+              ><span>회계감사기준, 회계 실무 자료</span></a
+            >
+          </div>
+          <p class="fn">
+            각 사이트는 해당 기관이 운영하며, 구체적인 사안의 판단은 상담을 통해
+            확인해 주세요.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="contact" style="padding-top: 0">
+        <div class="wrap ct">
+          <div class="info">
+            <h2>도움이 필요하시면 언제든 문의해 주세요</h2>
+            <p class="lead">
+              업무를 시작하기 전에 요구사항을 충분히 상담하고, 업무 범위를
+              명확히 정한 제안서를 드립니다.
+            </p>
+            <dl>
+              <dt>전화</dt>
+              <dd><a href="tel:0319119751" class="nw">031-911-9751</a></dd>
+              <dt>팩스</dt>
+              <dd class="nw">031-913-9751</dd>
+              <dt>이메일</dt>
+              <dd>
+                <a href="mailto:cpa@js-accounting.co.kr"
+                  >cpa@js-accounting.co.kr</a
+                >
+              </dd>
+              <dt>사무실</dt>
+              <dd>
+                경기도 고양시 일산동구 백마로 195<br />엠시티타워 섹션동 8005호
+              </dd>
+            </dl>
+            <div class="btns">
+              <a
+                class="btn out"
+                href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EB%B0%B1%EB%A7%88%EB%A1%9C%20195"
+                >네이버 지도에서 보기</a
+              >
+            </div>
+          </div>
+          <div class="req">
+            <div class="card2">
+              <h3>상담 요청 방법</h3>
+              <p>
+                홈페이지에서는 이름이나 연락처를 입력받지 않습니다. 전화나
+                이메일로 편하게 연락해 주세요.
+              </p>
+              <div class="ways">
+                <a href="tel:0319119751"
+                  ><b>전화</b><span class="nw">031-911-9751</span></a
+                >
+                <a
+                  href="mailto:cpa@js-accounting.co.kr?subject=%5B%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD%5D%20%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C%EC%97%90%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A1.%20%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A2.%20%EC%97%85%EC%A2%85%EA%B3%BC%20%EA%B7%9C%EB%AA%A8%28%EB%A7%A4%EC%B6%9C%2C%20%EC%9E%84%EC%A7%81%EC%9B%90%20%EC%88%98%20%EB%93%B1%20%EB%8C%80%EB%9E%B5%29%3A%0A3.%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%97%85%EB%AC%B4%28%EB%B2%95%EC%9D%B8%EC%84%B8%2C%20%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%C2%B7%EA%B5%AD%EC%A0%9C%EC%A1%B0%EC%84%B8%2C%20%EC%84%B8%EB%AC%B4%EC%A1%B0%EC%82%AC%2C%20%ED%9A%8C%EA%B3%84%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EB%93%B1%29%3A%0A4.%20%ED%9A%8C%EC%8B%A0%EB%B0%9B%EC%9D%84%20%EC%97%B0%EB%9D%BD%EC%B2%98%EC%99%80%20%ED%8E%B8%ED%95%9C%20%EC%8B%9C%EA%B0%84%3A%0A%0A%E2%80%BB%20%EC%A3%BC%EB%AF%BC%EB%93%B1%EB%A1%9D%EB%B2%88%ED%98%B8%2C%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%2C%20%EC%84%B8%EB%AC%B4%20%EC%84%9C%EB%A5%98%EB%8A%94%20%EC%9D%B4%20%EB%A9%94%EC%9D%BC%EC%97%90%20%EB%84%A3%EC%A7%80%20%EB%A7%90%EC%95%84%20%EC%A3%BC%EC%84%B8%EC%9A%94."
+                  ><b>이메일로 상담 요청</b
+                  ><span>cpa@js-accounting.co.kr</span></a
+                >
+              </div>
+              <ul class="tpl">
+                <li>
+                  이메일 버튼을 누르면 아래 항목이 적힌 메일 창이 열립니다.
+                </li>
+                <li>회사·기관명, 업종과 규모, 필요한 업무, 회신받을 연락처</li>
+              </ul>
+            </div>
+            <div class="card2">
+              <h3>고객 정보 보호 원칙</h3>
+              <ul class="rules">
+                <li>
+                  <b>홈페이지에서 개인정보를 받지 않습니다</b
+                  ><small
+                    >회원가입, 로그인, 상담 신청서가 없고, 방문 분석이나 광고용
+                    쿠키도 쓰지 않습니다.</small
+                  >
+                </li>
+                <li>
+                  <b>필요한 정보만, 필요한 때에 받습니다</b
+                  ><small
+                    >첫 상담에는 회사 개요와 필요한 업무만 여쭙습니다.
+                    주민등록번호, 계좌번호, 세무 서류는 이메일로 보내지
+                    마세요.</small
+                  >
+                </li>
+                <li>
+                  <b>세무 자료는 수임 후 정해진 방법으로만 주고받습니다</b
+                  ><small
+                    >업무를 맡은 뒤 암호를 건 파일 등 별도로 안내드리는 방법으로
+                    전달받습니다.</small
+                  >
+                </li>
+                <li>
+                  <b>법정 보존기간이 지나면 파기합니다</b
+                  ><small
+                    >세법에 따른 보존기간이 지난 자료는 복구할 수 없는 방법으로
+                    지웁니다.</small
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band" style="padding-block: 40px">
+      <div class="wrap">
+        <div>
+          <b>정수회계사무소</b>
+          <p>대표공인회계사 김정수</p>
+          <p>경기도 고양시 일산동구 백마로 195 엠시티타워 섹션동 8005호</p>
+        </div>
+        <div>
+          <p>전화 031-911-9751 · 팩스 031-913-9751</p>
+          <p>cpa@js-accounting.co.kr</p>
+          <p><a class="pp" href="privacy.html">개인정보 처리방침</a></p>
+          <p>© 2026 정수회계사무소</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      {
+        for (const b of document.querySelectorAll("[data-share]")) {
+          b.addEventListener("click", async () => {
+            const url = b.dataset.share,
+              title = b.dataset.title || document.title;
+            const st = document.getElementById(b.dataset.status);
+            const say = (t) => {
+              if (st) st.textContent = t;
+            };
+            try {
+              if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+                await navigator.share({ title, url });
+                say("");
+                return;
+              }
+              await navigator.clipboard.writeText(url);
+              say(
+                "링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 보내세요.",
+              );
+            } catch (e) {
+              if (e && e.name === "AbortError") return;
+              say("복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.");
+            }
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
