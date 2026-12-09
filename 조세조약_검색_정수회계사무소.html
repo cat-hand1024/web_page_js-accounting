@@ -1,0 +1,2086 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>정수회계사무소 세무이야기 - 독립적 인적용역 조세조약</title>
+    <meta
+      name="claude:search"
+      content="정수회계사무소 세무이야기의 독립적 인적용역 조세조약 검색 앱. 국가명을 입력하면 조약상 소득분류, 한국 과세요건, 비고를 보여준다. 블랙과 골드의 단정한 자문사 문서 양식이며 데이터는 사무소 구글 시트에서 자동으로 불러온다."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE10lEQVR4nJ1WTYgcVRD+qt7rnp7p7dns7GyyQtgkO+DPQfQk3uLdS0BETx4VBfESBM8Gz0EFieBRRAT1oidPigcv4kXBwGYjmJDdnVl356enu99PeejJ7vz0ZlcLhmHm1auvXv18VbTxwjc4kxBo6pdMPqeKPt0uAPEQB4gIABCVeAziI7T/AUCAwBuAKIgojCmsgwMA8EZMJvlIzBgQsJ4o/wcAIjgLYk4uqOY6R03oECAq31PGxxmf9V3/gR/uwTsoXR6cBYBgDccrut2h+jJA8A7eQqacJIAUx6sctyU7tN07ftQDV1irAvBGrV7S7Q6I4O2RvZkkA4CUqBQ1g4vPuu627W2D1aMBCN7odke3N8UZiGDB6rw+oXRCr3WgArt7ew6Dp5QJzqjWJd3eFFs8dPwsQgCJLVRrQ7c34W1ZZ3MABGe5saLbHXFmWqOEZgIA5gkmL0ITwRVq9TLHbTh75NwRgIBYr22C5guOCLmRNBciDFIpLETQT8VXlqWIXuuA1ZERPXHfG04uUP0c3OwDCYepvPdKvLGmXv+w/+rV6M0X6/WQ7vX8Wx/3R5koNV2cBO+olqjkvDu8DxVA5DhEqrk+iees+8bKM1f0c48HUYCbbyS//Gle/uDgq58ypapaiwAIN9dBXCJrABCPIOKoCe8XE0uENJdRLsbhj7/stedrSZ2+/jnfH/haQAu9RfCOawkFDTEpSDFAEM9hDBUCvtInZiiGCK69f3Dji1Er4c/fXb76dDgci+LFGwKlqbYE8SCUZSEU1Impkk6cwFo4j6RO11+K7+66L3/MAMQ18hX+AAIi4jAqH6cBiIB0UKULEUQBPdZigowyvxThxmuxYrr13eiH34qkQa4SA4AKy1p5FF0zYZjJrbebT20E1z/LrITvfJppRYqRG5xrkOYqepsVDYAIYs3imRdEAX3yffbRt/uHB3tPtEPFXgReuKbtbrqSmojpBAhnRECAhgAgsZl4WaQGzfLrllxZ7l5a+aeuRpmLAEQ6GxWxdTQoLioq5q8RRODNuAwRl0mRfARfzFATAECARo1qAfXzhhVduLBwofV6aBoCVFcFCN5IPgQxpLRISszYZwMwVw0mPyjiSOfdcWtk6iNT745bkc5HpkEV8RGwknwoRQpiQHQJCYjrP+C4jVmGFpAid5Av76RrG8nfzXAAoF8kv/eerKlCkZuPjwBErr8D76EVpAQQAWs/2JOVQ4qa8HaunxW5WKexTpeCFPDW61inAlpI2sR91985mqBTdC3edu9UxRQCcqI0u5rKa8podk5URUkIQGy7d8pVofxPHx8q7Yc9193Wax2xxdxIEFA3aw1NgwhjGwloPsMi0KHbv+sHu+Bgjq4faihte9tQgW5tiJsZaky+O26VRcHwit2s5yAd2oN7dm8LrKcrZaGTWdnd2/BWrV6GCLwDTWACttMPmnwLwArEdv+u3dt6uIodSxVVsLJ7W358qNc6VEsAgT9e6yZCAlC5ckk+tL1tP9g589oCQAd+1CvGByo5z811riVQmqayIgJ448cHvr/j+jvwZjruZwCQciEUd3jf9R9Q2KBwicI6qQCAOCNmPOkm8WB9kvWTAYDJBRVARIpU8uFRD4qACJPll8uhfCKrnrZdT/Zpnl6naProNML+F17za+7Z/bDcAAAAAElFTkSuQmCC"
+    />
+    <style>
+      /* 정수회계사무소 문서 기준 제8절: 블랙 #0A0A0A, 골드 #C9A227, 본문 #3A3A3A, 강조 상자 아이보리 #FAF8F3.
+   표 머리는 검정 바탕 골드 글자, 섹션 제목은 골드 번호 + 블랙 제목 + 골드 밑줄. 장식 없이 단정하게.
+   외부 스타일 라이브러리 없이 동작(인터넷이 끊겨도 모양 유지). */
+      :root {
+        --black: #0a0a0a;
+        --gold: #c9a227;
+        --gold-dk: #9a7b1f;
+        --ink: #3a3a3a;
+        --muted: #6b6b6b;
+        --line: #e4e0d6;
+        --ivory: #faf8f3;
+        --bg: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 24px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.6 "Malgun Gothic",
+          "맑은 고딕",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px 40px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar img {
+        height: 38px;
+        width: auto;
+        display: block;
+      }
+      .tb-r {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .lang {
+        padding: 6px 12px;
+        border: 1px solid var(--black);
+        border-radius: 4px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 34px;
+      }
+      .lang:hover {
+        background: var(--black);
+        color: var(--gold);
+      }
+      @media (max-width: 600px) {
+        .topbar .label {
+          display: none;
+        }
+      }
+      .topbar .label {
+        font-size: 12.5px;
+        color: var(--muted);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 22px 0 18px;
+        border-bottom: 2px solid var(--gold);
+      }
+      .badge {
+        display: inline-block;
+        background: var(--gold-dk);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14.5px;
+        padding: 9px 15px;
+        border-radius: 5px;
+        white-space: nowrap;
+      }
+      .head h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.25;
+        color: var(--black);
+        font-weight: 700;
+      }
+      .head p {
+        margin: 3px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .offline {
+        display: none;
+        margin: 16px 0 0;
+        padding: 10px 14px;
+        border: 1px solid #e8c9c4;
+        background: #fcf1ef;
+        color: #8a2b1f;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      .offline small {
+        display: block;
+        color: #9a5a50;
+        font-size: 12.5px;
+        margin-top: 2px;
+      }
+      .offline.show {
+        display: block;
+      }
+    </style>
+    <div class="wrap">
+      <div class="topbar">
+        <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAEeAloDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoooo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"
+          alt="JS CPA Firm"
+        />
+        <div class="tb-r">
+          <span class="label">정수회계사무소 · JS CPA Firm</span
+          ><button
+            type="button"
+            class="lang"
+            id="langBtn"
+            aria-label="Switch language"
+          >
+            English
+          </button>
+        </div>
+      </div>
+      <header class="head">
+        <span class="badge" data-i18n="badge">정수회계사무소 세무이야기</span>
+        <div>
+          <h1 data-i18n="title">독립적 인적용역 조세조약</h1>
+          <p data-i18n="subtitle">
+            Independent Personal Services · 국가별 소득분류와 한국 과세요건
+          </p>
+        </div>
+      </header>
+      <div class="offline" id="offline" role="status">
+        <span data-i18n="offline">실시간 연결이 되지 않습니다.</span>
+        <small id="offlineSub">2026. 12. 8. 기준 데이터를 표시합니다.</small>
+      </div>
+
+      <style>
+        .admin {
+          display: none;
+          margin: 16px 0 0;
+          padding: 14px 16px;
+          border: 1px dashed var(--gold);
+          background: var(--ivory);
+          border-radius: 6px;
+          font-size: 14px;
+        }
+        body.is-admin .admin {
+          display: block;
+        }
+        .admin h3 {
+          margin: 0 0 8px;
+          font-size: 14px;
+          color: var(--black);
+        }
+        .admin .row {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+          align-items: center;
+          margin-top: 8px;
+        }
+        .admin input[type="text"] {
+          flex: 1 1 320px;
+          padding: 8px 10px;
+          border: 1px solid #cfc9ba;
+          border-radius: 4px;
+          background: #fff;
+          font-size: 14px;
+        }
+        .admin select {
+          padding: 8px;
+          border: 1px solid #cfc9ba;
+          border-radius: 4px;
+          background: #fff;
+        }
+        .btn {
+          padding: 8px 14px;
+          border-radius: 4px;
+          border: 1px solid var(--black);
+          background: #fff;
+          cursor: pointer;
+          font-size: 14px;
+          min-height: 38px;
+        }
+        .btn.primary {
+          background: var(--black);
+          color: var(--gold);
+        }
+        .admin .stat {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--ink);
+        }
+        .dot {
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          background: #9a9a9a;
+          flex: none;
+        }
+        .dot.ok {
+          background: #2e7d32;
+        }
+        .dot.error {
+          background: #c62828;
+        }
+        .dot.loading {
+          background: var(--gold);
+        }
+        .admin .hint {
+          color: var(--muted);
+          font-size: 12.5px;
+          margin-top: 8px;
+        }
+      </style>
+      <section class="admin" id="adminPanel" aria-label="관리자 설정">
+        <h3>관리자 설정</h3>
+        <div class="stat">
+          <span class="dot" id="statusDot"></span
+          ><span id="statusText">확인 전</span>
+          <button class="btn" id="refreshBtn" type="button">
+            지금 새로고침
+          </button>
+        </div>
+        <div class="row">
+          <input
+            type="text"
+            id="sourceInput"
+            aria-label="데이터 주소"
+            placeholder="구글 시트 게시 CSV 주소"
+          />
+          <select id="intervalSelect" aria-label="자동 새로고침">
+            <option value="0">자동 새로고침 끔</option>
+            <option value="30">30초마다</option>
+            <option value="60">1분마다</option>
+            <option value="300">5분마다</option>
+          </select>
+        </div>
+        <div class="row">
+          <button class="btn" id="resetSettings" type="button">기본값</button>
+          <button class="btn primary" id="saveSettings" type="button">
+            저장 후 불러오기
+          </button>
+        </div>
+        <p class="hint">
+          이 화면은 주소 끝에 #admin을 붙였을 때만 보입니다. 데이터 수정 권한은
+          구글 시트 공유 설정으로 관리됩니다.
+        </p>
+      </section>
+
+      <style>
+        .sec {
+          margin-top: 30px;
+        }
+        .sec-h {
+          display: flex;
+          align-items: baseline;
+          gap: 10px;
+          margin: 0 0 14px;
+          padding-bottom: 7px;
+          border-bottom: 1px solid var(--gold);
+        }
+        .sec-h b {
+          color: var(--gold);
+          font-size: 17px;
+          font-weight: 700;
+        }
+        .sec-h h2 {
+          margin: 0;
+          font-size: 17px;
+          color: var(--black);
+        }
+        .sec-h span {
+          margin-left: auto;
+          font-size: 13px;
+          color: var(--muted);
+          white-space: nowrap;
+        }
+        .scope {
+          margin: 0 0 12px;
+          padding: 10px 14px;
+          background: var(--ivory);
+          border-left: 3px solid var(--gold);
+          font-size: 14px;
+          color: var(--ink);
+        }
+        .search {
+          position: relative;
+        }
+        .search svg {
+          position: absolute;
+          left: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #8c8c8c;
+        }
+        .search input {
+          width: 100%;
+          padding: 13px 14px 13px 44px;
+          border: 1.5px solid #cfc9ba;
+          border-radius: 6px;
+          font-size: 16px;
+          background: #fff;
+        }
+        .search input:focus {
+          border-color: var(--gold);
+          outline: none;
+        }
+      </style>
+      <section class="sec" aria-labelledby="s1">
+        <div class="sec-h">
+          <b>1.</b>
+          <h2 id="s1" data-i18n="s1">국가 검색</h2>
+          <span id="countLine"></span>
+        </div>
+        <p class="scope" data-i18n="scope">
+          이 앱은 조약 상대국 거주자가 국내에서 독립적 인적용역을 제공하는 경우,
+          용역수행지인 우리나라가 과세할 수 있는지를 보여줍니다.
+        </p>
+        <div class="search">
+          <svg
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="국가명을 입력하세요 (예: 미국, 일본, 독일)"
+            data-i18n-ph="search"
+            autocomplete="off"
+          />
+        </div>
+
+        <style>
+          .detail {
+            display: none;
+            margin-top: 16px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+          }
+          .detail.show {
+            display: block;
+          }
+          .detail table {
+            width: 100%;
+            border-collapse: collapse;
+          }
+          .detail thead th {
+            background: var(--black);
+            color: var(--gold);
+            text-align: left;
+            font-size: 15px;
+            padding: 11px 16px;
+            font-weight: 700;
+          }
+          .detail thead th small {
+            color: #bfb59a;
+            font-weight: 400;
+            margin-left: 8px;
+            font-size: 12.5px;
+          }
+          .detail td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--line);
+            vertical-align: top;
+            font-size: 15px;
+          }
+          .detail td:first-child {
+            width: 200px;
+            background: var(--ivory);
+            color: var(--black);
+            font-weight: 700;
+            font-size: 14px;
+          }
+          .detail td:first-child small {
+            display: block;
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px;
+          }
+          @media (max-width: 600px) {
+            .detail td {
+              display: block;
+              width: auto !important;
+            }
+            .detail td:first-child {
+              border-top: 1px solid var(--line);
+              padding-bottom: 4px;
+            }
+            .detail td:last-child {
+              border-top: 0;
+              padding-top: 4px;
+            }
+          }
+        </style>
+        <div class="detail" id="selectedCountry" aria-live="polite">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="2">
+                  <span id="countryName"></span><small id="countryKind"></small>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="lIncome">조약상 소득분류</td>
+                <td id="incomeType"></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="lReq">과세요건</span
+                  ><small data-i18n="lReqSub"
+                    >따로 표시가 없으면 하나라도 충족 시 한국에서 과세</small
+                  >
+                </td>
+                <td id="taxRequirement"></td>
+              </tr>
+              <tr>
+                <td data-i18n="lNote">비고 및 특이사항</td>
+                <td id="noteInfo"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <style>
+          .list {
+            margin-top: 16px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            max-height: 420px;
+            overflow-y: auto;
+          }
+          .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 11px 16px;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            background: #fff;
+            text-align: left;
+            cursor: pointer;
+            min-height: 44px;
+          }
+          .item:last-child {
+            border-bottom: 0;
+          }
+          .item:hover {
+            background: var(--ivory);
+          }
+          .item.on {
+            background: var(--ivory);
+            box-shadow: inset 3px 0 0 var(--gold);
+          }
+          .item .nm {
+            font-weight: 700;
+            color: var(--black);
+          }
+          .tag {
+            font-size: 12px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            border: 1px solid var(--black);
+            color: var(--black);
+          }
+          .tag.pe {
+            border-color: var(--gold-dk);
+            color: var(--gold-dk);
+          }
+          .empty {
+            padding: 22px 16px;
+            color: var(--muted);
+            text-align: center;
+          }
+        </style>
+        <div class="list" id="countryList"></div>
+      </section>
+
+      <style>
+        .terms {
+          border: 1px solid var(--line);
+          border-radius: 6px;
+          overflow: hidden;
+        }
+        .terms table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        .terms th {
+          background: var(--black);
+          color: var(--gold);
+          text-align: left;
+          font-size: 13.5px;
+          padding: 9px 14px;
+          white-space: nowrap;
+        }
+        .terms td {
+          padding: 10px 14px;
+          border-top: 1px solid var(--line);
+          vertical-align: top;
+          font-size: 14px;
+        }
+        .terms td:first-child {
+          width: 190px;
+          font-weight: 700;
+          color: var(--black);
+          white-space: nowrap;
+        }
+        .terms td:first-child small {
+          display: block;
+          font-weight: 400;
+          color: var(--muted);
+          font-size: 12px;
+        }
+        .note {
+          margin: 12px 0 0;
+          font-size: 13px;
+          color: var(--muted);
+        }
+        @media (max-width: 600px) {
+          .terms thead {
+            display: none;
+          }
+          .terms td {
+            display: block;
+            width: auto !important;
+          }
+          .terms td:first-child {
+            padding-bottom: 2px;
+          }
+          .terms td:last-child {
+            border-top: 0;
+            padding-top: 0;
+          }
+        }
+      </style>
+      <section class="sec" aria-labelledby="s2">
+        <div class="sec-h">
+          <b>2.</b>
+          <h2 id="s2" data-i18n="s2">용어 설명</h2>
+        </div>
+        <div class="terms">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thTerm">용어</th>
+                <th data-i18n="thDesc">설명</th>
+              </tr>
+            </thead>
+            <tbody id="termsBody"></tbody>
+          </table>
+        </div>
+        <p class="note" data-i18n="termsNote">
+          ※ 183일 계산 등 세부 기준은 조세조약마다 다르므로 실제 적용 시 해당
+          조세조약 원문을 확인해야 함.
+        </p>
+        <p class="note" style="margin-top: 4px" data-i18n="termsNote2">
+          ※ 국외에서 용역을 제공하는 경우에는 그 나라의 세법과 해당 조세조약
+          원문을 확인해야 함.
+        </p>
+      </section>
+
+      <style>
+        .disc {
+          margin-top: 30px;
+          padding: 14px 18px;
+          background: var(--ivory);
+          border-left: 3px solid var(--gold);
+          font-size: 13px;
+          color: var(--ink);
+        }
+        .disc h3 {
+          margin: 0 0 6px;
+          font-size: 14px;
+          color: var(--black);
+        }
+        .disc p {
+          margin: 0 0 5px;
+        }
+        .disc p:last-child {
+          margin: 0;
+        }
+        .foot {
+          margin-top: 22px;
+          padding-top: 12px;
+          border-top: 1px solid var(--line);
+          font-size: 12.5px;
+          color: var(--muted);
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+      </style>
+      <div class="disc" id="disc"></div>
+      <div class="foot">
+        <span data-i18n="footName">정수회계사무소 · JS CPA Firm</span
+        ><span data-i18n="footTel">대표번호 031-911-9751</span>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      style="
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        background: var(--black);
+        color: var(--gold);
+        padding: 9px 16px;
+        border-radius: 5px;
+        font-size: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      "
+    ></div>
+
+    <script>
+      {
+        // 1. 내장 데이터 – 구글 시트에 연결되지 않을 때만 사용 (2026-12-08 기준)
+        const DEFAULT_DATA = [
+          {
+            country: "가봉",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "그리스",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "남아프리카공화국",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 12개월 중 183일 초과 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "네덜란드",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "네팔",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "노르웨이",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "뉴질랜드",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "대만",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "덴마크",
+            income: "인적용역",
+            requirement: "① 183일 초과 체재 ② 국내 거주자 지급 ③ 국내 PE 부담",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "독일",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 12개월 중 183일 초과 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "라오스",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "라트비아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "러시아",
+            income: "인적용역",
+            requirement:
+              "① 국내 용역 수행 ② 고정시설 귀속 ③ 역년 중 183일 이상 체재 – 세 요건 모두 충족 시 과세",
+            note: "개인에게만 적용. 국세청 해설서는 '하나라도 충족 시'로 분류 – 적용 시 확인 필요 (영문본은 183일 초과)",
+          },
+          {
+            country: "루마니아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "룩셈부르크",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "르완다",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "리투아니아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "말레이시아",
+            income: "인적용역",
+            requirement:
+              "① 역년 중 183일 이상 체재 ② 국내 거주자 지급 또는 국내 PE 부담 대가가 역년 미화 3,000불 초과",
+            note: "개인/법인/단체 모두 적용, 고정시설 요건 없음",
+          },
+          {
+            country: "멕시코",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② (개인) 12개월 중 183일 초과 체재",
+            note: "개인/법인/단체 모두 적용(체재 요건은 개인)",
+          },
+          {
+            country: "모로코",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "몰타",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 역년 중 183일 초과 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "몽골",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "미국",
+            income: "인적용역",
+            requirement:
+              "① 과세연도 중 183일 이상 고정시설 유지 ② 과세연도 중 183일 이상 체재 ③ 과세연도 소득 미화 3,000불 초과",
+            note: "개인에게만 적용, 금액 요건 주의",
+          },
+          {
+            country: "미얀마",
+            income: "인적용역",
+            requirement:
+              "① 고정시설 보유 ② 183일 이상 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 회계연도 미화 12,000불 초과",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "바레인",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "방글라데시",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 과세연도 중 120일 초과 체재",
+            note: "체재 요건 120일 주의",
+          },
+          {
+            country: "베네수엘라",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "베트남",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "벨기에",
+            income: "인적용역",
+            requirement: "① 183일 초과 체재 ② 국내 거주자 지급 ③ 국내 PE 부담",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "벨라루스",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "불가리아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "브라질",
+            income: "인적용역",
+            requirement: "① 국내 법인 부담 ② 국내 PE 부담",
+            note: "용역회사 수행 시에도 적용",
+          },
+          {
+            country: "브루나이",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "사우디아라비아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "세르비아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "스리랑카",
+            income: "인적용역",
+            requirement: "국내 용역 수행 + 12개월 중 183일 초과 체재 시",
+            note: "개인에게만 적용, 시설 요건 없음",
+          },
+          {
+            country: "스웨덴",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "스위스",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 회계연도 중 183일 초과 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "스페인",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "슬로바키아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "슬로베니아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "싱가포르",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "아랍에미리트",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "아제르바이잔",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "아이슬란드",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "아일랜드",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "안도라공국",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "알바니아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "알제리",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "에스토니아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 12개월 중 183일 초과 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "에콰도르",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "에티오피아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "영국",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "오만",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "오스트리아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "요르단",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "우즈베키스탄",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "우크라이나",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "우루과이",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "이란",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "이스라엘",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "이집트",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 과세연도 중 183일 초과 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "이탈리아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "인도",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "인도네시아",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 역년 중 90일 초과 체재",
+            note: "체재 요건 90일로 매우 짧음",
+          },
+          {
+            country: "일본",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "중국",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 해당 연도 중 183일 초과 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "조지아",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "체코",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "칠레",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "카자흐스탄",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "카타르",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "캄보디아",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "캐나다",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 12개월 중 183일 초과 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "케냐",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "콜롬비아",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "쿠웨이트",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "크로아티아",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "키르기즈",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "타지키스탄",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "태국",
+            income: "인적용역",
+            requirement:
+              "① 고정시설 보유 ② 183일 초과 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 회계연도 미화 12,000불 초과",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "튀르키예",
+            income: "인적용역",
+            requirement: "① 183일 초과 체재 ② 국내 거주자 지급 ③ 국내 PE 부담",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "투르크메니스탄",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "튀니지",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "파나마",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+          {
+            country: "파키스탄",
+            income: "인적용역",
+            requirement:
+              "① 고정시설 보유 ② 183일 이상 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 과세연도 미화 10,000불 초과",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "파푸아뉴기니",
+            income: "인적용역",
+            requirement:
+              "① 고정시설 보유 ② 365일 중 6개월 초과 체재 ③ 365일 중 국내 거주자로부터 받은 대가 미화 10,000불 초과",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "페루",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "포르투갈",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "폴란드",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "프랑스",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 183일 이상 체재",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "피지",
+            income: "인적용역",
+            requirement:
+              "① 고정시설 보유 ② 183일 이상 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 연간 피지화 10,000불 초과",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "핀란드",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "필리핀",
+            income: "인적용역",
+            requirement: "① 고정시설 보유 ② 연간 120일 이상 체재",
+            note: "체재 요건 120일 주의",
+          },
+          {
+            country: "헝가리",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인/법인/단체 모두 적용",
+          },
+          {
+            country: "호주",
+            income: "인적용역",
+            requirement: "고정시설 보유 시",
+            note: "개인에게만 적용",
+          },
+          {
+            country: "홍콩",
+            income: "사업소득",
+            requirement: "국내 고정사업장(PE) 보유 시",
+            note: "독립적 인적용역 조항 없음",
+          },
+        ];
+
+        // 2. 설정 – 관리자 화면(#admin)에서만 변경
+        const STORE_KEY = "jscpa-treaty-settings-v2";
+        const SHEET_ID = "1J--YsCunO9baFhMogrnl5iefdKmenXMAlijIPbIWy6o"; // 조세조약_독립적인적용역_데이터
+        const SHEET_URL =
+          "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCAXZdmb9yI8sGLLCFrqcC5gOHreyxYmlMeQmKWwMwm2Ss8z9X8c-qU6dr_n_WYJu5ftdyXPLE3_sv/pub?output=csv";
+        const DEFAULT_SETTINGS = { source: SHEET_URL, interval: 60 };
+        const $ = (id) => document.getElementById(id);
+
+        // 2-1. 국문/영문 (영문 번역: 시트에 '국가(영문)', '과세요건(영문)', '비고(영문)' 열이 있으면 그것을 우선 사용)
+        const EN = {
+          country: {
+            가봉: "Gabon",
+            그리스: "Greece",
+            남아프리카공화국: "South Africa",
+            네덜란드: "Netherlands",
+            네팔: "Nepal",
+            노르웨이: "Norway",
+            뉴질랜드: "New Zealand",
+            대만: "Taiwan",
+            덴마크: "Denmark",
+            독일: "Germany",
+            라오스: "Laos",
+            라트비아: "Latvia",
+            러시아: "Russia",
+            루마니아: "Romania",
+            룩셈부르크: "Luxembourg",
+            르완다: "Rwanda",
+            리투아니아: "Lithuania",
+            말레이시아: "Malaysia",
+            멕시코: "Mexico",
+            모로코: "Morocco",
+            몰타: "Malta",
+            몽골: "Mongolia",
+            미국: "United States",
+            미얀마: "Myanmar",
+            바레인: "Bahrain",
+            방글라데시: "Bangladesh",
+            베네수엘라: "Venezuela",
+            베트남: "Vietnam",
+            벨기에: "Belgium",
+            벨라루스: "Belarus",
+            불가리아: "Bulgaria",
+            브라질: "Brazil",
+            브루나이: "Brunei",
+            사우디아라비아: "Saudi Arabia",
+            세르비아: "Serbia",
+            스리랑카: "Sri Lanka",
+            스웨덴: "Sweden",
+            스위스: "Switzerland",
+            스페인: "Spain",
+            슬로바키아: "Slovakia",
+            슬로베니아: "Slovenia",
+            싱가포르: "Singapore",
+            아랍에미리트: "United Arab Emirates",
+            아제르바이잔: "Azerbaijan",
+            아이슬란드: "Iceland",
+            아일랜드: "Ireland",
+            안도라공국: "Andorra",
+            알바니아: "Albania",
+            알제리: "Algeria",
+            에스토니아: "Estonia",
+            에콰도르: "Ecuador",
+            에티오피아: "Ethiopia",
+            영국: "United Kingdom",
+            오만: "Oman",
+            오스트리아: "Austria",
+            요르단: "Jordan",
+            우즈베키스탄: "Uzbekistan",
+            우크라이나: "Ukraine",
+            우루과이: "Uruguay",
+            이란: "Iran",
+            이스라엘: "Israel",
+            이집트: "Egypt",
+            이탈리아: "Italy",
+            인도: "India",
+            인도네시아: "Indonesia",
+            일본: "Japan",
+            중국: "China",
+            조지아: "Georgia",
+            체코: "Czech Republic",
+            칠레: "Chile",
+            카자흐스탄: "Kazakhstan",
+            카타르: "Qatar",
+            캄보디아: "Cambodia",
+            캐나다: "Canada",
+            케냐: "Kenya",
+            콜롬비아: "Colombia",
+            쿠웨이트: "Kuwait",
+            크로아티아: "Croatia",
+            키르기즈: "Kyrgyzstan",
+            타지키스탄: "Tajikistan",
+            태국: "Thailand",
+            튀르키예: "Türkiye",
+            투르크메니스탄: "Turkmenistan",
+            튀니지: "Tunisia",
+            파나마: "Panama",
+            파키스탄: "Pakistan",
+            파푸아뉴기니: "Papua New Guinea",
+            페루: "Peru",
+            포르투갈: "Portugal",
+            폴란드: "Poland",
+            프랑스: "France",
+            피지: "Fiji",
+            핀란드: "Finland",
+            필리핀: "Philippines",
+            헝가리: "Hungary",
+            호주: "Australia",
+            홍콩: "Hong Kong",
+          },
+          income: {
+            인적용역: "Independent personal services",
+            사업소득: "Business profits",
+          },
+          requirement: {
+            "① 183일 초과 체재 ② 국내 거주자 지급 ③ 국내 PE 부담":
+              "(1) Presence in Korea of more than 183 days (2) Paid by a resident of Korea (3) Borne by a PE in Korea",
+            "① 고정시설 보유 ② (개인) 12개월 중 183일 초과 체재":
+              "(1) Fixed base in Korea (2) (Individuals) presence in Korea of more than 183 days in any 12-month period",
+            "① 고정시설 보유 ② 12개월 중 183일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 183 days in any 12-month period",
+            "① 고정시설 보유 ② 183일 이상 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 과세연도 미화 10,000불 초과":
+              "(1) Fixed base in Korea (2) Presence in Korea of 183 days or more (3) Fees paid by a resident of Korea or borne by a PE or fixed base in Korea exceeding USD 10,000 in the taxable year",
+            "① 고정시설 보유 ② 183일 이상 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 연간 피지화 10,000불 초과":
+              "(1) Fixed base in Korea (2) Presence in Korea of 183 days or more (3) Fees paid by a resident of Korea or borne by a PE or fixed base in Korea exceeding FJD 10,000 a year",
+            "① 고정시설 보유 ② 183일 이상 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 회계연도 미화 12,000불 초과":
+              "(1) Fixed base in Korea (2) Presence in Korea of 183 days or more (3) Fees paid by a resident of Korea or borne by a PE or fixed base in Korea exceeding USD 12,000 in the fiscal year",
+            "① 고정시설 보유 ② 183일 초과 체재 ③ 국내 거주자 지급 또는 국내 PE·고정시설 부담 대가가 회계연도 미화 12,000불 초과":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 183 days (3) Fees paid by a resident of Korea or borne by a PE or fixed base in Korea exceeding USD 12,000 in the fiscal year",
+            "① 고정시설 보유 ② 365일 중 6개월 초과 체재 ③ 365일 중 국내 거주자로부터 받은 대가 미화 10,000불 초과":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 6 months in any 365-day period (3) Fees from residents of Korea exceeding USD 10,000 in any 365-day period",
+            "① 고정시설 보유 ② 과세연도 중 120일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 120 days in the taxable year",
+            "① 고정시설 보유 ② 과세연도 중 183일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 183 days in the taxable year",
+            "① 고정시설 보유 ② 역년 중 183일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 183 days in the calendar year",
+            "① 고정시설 보유 ② 역년 중 90일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 90 days in the calendar year",
+            "① 고정시설 보유 ② 연간 120일 이상 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of 120 days or more in a year",
+            "① 고정시설 보유 ② 연간 183일 이상 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of 183 days or more in a year",
+            "① 고정시설 보유 ② 해당 연도 중 183일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 183 days in the year concerned",
+            "① 고정시설 보유 ② 회계연도 중 183일 초과 체재":
+              "(1) Fixed base in Korea (2) Presence in Korea of more than 183 days in the fiscal year",
+            "① 과세연도 중 183일 이상 고정시설 유지 ② 과세연도 중 183일 이상 체재 ③ 과세연도 소득 미화 3,000불 초과":
+              "(1) Fixed base maintained for 183 days or more in the taxable year (2) Presence in Korea of 183 days or more in the taxable year (3) Income exceeding USD 3,000 in the taxable year",
+            "① 국내 법인 부담 ② 국내 PE 부담":
+              "(1) Borne by a company resident in Korea (2) Borne by a PE in Korea",
+            "① 국내 용역 수행 ② 고정시설 귀속 ③ 역년 중 183일 이상 체재 – 세 요건 모두 충족 시 과세":
+              "(1) Services performed in Korea (2) Income attributable to a fixed base (3) Presence in Korea of 183 days or more in the calendar year – taxable only if all three are met",
+            "① 역년 중 183일 이상 체재 ② 국내 거주자 지급 또는 국내 PE 부담 대가가 역년 미화 3,000불 초과":
+              "(1) Presence in Korea of 183 days or more in the calendar year (2) Fees paid by a resident of Korea or borne by a PE in Korea exceeding USD 3,000 in the calendar year",
+            "고정시설 보유 시": "If there is a fixed base in Korea",
+            "국내 고정사업장(PE) 보유 시":
+              "If there is a permanent establishment (PE) in Korea",
+            "국내 용역 수행 + 12개월 중 183일 초과 체재 시":
+              "Services performed in Korea and presence in Korea of more than 183 days in any 12-month period",
+          },
+          note: {
+            "개인/법인/단체 모두 적용":
+              "Applies to individuals, companies and other entities",
+            "개인/법인/단체 모두 적용(체재 요건은 개인)":
+              "Applies to individuals, companies and other entities (the presence test applies to individuals)",
+            "개인/법인/단체 모두 적용, 고정시설 요건 없음":
+              "Applies to individuals, companies and other entities; no fixed base test",
+            "개인에게만 적용": "Applies to individuals only",
+            "개인에게만 적용, 금액 요건 주의":
+              "Applies to individuals only; note the income threshold",
+            "개인에게만 적용, 시설 요건 없음":
+              "Applies to individuals only; no fixed base test",
+            "개인에게만 적용. 국세청 해설서는 '하나라도 충족 시'로 분류 – 적용 시 확인 필요 (영문본은 183일 초과)":
+              "Applies to individuals only. The NTS guidebook treats any one condition as sufficient – verify before applying (English treaty text: more than 183 days)",
+            "독립적 인적용역 조항 없음":
+              "No independent personal services article",
+            "용역회사 수행 시에도 적용":
+              "Also applies when services are performed through a professional firm (sociedade civil)",
+            "체재 요건 120일 주의": "Note the 120-day presence test",
+            "체재 요건 90일로 매우 짧음": "Note the short 90-day presence test",
+          },
+        };
+        const I18N = {
+          ko: {
+            badge: "정수회계사무소 세무이야기",
+            title: "독립적 인적용역 조세조약",
+            subtitle:
+              "Independent Personal Services · 국가별 소득분류와 한국 과세요건",
+            offline: "실시간 연결이 되지 않습니다.",
+            offSub0: "2026. 12. 8. 기준 데이터를 표시합니다.",
+            offSub1: "마지막으로 받은 데이터를 표시합니다.",
+            s1: "국가 검색",
+            count: (n) => `검색 결과 <strong>${n}</strong>개 국가`,
+            search: "국가명을 입력하세요 (예: 미국, 일본, 독일)",
+            lIncome: "조약상 소득분류",
+            lReq: "과세요건",
+            lReqSub: "따로 표시가 없으면 하나라도 충족 시 한국에서 과세",
+            lNote: "비고 및 특이사항",
+            hasArt: "독립적 인적용역 조항 있음",
+            noArt: "독립적 인적용역 조항 없음",
+            tagIps: "인적용역",
+            tagPe: "PE",
+            empty: "검색 결과가 없습니다",
+            s2: "용어 설명",
+            thTerm: "용어",
+            thDesc: "설명",
+            termsNote:
+              "※ 183일 계산 등 세부 기준은 조세조약마다 다르므로 실제 적용 시 해당 조세조약 원문을 확인해야 함.",
+            termsNote2:
+              "※ 국외에서 용역을 제공하는 경우에는 그 나라의 세법과 해당 조세조약 원문을 확인해야 함.",
+            scope:
+              "이 앱은 조약 상대국 거주자가 국내에서 독립적 인적용역을 제공하는 경우, 용역수행지인 우리나라가 과세할 수 있는지를 보여줍니다.",
+            footName: "정수회계사무소 · JS CPA Firm",
+            footTel: "대표번호 031-911-9751",
+            langBtn: "English",
+            updated: (n) => `데이터가 업데이트되었습니다 (${n}개 국가)`,
+            nochange: "변경된 내용이 없습니다",
+            discTitle: "[면책조항]",
+          },
+          en: {
+            badge: "JS CPA Firm Tax Insights",
+            title: "Tax Treaties: Independent Personal Services",
+            subtitle:
+              "Income category and conditions for Korean taxation, by country",
+            offline: "Live connection is unavailable.",
+            offSub0: "Showing data as of December 8, 2026.",
+            offSub1: "Showing the last data received.",
+            s1: "Country search",
+            count: (n) =>
+              `<strong>${n}</strong> ${n === 1 ? "country" : "countries"}`,
+            search: "Type a country name (e.g., United States, Japan, Germany)",
+            lIncome: "Treaty income category",
+            lReq: "Conditions for Korean taxation",
+            lReqSub:
+              "Unless stated otherwise, Korea may tax if any one condition is met",
+            lNote: "Notes",
+            hasArt: "Has an independent personal services article",
+            noArt: "No independent personal services article",
+            tagIps: "IPS",
+            tagPe: "PE",
+            empty: "No matching countries",
+            s2: "Terms",
+            thTerm: "Term",
+            thDesc: "Meaning",
+            termsNote:
+              "Note: Detailed rules, such as how 183 days are counted, differ by treaty. Always check the treaty text itself.",
+            termsNote2:
+              "Note: For services performed outside Korea, check the rules of that country and the treaty text.",
+            scope:
+              "This app covers residents of Korea's treaty partners who perform independent personal services in Korea. It shows when Korea, as the country where the services are performed, may tax that income.",
+            footName: "JS CPA Firm (정수회계사무소)",
+            footTel: "Tel. +82-31-911-9751",
+            langBtn: "한국어",
+            updated: (n) => `Data updated (${n} countries)`,
+            nochange: "No changes",
+            discTitle: "[Disclaimer]",
+          },
+        };
+        const TERMS = {
+          ko: [
+            [
+              "고정사업장(PE)",
+              "Permanent Establishment",
+              "외국 기업이 국내에서 사업을 하는 고정된 장소(지점, 사무소 등)를 말함. 독립적 인적용역 조항이 없는 나라는 사업소득으로 보아 국내 고정사업장이 있을 때만 과세함",
+            ],
+            [
+              "고정시설",
+              "Fixed Base",
+              "비거주자가 전문직업적 용역을 수행하기 위해 국내에서 정기적으로 이용하는 장소(사무실 등)를 말함",
+            ],
+            [
+              "체재일수",
+              "",
+              "국내에 머문 날을 모두 합한 일수를 말함. 여러 번 나누어 머물러도 합산함",
+            ],
+            [
+              "기간 기준",
+              "",
+              "역년은 1. 1.부터 12. 31.까지, 회계연도·과세연도는 조약 당사국의 과세 기간, 12개월은 연속된 어느 12개월 기간을 말함",
+            ],
+            [
+              "이상 · 초과",
+              "",
+              '"183일 이상"은 183일째부터, "183일 초과"는 184일째부터 요건을 충족함',
+            ],
+            [
+              "인적용역 · PE 표시",
+              "",
+              '목록의 "인적용역"은 독립적 인적용역 조항이 있는 나라, "PE"는 조항이 없어 사업소득 조항을 적용하는 나라임',
+            ],
+          ],
+          en: [
+            [
+              "Permanent establishment (PE)",
+              "",
+              "A fixed place through which a foreign enterprise carries on business in Korea (a branch, an office, etc.). Where a treaty has no independent personal services article, the income is treated as business profits and Korea may tax it only if there is a PE in Korea",
+            ],
+            [
+              "Fixed base",
+              "",
+              "A place in Korea regularly available to a non-resident for performing professional services (an office, etc.)",
+            ],
+            [
+              "Days of presence",
+              "",
+              "Total days spent in Korea. Separate visits are added together",
+            ],
+            [
+              "Period",
+              "",
+              "Calendar year: January 1 to December 31. Fiscal or taxable year: the taxing period of the treaty country. 12 months: any consecutive 12-month period",
+            ],
+            [
+              '"183 days or more" / "more than 183 days"',
+              "",
+              '"183 days or more" is met from day 183; "more than 183 days" is met from day 184',
+            ],
+            [
+              "IPS / PE tags",
+              "",
+              '"IPS" marks countries whose treaty has an independent personal services article; "PE" marks countries without one, where the business profits article applies',
+            ],
+          ],
+        };
+        const DISC = {
+          ko: [
+            "① 이 앱은 2026년 12월 8일 현재 우리나라가 체결한 조세조약 원문과 국세청 공개 자료를 바탕으로 정수회계사무소가 정리한 일반 참고자료이며, 개별 사안에 대한 세무 자문이나 의견 표명이 아닙니다.",
+            "② 조세조약의 적용 여부는 거주자 판정, 소득의 실질과 구분, 체재일수 계산, 개정의정서·다자간협약(MLI)의 적용, 국내 세법 규정 등 개별 사실관계에 따라 달라집니다. 신고, 원천징수, 계약 등 의사결정을 하기 전에는 반드시 해당 조세조약 원문과 관련 법령을 확인하고 전문가와 상담하시기 바랍니다.",
+            "③ 표시된 내용은 요약 과정에서 원문의 조건이나 예외가 생략되었을 수 있으며, 법령 개정, 조약의 개정·발효, 과세관청의 해석 변경, 데이터 반영 시점의 차이 등으로 실제와 다를 수 있습니다. 이 자료와 조약 원문이 다를 경우 조약 원문이 우선합니다.",
+            "④ 정수회계사무소는 이 앱 내용의 정확성, 완전성, 최신성을 보증하지 않으며, 이를 이용하거나 신뢰하여 발생한 직접·간접 손해(가산세 등 포함)에 대하여 법령이 허용하는 범위에서 책임을 지지 않습니다.",
+            "⑤ 이 앱은 무상으로 제공되며, 정수회계사무소의 사전 서면 동의 없이 내용을 변경하여 배포하거나 상업적으로 이용할 수 없습니다. 정수회계사무소는 사전 통지 없이 내용을 변경하거나 제공을 중단할 수 있습니다.",
+            "⑥ 국문과 영문의 내용이 서로 다를 경우 국문이 우선합니다.",
+          ],
+          en: [
+            "(1) This app is general reference material prepared by JS CPA Firm based on the texts of Korea's tax treaties and publicly available National Tax Service materials as of December 8, 2026. It does not constitute tax advice or an opinion on any specific matter.",
+            "(2) Whether a treaty applies depends on the specific facts, including residence, the nature and classification of the income, the counting of days, amending protocols, the Multilateral Instrument (MLI), and Korean domestic tax law. Before filing, withholding, contracting or making any other decision, you must check the relevant treaty text and laws and consult a qualified professional.",
+            "(3) Conditions or exceptions in the original texts may have been omitted in summarizing, and the information may differ from current law due to legislative amendments, treaty amendments or entry into force, changes in the tax authority's interpretation, or the timing of data updates. If this material differs from the treaty text, the treaty text prevails.",
+            "(4) JS CPA Firm does not warrant the accuracy, completeness or currency of this app, and to the extent permitted by law accepts no liability for any direct or indirect loss (including penalty taxes) arising from its use or reliance on it.",
+            "(5) This app is provided free of charge. It may not be modified and redistributed, or used commercially, without the prior written consent of JS CPA Firm. JS CPA Firm may change the content or discontinue the app without prior notice.",
+            "(6) If the Korean and English versions differ, the Korean version prevails.",
+          ],
+        };
+        const LANG_KEY = "jscpa-treaty-lang";
+        let lang = (() => {
+          try {
+            return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ko";
+          } catch (e) {
+            return "ko";
+          }
+        })();
+        const L = (k) => I18N[lang][k];
+        const dName = (c) =>
+          lang === "en"
+            ? c.countryEn || EN.country[c.country] || c.country
+            : c.country;
+        const dIncome = (c) =>
+          lang === "en" ? EN.income[c.income] || c.income : c.income;
+        const dReq = (c) =>
+          lang === "en"
+            ? c.requirementEn || EN.requirement[c.requirement] || c.requirement
+            : c.requirement;
+        const dNote = (c) =>
+          lang === "en" ? c.noteEn || EN.note[c.note] || c.note : c.note;
+
+        function loadSettings() {
+          try {
+            return {
+              ...DEFAULT_SETTINGS,
+              ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}"),
+            };
+          } catch (e) {
+            return { ...DEFAULT_SETTINGS };
+          }
+        }
+        function saveSettings(s) {
+          try {
+            localStorage.setItem(STORE_KEY, JSON.stringify(s));
+          } catch (e) {}
+        }
+
+        let settings = loadSettings();
+        let taxData = sortData(DEFAULT_DATA.slice());
+        let dataSignature = "";
+        let selectedCountry = null;
+        let pollTimer = null;
+        let loading = false;
+        let suppressNextToast = false;
+
+        // 3. 데이터 읽기
+        const FIELD_MAP = {
+          국가: "country",
+          국가명: "country",
+          country: "country",
+          소득분류: "income",
+          "조약상 소득분류": "income",
+          income: "income",
+          과세요건: "requirement",
+          requirement: "requirement",
+          비고: "note",
+          "비고 및 특이사항": "note",
+          note: "note",
+          "국가(영문)": "countryEn",
+          "country (en)": "countryEn",
+          "과세요건(영문)": "requirementEn",
+          "requirement (en)": "requirementEn",
+          "비고(영문)": "noteEn",
+          "note (en)": "noteEn",
+        };
+        const mapKey = (k) =>
+          FIELD_MAP[String(k).trim()] ||
+          FIELD_MAP[String(k).trim().toLowerCase()];
+
+        function decodeText(buf) {
+          let text;
+          try {
+            text = new TextDecoder("utf-8", { fatal: true }).decode(buf);
+          } catch (e) {
+            text = new TextDecoder("euc-kr").decode(buf);
+          }
+          return text.replace(/^﻿/, "");
+        }
+        function parseCSV(text) {
+          const rows = [];
+          let row = [];
+          let field = "";
+          let q = false;
+          for (let i = 0; i < text.length; i++) {
+            const c = text[i];
+            if (q) {
+              if (c === '"') {
+                if (text[i + 1] === '"') {
+                  field += '"';
+                  i++;
+                } else q = false;
+              } else field += c;
+            } else if (c === '"') q = true;
+            else if (c === ",") {
+              row.push(field);
+              field = "";
+            } else if (c === "\n" || c === "\r") {
+              if (c === "\r" && text[i + 1] === "\n") i++;
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = "";
+            } else field += c;
+          }
+          if (field !== "" || row.length) {
+            row.push(field);
+            rows.push(row);
+          }
+          return rows.filter((r) => r.some((v) => v.trim() !== ""));
+        }
+        function normalize(list) {
+          return list
+            .map((obj) => {
+              const out = {
+                country: "",
+                income: "",
+                requirement: "",
+                note: "",
+                countryEn: "",
+                requirementEn: "",
+                noteEn: "",
+              };
+              for (const [k, v] of Object.entries(obj)) {
+                const key = mapKey(k);
+                if (key) out[key] = String(v ?? "").trim();
+              }
+              return out;
+            })
+            .filter((r) => r.country);
+        }
+        function parseData(text) {
+          const t = text.trim();
+          if (t.startsWith("[") || t.startsWith("{")) {
+            const j = JSON.parse(t);
+            return normalize(
+              Array.isArray(j) ? j : j.data || j.countries || [],
+            );
+          }
+          const rows = parseCSV(t);
+          if (rows.length < 2) return [];
+          const keys = rows[0].map(mapKey);
+          if (!keys.includes("country"))
+            throw new Error('첫 줄에 "국가" 열이 없음');
+          return normalize(
+            rows
+              .slice(1)
+              .map((r) =>
+                Object.fromEntries(
+                  keys.map((k, i) => [k || "_" + i, r[i] ?? ""]),
+                ),
+              ),
+          );
+        }
+        function sortData(arr) {
+          return arr.sort((a, b) => a.country.localeCompare(b.country, "ko"));
+        }
+        const viewSort = (arr) =>
+          lang === "en"
+            ? arr.slice().sort((a, b) => dName(a).localeCompare(dName(b), "en"))
+            : arr;
+
+        // 구글 시트는 JSONP(gviz)로 먼저 읽음 → 파일을 더블클릭으로 열어도 동작
+        function loadGviz(id) {
+          return new Promise((resolve, reject) => {
+            const cb = "__gv" + Date.now() + Math.floor(Math.random() * 1000);
+            const sc = document.createElement("script");
+            const done = () => {
+              clearTimeout(t);
+              try {
+                delete window[cb];
+              } catch (e) {
+                window[cb] = undefined;
+              }
+              sc.remove();
+            };
+            const t = setTimeout(() => {
+              done();
+              reject(new Error("시간 초과"));
+            }, 15000);
+            window[cb] = (d) => {
+              done();
+              if (!d || d.status !== "ok" || !d.table)
+                return reject(new Error("시트 응답 오류"));
+              const keys = d.table.cols.map((c) => c.label);
+              resolve(
+                normalize(
+                  d.table.rows.map((r) =>
+                    Object.fromEntries(
+                      keys.map((k, i) => [k, r.c[i] ? (r.c[i].v ?? "") : ""]),
+                    ),
+                  ),
+                ),
+              );
+            };
+            sc.onerror = () => {
+              done();
+              reject(new Error("시트에 접근할 수 없음"));
+            };
+            sc.src =
+              "https://docs.google.com/spreadsheets/d/" +
+              id +
+              "/gviz/tq?tqx=out:json;responseHandler:" +
+              cb +
+              "&headers=1&_=" +
+              Date.now();
+            document.head.appendChild(sc);
+          });
+        }
+        async function loadSource(src) {
+          if (src === SHEET_URL) {
+            try {
+              return await loadGviz(SHEET_ID);
+            } catch (e) {
+              /* CSV 방식으로 재시도 */
+            }
+          }
+          const res = await fetch(src, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return parseData(decodeText(await res.arrayBuffer()));
+        }
+
+        // 4. 불러오기 + 변경 감지
+        async function refresh(manual = false) {
+          if (loading) return;
+          const src = (settings.source || "").trim();
+          if (!src) {
+            setStatus("error", "데이터 주소가 비어 있음");
+            return;
+          }
+          loading = true;
+          setStatus("loading", "불러오는 중");
+          try {
+            const data = sortData(await loadSource(src));
+            if (!data.length) throw new Error("데이터 0건");
+            const sig = JSON.stringify(data);
+            if (sig !== dataSignature) {
+              const quiet = dataSignature === "" || suppressNextToast;
+              dataSignature = sig;
+              taxData = data;
+              applySearch();
+              refreshSelectedPanel();
+              if (!quiet) toast(L("updated")(data.length));
+            } else if (manual) toast(L("nochange"));
+            suppressNextToast = false;
+            setStatus(
+              "ok",
+              `연결됨 · ${data.length}개 국가 · ${timeNow()} 확인`,
+            );
+          } catch (e) {
+            setStatus(
+              "error",
+              `연결 실패(${e.message}) · ${dataSignature ? "마지막으로 받은 데이터" : "내장 데이터"} 표시 중`,
+            );
+          } finally {
+            loading = false;
+          }
+        }
+        function startPolling() {
+          clearInterval(pollTimer);
+          const sec = Number(settings.interval) || 0;
+          if (sec > 0)
+            pollTimer = setInterval(() => {
+              if (!document.hidden) refresh();
+            }, sec * 1000);
+        }
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) refresh();
+        });
+
+        // 5. 화면
+        function escapeHtml(s) {
+          return String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        }
+        function currentFiltered() {
+          const term = $("searchInput").value.trim().toLowerCase();
+          return viewSort(
+            taxData.filter(
+              (item) =>
+                item.country.toLowerCase().includes(term) ||
+                dName(item).toLowerCase().includes(term),
+            ),
+          );
+        }
+        function applySearch() {
+          renderCountries(currentFiltered());
+        }
+        const isPE = (item) => item.income === "사업소득";
+        function renderCountries(list) {
+          $("countLine").innerHTML = L("count")(list.length);
+          $("countryList").innerHTML = list.length
+            ? list
+                .map(
+                  (item) => `
+                <button type="button" class="item${selectedCountry === item.country ? " on" : ""}" data-country="${escapeHtml(item.country)}">
+                    <span class="nm">${escapeHtml(dName(item))}</span>
+                    <span class="tag${isPE(item) ? " pe" : ""}">${isPE(item) ? L("tagPe") : L("tagIps")}</span>
+                </button>`,
+                )
+                .join("")
+            : `<div class="empty">${L("empty")}</div>`;
+        }
+        function showCountry(c) {
+          $("selectedCountry").classList.add("show");
+          $("countryName").textContent = dName(c);
+          $("countryKind").textContent = isPE(c) ? L("noArt") : L("hasArt");
+          $("incomeType").textContent = dIncome(c);
+          $("taxRequirement").textContent = dReq(c);
+          $("noteInfo").textContent = dNote(c);
+        }
+        function refreshSelectedPanel() {
+          if (!selectedCountry) return;
+          const c = taxData.find((x) => x.country === selectedCountry);
+          if (c) showCountry(c);
+          else {
+            selectedCountry = null;
+            $("selectedCountry").classList.remove("show");
+          }
+        }
+        $("countryList").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-country]");
+          if (!btn) return;
+          const c = taxData.find((x) => x.country === btn.dataset.country);
+          if (!c) return;
+          selectedCountry = c.country;
+          showCountry(c);
+          applySearch();
+          $("selectedCountry").scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        });
+        $("searchInput").addEventListener("input", applySearch);
+
+        // 6. 상태 표시 – 평소에는 숨기고, 연결이 끊기면 안내만 표시
+        function timeNow() {
+          const d = new Date(),
+            z = (n) => String(n).padStart(2, "0");
+          return `${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
+        }
+        function setStatus(kind, text) {
+          $("statusDot").className = "dot " + kind;
+          $("statusText").textContent = text;
+          if (kind === "error") {
+            $("offlineSub").textContent = dataSignature
+              ? L("offSub1")
+              : L("offSub0");
+            $("offline").classList.add("show");
+          } else if (kind === "ok") $("offline").classList.remove("show");
+        }
+        let toastTimer = null;
+        function toast(msg) {
+          const t = $("toast");
+          t.textContent = msg;
+          t.style.opacity = "1";
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            t.style.opacity = "0";
+          }, 2500);
+        }
+
+        // 7. 관리자 화면 (#admin)
+        function applyAdmin() {
+          const on = location.hash === "#admin";
+          document.body.classList.toggle("is-admin", on);
+          if (on) {
+            $("sourceInput").value = settings.source;
+            $("intervalSelect").value = String(settings.interval);
+          }
+        }
+        window.addEventListener("hashchange", applyAdmin);
+        $("refreshBtn").addEventListener("click", () => refresh(true));
+        $("resetSettings").addEventListener("click", () => {
+          $("sourceInput").value = DEFAULT_SETTINGS.source;
+          $("intervalSelect").value = String(DEFAULT_SETTINGS.interval);
+        });
+        $("saveSettings").addEventListener("click", () => {
+          settings = {
+            source: $("sourceInput").value.trim(),
+            interval: Number($("intervalSelect").value),
+          };
+          saveSettings(settings);
+          suppressNextToast = true;
+          startPolling();
+          refresh(true);
+        });
+
+        // 7-1. 언어 전환
+        function applyLang() {
+          document.documentElement.lang = lang;
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const v = L(el.dataset.i18n);
+            if (typeof v === "string") el.textContent = v;
+          });
+          document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+            el.placeholder = L(el.dataset.i18nPh);
+          });
+          $("langBtn").textContent = L("langBtn");
+          $("termsBody").innerHTML = TERMS[lang]
+            .map(
+              ([a, b, d]) =>
+                `<tr><td>${escapeHtml(a)}${b ? `<small>${escapeHtml(b)}</small>` : ""}</td><td>${escapeHtml(d)}</td></tr>`,
+            )
+            .join("");
+          $("disc").innerHTML =
+            `<h3>${L("discTitle")}</h3>` +
+            DISC[lang].map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+          if ($("offline").classList.contains("show"))
+            $("offlineSub").textContent = dataSignature
+              ? L("offSub1")
+              : L("offSub0");
+          document.title =
+            lang === "en"
+              ? "JS CPA Firm - Tax Treaties: Independent Personal Services"
+              : "정수회계사무소 세무이야기 - 독립적 인적용역 조세조약";
+          applySearch();
+          refreshSelectedPanel();
+        }
+        $("langBtn").addEventListener("click", () => {
+          lang = lang === "en" ? "ko" : "en";
+          try {
+            localStorage.setItem(LANG_KEY, lang);
+          } catch (e) {}
+          applyLang();
+        });
+
+        // 8. 시작
+        applyLang();
+        applyAdmin();
+        applySearch();
+        refresh();
+        startPolling();
+      }
+    </script>
+  </body>
+</html>
