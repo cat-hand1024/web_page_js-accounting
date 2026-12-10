@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -71,6 +71,7 @@
         color: var(--ink);
         font:
           16px/1.65 "Noto Sans KR",
+          "Noto Sans",
           system-ui,
           sans-serif;
         overflow-x: clip;
@@ -143,7 +144,7 @@
         margin: 0 auto;
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 14px;
         padding: 10px max(5vw, 16px);
       }
       .brand {
@@ -173,7 +174,7 @@
         flex: none;
         text-decoration: none;
         font-size: 15px;
-        padding: 10px 12px;
+        padding: 10px 11px;
         border-radius: 6px;
         color: #d9dce1;
       }
@@ -181,6 +182,31 @@
       nav a:focus-visible {
         background: #ffffff14;
         color: #fff;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+      }
+      .lang-btn {
+        background: transparent;
+        color: #fff;
+        border: 1px solid #ffffff48;
+        border-radius: 6px;
+        padding: 9px 12px;
+        font:
+          700 13px/1 "Noto Sans",
+          "Noto Sans KR",
+          sans-serif;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .lang-btn:hover,
+      .lang-btn:focus-visible {
+        border-color: var(--gold);
+        color: var(--gold);
+        outline: none;
       }
       .call {
         flex: none;
@@ -215,9 +241,9 @@
         z-index: 2;
       }
       .hero h1 {
-        font-size: clamp(44px, 6.4vw, 84px);
+        font-size: clamp(40px, 5.8vw, 76px);
         font-weight: 800;
-        line-height: 1.05;
+        line-height: 1.06;
       }
       .hero .sub {
         font-size: clamp(18px, 1.8vw, 22px);
@@ -231,7 +257,7 @@
         margin: 28px 0;
       }
       .hero .say {
-        max-width: 34ch;
+        max-width: 38ch;
         color: #c4c8cf;
         font-size: 17px;
       }
@@ -304,7 +330,7 @@
       }
       .stat b {
         display: block;
-        font-size: clamp(34px, 3.6vw, 48px);
+        font-size: clamp(32px, 3.4vw, 46px);
         font-weight: 800;
         color: var(--gold);
         line-height: 1;
@@ -471,7 +497,7 @@
       }
       .tl li {
         display: grid;
-        grid-template-columns: 8.5em minmax(0, 1fr);
+        grid-template-columns: 9.5em minmax(0, 1fr);
         gap: 16px;
         padding: 16px 0;
         border-bottom: 1px solid var(--line);
@@ -581,7 +607,6 @@
         color: var(--blue);
         letter-spacing: -0.02em;
         margin-bottom: 10px;
-        white-space: nowrap;
       }
       .fn {
         color: var(--mute);
@@ -680,71 +705,6 @@
         font-size: 14px;
         color: #9aa0a9;
         margin-top: 18px;
-      }
-      /* tools */
-      .tools {
-        background: var(--soft);
-      }
-      .tg {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        gap: clamp(28px, 4vw, 56px);
-        align-items: center;
-      }
-      .tcard {
-        background: var(--bg);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 24px 26px;
-        margin-top: 24px;
-      }
-      .tcard p {
-        color: var(--mute);
-        margin-top: 6px;
-      }
-      .tcard ul {
-        margin: 14px 0 20px;
-        padding-left: 20px;
-      }
-      .tcard li {
-        margin: 4px 0;
-      }
-      .tcard .btn.gold {
-        color: #1b1b1b;
-      }
-      .shot {
-        display: block;
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35);
-      }
-      .shot:focus-visible {
-        outline: 3px solid var(--blue);
-        outline-offset: 3px;
-      }
-      .sh {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .btn.line {
-        background: transparent;
-        border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-        color: var(--ink);
-      }
-      .url {
-        margin-top: 12px;
-        font-size: 14px;
-        color: var(--mute);
-        overflow-wrap: anywhere;
-        user-select: all;
-      }
-      .ok {
-        font-size: 14px;
-        color: var(--blue);
-        min-height: 1.4em;
-        margin-top: 4px;
       }
       /* links */
       .lk {
@@ -967,8 +927,7 @@
         }
         .about,
         .ceo .grid,
-        .ct,
-        .tg {
+        .ct {
           grid-template-columns: minmax(0, 1fr);
         }
         .svc,
@@ -996,7 +955,7 @@
           flex-wrap: wrap;
           padding-bottom: 4px;
         }
-        .call {
+        .actions {
           margin-left: auto;
         }
         nav {
@@ -1011,7 +970,7 @@
       }
       @media (max-width: 600px) {
         .bar {
-          gap: 12px;
+          gap: 10px;
         }
         .brand b {
           font-size: 16px;
@@ -1051,43 +1010,67 @@
   <body>
     <header>
       <div class="bar">
-        <a class="brand" href="#top" aria-label="정수회계사무소 처음으로"
+        <a
+          class="brand"
+          href="#top"
+          data-i18n-aria="brand_aria"
+          aria-label="정수회계사무소 처음으로"
           ><img
             src="assets/logo.png"
+            data-i18n-alt="logo_alt"
             alt="JS CPA FIRM 로고"
             width="44"
             height="30"
-          /><b>정수회계사무소</b></a
+          /><b data-i18n="brand_name">정수회계사무소</b></a
         >
-        <nav aria-label="주요 메뉴">
-          <a href="#about">사무소 소개</a><a href="#services">서비스</a
-          ><a href="#ceo">대표 회계사</a><a href="#history">연혁</a
-          ><a href="#clients">고객</a><a href="#video">영상</a
-          ><a href="#links">세무·회계 자료</a><a href="#contact">상담 문의</a>
+        <nav data-i18n-aria="nav_aria" aria-label="주요 메뉴">
+          <a href="#about" data-i18n="nav_about">사무소 소개</a>
+          <a href="#services" data-i18n="nav_services">서비스</a>
+          <a href="#ceo" data-i18n="nav_ceo">대표 회계사</a>
+          <a href="#history" data-i18n="nav_history">연혁</a>
+          <a href="#clients" data-i18n="nav_clients">고객</a>
+          <a href="#video" data-i18n="nav_video">영상</a>
+          <a href="#links" data-i18n="nav_links">세무·회계 자료</a>
+          <a href="#contact" data-i18n="nav_contact">상담 문의</a>
         </nav>
-        <a class="call" href="tel:0319119751">031-911-9751</a>
+        <div class="actions">
+          <button
+            type="button"
+            class="lang-btn"
+            id="langToggle"
+            aria-label="Switch language to English"
+          >
+            EN
+          </button>
+          <a class="call" href="tel:0319119751">031-911-9751</a>
+        </div>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-label="소개">
+      <section class="hero" data-i18n-aria="hero_aria" aria-label="소개">
         <div class="in">
           <div class="copy">
-            <h1>정수회계사무소</h1>
-            <p class="sub">세무·회계 전문 회계사무소</p>
+            <h1 data-i18n="hero_h1">정수회계사무소</h1>
+            <p class="sub" data-i18n="hero_sub">세무·회계 전문 회계사무소</p>
             <div class="rule"></div>
-            <p class="say">
+            <p class="say" data-i18n="hero_say">
               EY와 KPMG 세무본부에서 15년, 20년 이상 자문해 온 대표 공인회계사가
               모든 업무를 직접 수행합니다.
             </p>
             <div class="btns">
-              <a class="btn gold" href="#contact">상담 문의하기</a
-              ><a class="btn ghost" href="#services">서비스 보기</a>
+              <a class="btn gold" href="#contact" data-i18n="cta_contact"
+                >상담 문의하기</a
+              >
+              <a class="btn ghost" href="#services" data-i18n="cta_services"
+                >서비스 보기</a
+              >
             </div>
           </div>
           <div class="photo">
             <img
               src="assets/building.jpg"
+              data-i18n-alt="building_alt"
               alt="야간 조명이 켜진 건물 모서리"
               width="996"
               height="902"
@@ -1095,23 +1078,39 @@
           </div>
         </div>
       </section>
-      <section class="stats" aria-label="정수회계사무소 한눈에 보기">
+
+      <section
+        class="stats"
+        data-i18n-aria="stats_aria"
+        aria-label="정수회계사무소 한눈에 보기"
+      >
         <div class="wrap">
           <div class="stat">
-            <b>2016</b><span>설립</span>
-            <p>외국계 기업과 소수의 고객에게 더 나은 서비스를 제공합니다.</p>
+            <b data-i18n="stat1_v">2016</b><span data-i18n="stat1_l">설립</span>
+            <p data-i18n="stat1_d">
+              외국계 기업과 소수의 고객에게 더 나은 서비스를 제공합니다.
+            </p>
           </div>
           <div class="stat">
-            <b>15년</b><span>EY·KPMG 근무 경력</span>
-            <p>세계적인 회계법인 세무본부의 경험을 바탕으로 합니다.</p>
+            <b data-i18n="stat2_v">15년</b
+            ><span data-i18n="stat2_l">EY·KPMG 근무 경력</span>
+            <p data-i18n="stat2_d">
+              세계적인 회계법인 세무본부의 경험을 바탕으로 합니다.
+            </p>
           </div>
           <div class="stat">
-            <b>20년+</b><span>회계·세무 자문 경력</span>
-            <p>다양한 산업 분야의 오랜 경험으로 자문합니다.</p>
+            <b data-i18n="stat3_v">20년+</b
+            ><span data-i18n="stat3_l">회계·세무 자문 경력</span>
+            <p data-i18n="stat3_d">
+              다양한 산업 분야의 오랜 경험으로 자문합니다.
+            </p>
           </div>
           <div class="stat">
-            <b>100%</b><span>대표 회계사 직접 수행</span>
-            <p>모든 자문은 대표 회계사가 직접 제공하거나 검수합니다.</p>
+            <b data-i18n="stat4_v">100%</b
+            ><span data-i18n="stat4_l">대표 회계사 직접 수행</span>
+            <p data-i18n="stat4_d">
+              모든 자문은 대표 회계사가 직접 제공하거나 검수합니다.
+            </p>
           </div>
         </div>
       </section>
@@ -1119,31 +1118,33 @@
       <section class="band" id="about">
         <div class="wrap about">
           <div class="letter">
-            <h2>가치를 공유하는 고객과 함께합니다</h2>
-            <p>귀사의 번창하심을 기원합니다.</p>
-            <p>
+            <h2 data-i18n="about_h2">가치를 공유하는 고객과 함께합니다</h2>
+            <p data-i18n="about_p1">귀사의 번창하심을 기원합니다.</p>
+            <p data-i18n="about_p2">
               정수회계사무소는 가치를 공유하는 고객에게 세무 및 회계 분야의 전문
               서비스를 제공하기 위해 2016년 설립되었습니다. 세계적인 회계법인
               EY와 KPMG 세무본부에서의 15년 근무 경험을 바탕으로, 설립 후
               지금까지 깊이 있는 회계·세무 서비스를 제공하고 있습니다.
             </p>
-            <p>
+            <p data-i18n="about_p3">
               저희는 많은 고객을 받기보다 고객승인절차(Client Acceptance)와
               용역승인절차(Engagement Acceptance)를 거쳐, 저희와 가치를 공유하는
               고객에게만 회계 및 세무 자문을 제공합니다. 고객에게 전달되는 모든
               자문은 20년 이상의 경력을 가진 회계사가 직접 제공하며, 앞으로도 이
               원칙을 지켜 나가겠습니다.
             </p>
-            <p class="sign">정수회계사무소 대표공인회계사 <b>김정수</b></p>
+            <p class="sign" data-i18n-html="about_sign">
+              정수회계사무소 대표공인회계사 <b>김정수</b>
+            </p>
           </div>
           <div class="box">
-            <h3>업무 수임 절차</h3>
+            <h3 data-i18n="steps_h3">업무 수임 절차</h3>
             <ol class="steps">
               <li>
                 <i>1</i>
                 <div>
-                  <h3>고객승인절차</h3>
-                  <p>
+                  <h3 data-i18n="step1_t">고객승인절차</h3>
+                  <p data-i18n="step1_d">
                     제안서를 보내기 전에 적합성, 윤리성, 독립성을 먼저
                     검토합니다.
                   </p>
@@ -1152,8 +1153,8 @@
               <li>
                 <i>2</i>
                 <div>
-                  <h3>용역승인절차</h3>
-                  <p>
+                  <h3 data-i18n="step2_t">용역승인절차</h3>
+                  <p data-i18n="step2_d">
                     각 용역은 건별로 업무 범위를 정하고 개별적으로 승인합니다.
                   </p>
                 </div>
@@ -1161,8 +1162,8 @@
               <li>
                 <i>3</i>
                 <div>
-                  <h3>대표 회계사 직접 수행</h3>
-                  <p>
+                  <h3 data-i18n="step3_t">대표 회계사 직접 수행</h3>
+                  <p data-i18n="step3_d">
                     수임한 업무는 주니어 직원에게 넘기지 않고 대표 회계사가 직접
                     수행합니다.
                   </p>
@@ -1177,8 +1178,8 @@
         <div class="wrap">
           <div class="head">
             <div>
-              <h2>서비스 안내</h2>
-              <p class="lead">
+              <h2 data-i18n="svc_h2">서비스 안내</h2>
+              <p class="lead" data-i18n="svc_lead">
                 국내 법인의 설립부터 운영 전반까지 세무·회계를 지원합니다.
               </p>
             </div>
@@ -1190,12 +1191,13 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
+                aria-hidden="true"
               >
                 <rect x="8" y="5" width="24" height="30" rx="2" />
                 <path d="M13 13h14M13 19h14M13 25h8" />
               </svg>
-              <h3>법인세 신고 및 자문</h3>
-              <p>
+              <h3 data-i18n="svc1_t">법인세 신고 및 자문</h3>
+              <p data-i18n="svc1_d">
                 법인의 연말 결산과 법인세 신고, 세무 처리 자문을 제공합니다.
               </p>
             </article>
@@ -1205,12 +1207,13 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
+                aria-hidden="true"
               >
                 <circle cx="20" cy="20" r="14" />
                 <path d="M6 20h28M20 6c5 4 5 24 0 28M20 6c-5 4-5 24 0 28" />
               </svg>
-              <h3>부가가치세 및 국제조세</h3>
-              <p>
+              <h3 data-i18n="svc2_t">부가가치세 및 국제조세</h3>
+              <p data-i18n="svc2_d">
                 외국인투자기업의 부가가치세 신고, 국경 간 거래, 원천징수와
                 조세조약 적용을 지원합니다.
               </p>
@@ -1221,12 +1224,13 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
+                aria-hidden="true"
               >
                 <path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z" />
                 <path d="M14 20l4 4 8-8" />
               </svg>
-              <h3>세무조사 대리</h3>
-              <p>
+              <h3 data-i18n="svc3_t">세무조사 대리</h3>
+              <p data-i18n="svc3_d">
                 세무조사 때 국세청을 상대로 대리하며, 준비부터 대응, 사후
                 관리까지 지원합니다.
               </p>
@@ -1237,12 +1241,13 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
+                aria-hidden="true"
               >
                 <rect x="6" y="8" width="28" height="24" rx="2" />
                 <path d="M6 15h28M14 15v17M22 15v17" />
               </svg>
-              <h3>회계 아웃소싱</h3>
-              <p>
+              <h3 data-i18n="svc4_t">회계 아웃소싱</h3>
+              <p data-i18n="svc4_d">
                 프라이빗 어카운팅 서비스(Private Accounting Service)로 회계감사
                 대응, 회계 장부와 재무제표 작성을 맡습니다.
               </p>
@@ -1253,13 +1258,14 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
+                aria-hidden="true"
               >
                 <rect x="5" y="11" width="30" height="20" rx="2" />
                 <circle cx="20" cy="21" r="4" />
                 <path d="M10 7h20" />
               </svg>
-              <h3>자금 관리 및 지급 대행</h3>
-              <p>
+              <h3 data-i18n="svc5_t">자금 관리 및 지급 대행</h3>
+              <p data-i18n="svc5_d">
                 요청하시는 경우 자금 관리와 지급 대행으로 자금부서의 역할을
                 수행합니다.
               </p>
@@ -1270,12 +1276,13 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
+                aria-hidden="true"
               >
                 <path d="M5 16L20 7l15 9" />
                 <path d="M9 16v14M16 16v14M24 16v14M31 16v14M5 33h30" />
               </svg>
-              <h3>비영리단체 및 학술단체</h3>
-              <p>
+              <h3 data-i18n="svc6_t">비영리단체 및 학술단체</h3>
+              <p data-i18n="svc6_d">
                 재단, 의학 학회, 국제학술대회 등 비영리 단체와 재단에 회계·세무
                 자문을 제공합니다.
               </p>
@@ -1289,58 +1296,61 @@
           <div class="card">
             <img
               src="assets/ceo.jpg"
+              data-i18n-alt="ceo_alt"
               alt="대표 공인회계사 김정수"
               width="684"
               height="839"
             />
             <div class="id">
-              <h3>김정수</h3>
-              <p class="role">정수회계사무소 대표</p>
+              <h3 data-i18n="ceo_name">김정수</h3>
+              <p class="role" data-i18n="ceo_role">정수회계사무소 대표</p>
               <dl class="creds">
-                <dt>공인회계사</dt>
-                <dd>등록번호 7901</dd>
-                <dt>세무사</dt>
-                <dd>등록번호 16390</dd>
+                <dt data-i18n="cred_cpa_k">공인회계사</dt>
+                <dd data-i18n="cred_cpa_v">등록번호 7901</dd>
+                <dt data-i18n="cred_cta_k">세무사</dt>
+                <dd data-i18n="cred_cta_v">등록번호 16390</dd>
               </dl>
             </div>
           </div>
           <div>
-            <h2>대표 공인회계사</h2>
-            <p class="lead">
+            <h2 data-i18n="ceo_h2">대표 공인회계사</h2>
+            <p class="lead" data-i18n="ceo_lead">
               글로벌 회계법인 세무본부 이사 출신으로, 상장사 감사와 독립이사를
               맡고 있습니다.
             </p>
             <ul class="tl">
               <li>
-                <span class="y">2016 – 현재</span
-                ><span class="w">정수회계사무소 대표</span>
+                <span class="y" data-i18n="tl1_y">2016 – 현재</span
+                ><span class="w" data-i18n="tl1_w">정수회계사무소 대표</span>
               </li>
               <li>
-                <span class="y">2023 – 현재</span
-                ><span class="w"
+                <span class="y" data-i18n="tl2_y">2023 – 현재</span
+                ><span class="w" data-i18n-html="tl2_w"
                   >㈜좋은사람들 독립이사 <small>코스닥 상장</small></span
                 >
               </li>
               <li>
-                <span class="y">2021 – 2024</span
-                ><span class="w"
+                <span class="y" data-i18n="tl3_y">2021 – 2024</span
+                ><span class="w" data-i18n-html="tl3_w"
                   >신일전자㈜ 감사 <small>코스피 상장</small></span
                 >
               </li>
               <li>
-                <span class="y">2018 – 2021</span
-                ><span class="w">한국재정정보원 비상임감사</span>
+                <span class="y" data-i18n="tl4_y">2018 – 2021</span
+                ><span class="w" data-i18n="tl4_w"
+                  >한국재정정보원 비상임감사</span
+                >
               </li>
               <li>
-                <span class="y">2006 – 2016</span
-                ><span class="w">EY한영 세무본부 이사</span>
+                <span class="y" data-i18n="tl5_y">2006 – 2016</span
+                ><span class="w" data-i18n="tl5_w">EY한영 세무본부 이사</span>
               </li>
               <li>
-                <span class="y">2002 – 2006</span
-                ><span class="w">KPMG 새빛회계법인</span>
+                <span class="y" data-i18n="tl6_y">2002 – 2006</span
+                ><span class="w" data-i18n="tl6_w">KPMG 새빛회계법인</span>
               </li>
             </ul>
-            <p class="note">파이낸셜뉴스 세무 칼럼 기고</p>
+            <p class="note" data-i18n="ceo_note">파이낸셜뉴스 세무 칼럼 기고</p>
           </div>
         </div>
       </section>
@@ -1349,8 +1359,8 @@
         <div class="wrap">
           <div class="head">
             <div>
-              <h2>주요 연혁</h2>
-              <p class="lead">
+              <h2 data-i18n="his_h2">주요 연혁</h2>
+              <p class="lead" data-i18n="his_lead">
                 설립 이후 주요 수행 업무와 대표 회계사의 감사 선임 이력입니다.
                 고객명은 업종과 규모로 표시합니다.
               </p>
@@ -1358,55 +1368,63 @@
           </div>
           <div class="years">
             <div class="yr">
-              <h3>2016</h3>
+              <h3 data-i18n="yr1_y">2016</h3>
               <ul>
-                <li>정수회계사무소 설립 <small>1월</small></li>
-                <li>글로벌 전자상거래 기업 한국법인 <small>세무자문</small></li>
-                <li>
+                <li data-i18n-html="yr1_1">
+                  정수회계사무소 설립 <small>1월</small>
+                </li>
+                <li data-i18n-html="yr1_2">
+                  글로벌 전자상거래 기업 한국법인 <small>세무자문</small>
+                </li>
+                <li data-i18n-html="yr1_3">
                   글로벌 회계법인 세무자문 <small>현재까지 진행 중</small>
                 </li>
               </ul>
             </div>
             <div class="yr">
-              <h3>2017 – 2018</h3>
+              <h3 data-i18n="yr2_y">2017 – 2018</h3>
               <ul>
-                <li>다국적 자동차 부품기업 한국법인 <small>회계자문</small></li>
-                <li>세무조사 대리 <small>글로벌 회계법인</small></li>
-                <li>
+                <li data-i18n-html="yr2_1">
+                  다국적 자동차 부품기업 한국법인 <small>회계자문</small>
+                </li>
+                <li data-i18n-html="yr2_2">
+                  세무조사 대리 <small>글로벌 회계법인</small>
+                </li>
+                <li data-i18n-html="yr2_3">
                   연결 매출 조 단위 제조 그룹 세무자문
                   <small>현재까지 진행 중</small>
                 </li>
-                <li>
+                <li data-i18n-html="yr2_4">
                   대표 회계사 한국재정정보원 비상임감사 선임
                   <small>개인 선임</small>
                 </li>
               </ul>
             </div>
             <div class="yr">
-              <h3>2019 – 2020</h3>
+              <h3 data-i18n="yr3_y">2019 – 2020</h3>
               <ul>
-                <li>
+                <li data-i18n-html="yr3_1">
                   국내 기업 회계 아웃소싱
                   <small>Private Accounting Service 계약 체결</small>
                 </li>
-                <li>
+                <li data-i18n-html="yr3_2">
                   의학 분야 아시아태평양 국제학술대회
                   <small>회계 및 세무자문 계약 체결</small>
                 </li>
               </ul>
             </div>
             <div class="yr">
-              <h3>2021 – 현재</h3>
+              <h3 data-i18n="yr4_y">2021 – 현재</h3>
               <ul>
-                <li>
+                <li data-i18n-html="yr4_1">
                   대표 회계사 신일전자㈜ 감사 취임 <small>개인 선임</small>
                 </li>
-                <li>
+                <li data-i18n-html="yr4_2">
                   의학 분야 아시아태평양 국제학회
                   <small>회계 및 세무자문</small>
                 </li>
-                <li>코스닥 상장사 세무자문 계약 체결</li>
-                <li>
+                <li data-i18n="yr4_3">코스닥 상장사 세무자문 계약 체결</li>
+                <li data-i18n-html="yr4_4">
                   부산·경남 지역 입주자대표회의 1,000여 곳
                   <small>세무 계약 체결</small>
                 </li>
@@ -1420,48 +1438,52 @@
         <div class="wrap">
           <div class="head">
             <div>
-              <h2>함께하는 고객</h2>
-              <p class="lead">
+              <h2 data-i18n="cl_h2">함께하는 고객</h2>
+              <p class="lead" data-i18n="cl_lead">
                 다국적 기업 자회사, 전문 서비스 기관, 비영리 기관과 함께합니다.
               </p>
             </div>
           </div>
           <div class="cl">
             <section>
-              <b class="big">4곳</b>
-              <h3>다국적 기업 한국법인</h3>
+              <b class="big" data-i18n="cl1_big">4곳</b>
+              <h3 data-i18n="cl1_t">다국적 기업 한국법인</h3>
               <ul>
-                <li>전자상거래</li>
-                <li>자동차 부품</li>
-                <li>반도체 장비</li>
+                <li data-i18n="cl1_1">전자상거래</li>
+                <li data-i18n="cl1_2">자동차 부품</li>
+                <li data-i18n="cl1_3">반도체 장비</li>
               </ul>
             </section>
             <section>
-              <b class="big">4개 분야</b>
-              <h3>전문·기관 고객</h3>
+              <b class="big" data-i18n="cl2_big">4개 분야</b>
+              <h3 data-i18n="cl2_t">전문·기관 고객</h3>
               <ul>
-                <li>글로벌 회계법인</li>
-                <li>코스닥 상장사</li>
-                <li>연결 매출 조 단위 제조 그룹</li>
-                <li>
+                <li data-i18n="cl2_1">글로벌 회계법인</li>
+                <li data-i18n="cl2_2">코스닥 상장사</li>
+                <li data-i18n="cl2_3">연결 매출 조 단위 제조 그룹</li>
+                <li data-i18n-html="cl2_4">
                   공동주택 입주자대표회의 <small>부산·경남, 약 60만 세대</small>
                 </li>
               </ul>
             </section>
             <section>
-              <b class="big">8곳</b>
-              <h3>학술단체 및 재단</h3>
+              <b class="big" data-i18n="cl3_big">8곳</b>
+              <h3 data-i18n="cl3_t">학술단체 및 재단</h3>
               <ul>
-                <li>
+                <li data-i18n-html="cl3_1">
                   의학 분야 아시아태평양 국제학술대회·국제학회
                   <small>2곳</small>
                 </li>
-                <li>국내 의학 학회 <small>5곳</small></li>
-                <li>의료 분야 재단 <small>1곳</small></li>
+                <li data-i18n-html="cl3_2">
+                  국내 의학 학회 <small>5곳</small>
+                </li>
+                <li data-i18n-html="cl3_3">
+                  의료 분야 재단 <small>1곳</small>
+                </li>
               </ul>
             </section>
           </div>
-          <p class="fn">
+          <p class="fn" data-i18n="cl_fn">
             고객사명은 고객의 동의를 받은 경우에만 공개합니다. 수행 사례는 상담
             때 자세히 안내해 드립니다.
           </p>
@@ -1472,8 +1494,8 @@
         <div class="wrap">
           <div class="head">
             <div>
-              <h2>영상으로 보는 세무</h2>
-              <p class="lead">
+              <h2 data-i18n="vid_h2">영상으로 보는 세무</h2>
+              <p class="lead" data-i18n="vid_lead">
                 대표 회계사가 실무에서 자주 받는 질문을 짧은 영상으로
                 설명합니다.
               </p>
@@ -1481,32 +1503,38 @@
             <a
               class="ch"
               href="https://www.youtube.com/@%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C"
+              data-i18n="vid_ch"
               >유튜브 채널 바로가기</a
             >
           </div>
           <div class="vids">
             <a href="https://youtu.be/TxtmM0yR36M?si=GEer9CFxtNHOCwJ4"
               ><div class="th">
-                <em>정수회계사무소 세무이야기</em><span></span>
+                <em data-i18n="vid_em">정수회계사무소 세무이야기</em
+                ><span></span>
               </div>
-              <h3>비상장주식 평가, 근거가 있는 평가액</h3>
+              <h3 data-i18n="vid1_t">비상장주식 평가, 근거가 있는 평가액</h3>
             </a>
             <a href="https://youtu.be/g0fI_ekh-yM?si=vUezi98wrJlUEJ3e"
               ><div class="th">
-                <em>정수회계사무소 세무이야기</em><span></span>
+                <em data-i18n="vid_em">정수회계사무소 세무이야기</em
+                ><span></span>
               </div>
-              <h3>외국 전문가 용역 대가, 한국에서 과세될까?</h3>
-              <p>조세조약 검색 앱 무료 배포</p></a
+              <h3 data-i18n="vid2_t">
+                외국 전문가 용역 대가, 한국에서 과세될까?
+              </h3>
+              <p data-i18n="vid2_d">조세조약 검색 앱 무료 배포</p></a
             >
             <a href="https://youtu.be/LxbmnkzIDlQ?si=dZ_vPm3mCcvAgBTp"
               ><div class="th">
-                <em>정수회계사무소 세무이야기</em><span></span>
+                <em data-i18n="vid_em">정수회계사무소 세무이야기</em
+                ><span></span>
               </div>
-              <h3>부가가치세의 개요</h3>
-              <p>재화·용역·사업자·과세기간</p></a
+              <h3 data-i18n="vid3_t">부가가치세의 개요</h3>
+              <p data-i18n="vid3_d">재화·용역·사업자·과세기간</p></a
             >
           </div>
-          <p class="small">
+          <p class="small" data-i18n="vid_fn">
             영상 제목은 예시이며, 누르면 정수회계사무소 유튜브 채널로
             이동합니다.
           </p>
@@ -1517,57 +1545,74 @@
         <div class="wrap">
           <div class="head">
             <div>
-              <h2>세무·회계 자료 바로가기</h2>
-              <p class="lead">
+              <h2 data-i18n="lk_h2">세무·회계 자료 바로가기</h2>
+              <p class="lead" data-i18n="lk_lead">
                 세법과 회계기준 원문, 해석례, 감리 사례, 공시를 확인할 수 있는
                 공공기관 사이트입니다.
               </p>
             </div>
           </div>
-          <h3 class="lg">세무</h3>
+          <h3 class="lg" data-i18n="lk_tax">세무</h3>
           <div class="lk">
             <a href="https://www.law.go.kr"
-              ><b>국가법령정보센터</b
-              ><span>법제처 · 법령, 시행령, 판례, 조약 원문</span></a
+              ><b data-i18n="lk_t1_b">국가법령정보센터</b
+              ><span data-i18n="lk_t1_s"
+                >법제처 · 법령, 시행령, 판례, 조약 원문</span
+              ></a
             >
             <a href="https://taxlaw.nts.go.kr"
-              ><b>국세법령정보시스템</b
-              ><span>국세청 · 세법 조문, 해석례, 심판·판례, 서식</span></a
+              ><b data-i18n="lk_t2_b">국세법령정보시스템</b
+              ><span data-i18n="lk_t2_s"
+                >국세청 · 세법 조문, 해석례, 심판·판례, 서식</span
+              ></a
             >
             <a href="https://www.tt.go.kr"
-              ><b>조세심판원</b><span>심판청구 안내와 결정례 검색</span></a
+              ><b data-i18n="lk_t3_b">조세심판원</b
+              ><span data-i18n="lk_t3_s">심판청구 안내와 결정례 검색</span></a
             >
             <a href="https://www.hometax.go.kr"
-              ><b>홈택스</b
-              ><span>국세 신고·납부, 전자세금계산서, 민원증명</span></a
+              ><b data-i18n="lk_t4_b">홈택스</b
+              ><span data-i18n="lk_t4_s"
+                >국세 신고·납부, 전자세금계산서, 민원증명</span
+              ></a
             >
             <a href="https://www.wetax.go.kr"
-              ><b>위택스</b><span>지방세 신고·납부와 지방소득세</span></a
+              ><b data-i18n="lk_t5_b">위택스</b
+              ><span data-i18n="lk_t5_s">지방세 신고·납부와 지방소득세</span></a
             >
             <a href="https://www.nts.go.kr"
-              ><b>국세청</b><span>세무 일정, 신고 안내, 세법 개정 소식</span></a
+              ><b data-i18n="lk_t6_b">국세청</b
+              ><span data-i18n="lk_t6_s"
+                >세무 일정, 신고 안내, 세법 개정 소식</span
+              ></a
             >
           </div>
-          <h3 class="lg">회계</h3>
+          <h3 class="lg" data-i18n="lk_acc">회계</h3>
           <div class="lk four">
             <a href="https://www.kasb.or.kr"
-              ><b>한국회계기준원</b
-              ><span>K-IFRS, 일반기업회계기준, 질의회신</span></a
+              ><b data-i18n="lk_a1_b">한국회계기준원</b
+              ><span data-i18n="lk_a1_s"
+                >K-IFRS, 일반기업회계기준, 질의회신</span
+              ></a
             >
             <a href="https://www.fss.or.kr"
-              ><b>금융감독원</b
-              ><span>회계심사·감리 지적사례, 회계 감독 소식</span></a
+              ><b data-i18n="lk_a2_b">금융감독원</b
+              ><span data-i18n="lk_a2_s"
+                >회계심사·감리 지적사례, 회계 감독 소식</span
+              ></a
             >
             <a href="https://dart.fss.or.kr"
-              ><b>DART 전자공시</b
-              ><span>감사보고서, 사업보고서, 재무제표 공시</span></a
+              ><b data-i18n="lk_a3_b">DART 전자공시</b
+              ><span data-i18n="lk_a3_s"
+                >감사보고서, 사업보고서, 재무제표 공시</span
+              ></a
             >
             <a href="https://www.kicpa.or.kr"
-              ><b>한국공인회계사회</b
-              ><span>회계감사기준, 회계 실무 자료</span></a
+              ><b data-i18n="lk_a4_b">한국공인회계사회</b
+              ><span data-i18n="lk_a4_s">회계감사기준, 회계 실무 자료</span></a
             >
           </div>
-          <p class="fn">
+          <p class="fn" data-i18n="lk_fn">
             각 사이트는 해당 기관이 운영하며, 구체적인 사안의 판단은 상담을 통해
             확인해 주세요.
           </p>
@@ -1577,24 +1622,24 @@
       <section class="band" id="contact" style="padding-top: 0">
         <div class="wrap ct">
           <div class="info">
-            <h2>도움이 필요하시면 언제든 문의해 주세요</h2>
-            <p class="lead">
+            <h2 data-i18n="ct_h2">도움이 필요하시면 언제든 문의해 주세요</h2>
+            <p class="lead" data-i18n="ct_lead">
               업무를 시작하기 전에 요구사항을 충분히 상담하고, 업무 범위를
               명확히 정한 제안서를 드립니다.
             </p>
             <dl>
-              <dt>전화</dt>
+              <dt data-i18n="ct_tel_k">전화</dt>
               <dd><a href="tel:0319119751" class="nw">031-911-9751</a></dd>
-              <dt>팩스</dt>
+              <dt data-i18n="ct_fax_k">팩스</dt>
               <dd class="nw">031-913-9751</dd>
-              <dt>이메일</dt>
+              <dt data-i18n="ct_mail_k">이메일</dt>
               <dd>
                 <a href="mailto:cpa@js-accounting.co.kr"
                   >cpa@js-accounting.co.kr</a
                 >
               </dd>
-              <dt>사무실</dt>
-              <dd>
+              <dt data-i18n="ct_addr_k">사무실</dt>
+              <dd data-i18n-html="ct_addr_v">
                 경기도 고양시 일산동구 백마로 195<br />엠시티타워 섹션동 8005호
               </dd>
             </dl>
@@ -1602,62 +1647,67 @@
               <a
                 class="btn out"
                 href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EB%B0%B1%EB%A7%88%EB%A1%9C%20195"
+                data-i18n="ct_map"
                 >네이버 지도에서 보기</a
               >
             </div>
           </div>
           <div class="req">
             <div class="card2">
-              <h3>상담 요청 방법</h3>
-              <p>
+              <h3 data-i18n="req_h3">상담 요청 방법</h3>
+              <p data-i18n="req_p">
                 홈페이지에서는 이름이나 연락처를 입력받지 않습니다. 전화나
                 이메일로 편하게 연락해 주세요.
               </p>
               <div class="ways">
                 <a href="tel:0319119751"
-                  ><b>전화</b><span class="nw">031-911-9751</span></a
+                  ><b data-i18n="way_tel">전화</b
+                  ><span class="nw">031-911-9751</span></a
                 >
-                <a
-                  href="mailto:cpa@js-accounting.co.kr?subject=%5B%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD%5D%20%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C%EC%97%90%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A1.%20%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A2.%20%EC%97%85%EC%A2%85%EA%B3%BC%20%EA%B7%9C%EB%AA%A8%28%EB%A7%A4%EC%B6%9C%2C%20%EC%9E%84%EC%A7%81%EC%9B%90%20%EC%88%98%20%EB%93%B1%20%EB%8C%80%EB%9E%B5%29%3A%0A3.%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%97%85%EB%AC%B4%28%EB%B2%95%EC%9D%B8%EC%84%B8%2C%20%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%C2%B7%EA%B5%AD%EC%A0%9C%EC%A1%B0%EC%84%B8%2C%20%EC%84%B8%EB%AC%B4%EC%A1%B0%EC%82%AC%2C%20%ED%9A%8C%EA%B3%84%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EB%93%B1%29%3A%0A4.%20%ED%9A%8C%EC%8B%A0%EB%B0%9B%EC%9D%84%20%EC%97%B0%EB%9D%BD%EC%B2%98%EC%99%80%20%ED%8E%B8%ED%95%9C%20%EC%8B%9C%EA%B0%84%3A%0A%0A%E2%80%BB%20%EC%A3%BC%EB%AF%BC%EB%93%B1%EB%A1%9D%EB%B2%88%ED%98%B8%2C%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%2C%20%EC%84%B8%EB%AC%B4%20%EC%84%9C%EB%A5%98%EB%8A%94%20%EC%9D%B4%20%EB%A9%94%EC%9D%BC%EC%97%90%20%EB%84%A3%EC%A7%80%20%EB%A7%90%EC%95%84%20%EC%A3%BC%EC%84%B8%EC%9A%94."
-                  ><b>이메일로 상담 요청</b
+                <a id="mailInquiryLink" href="mailto:cpa@js-accounting.co.kr"
+                  ><b data-i18n="way_mail">이메일로 상담 요청</b
                   ><span>cpa@js-accounting.co.kr</span></a
                 >
               </div>
               <ul class="tpl">
-                <li>
+                <li data-i18n="tpl_1">
                   이메일 버튼을 누르면 아래 항목이 적힌 메일 창이 열립니다.
                 </li>
-                <li>회사·기관명, 업종과 규모, 필요한 업무, 회신받을 연락처</li>
+                <li data-i18n="tpl_2">
+                  회사·기관명, 업종과 규모, 필요한 업무, 회신받을 연락처
+                </li>
               </ul>
             </div>
             <div class="card2">
-              <h3>고객 정보 보호 원칙</h3>
+              <h3 data-i18n="priv_h3">고객 정보 보호 원칙</h3>
               <ul class="rules">
                 <li>
-                  <b>홈페이지에서 개인정보를 받지 않습니다</b
-                  ><small
+                  <b data-i18n="rule1_b"
+                    >홈페이지에서 개인정보를 받지 않습니다</b
+                  ><small data-i18n="rule1_s"
                     >회원가입, 로그인, 상담 신청서가 없고, 방문 분석이나 광고용
                     쿠키도 쓰지 않습니다.</small
                   >
                 </li>
                 <li>
-                  <b>필요한 정보만, 필요한 때에 받습니다</b
-                  ><small
+                  <b data-i18n="rule2_b">필요한 정보만, 필요한 때에 받습니다</b
+                  ><small data-i18n="rule2_s"
                     >첫 상담에는 회사 개요와 필요한 업무만 여쭙습니다.
                     주민등록번호, 계좌번호, 세무 서류는 이메일로 보내지
                     마세요.</small
                   >
                 </li>
                 <li>
-                  <b>세무 자료는 수임 후 정해진 방법으로만 주고받습니다</b
-                  ><small
+                  <b data-i18n="rule3_b"
+                    >세무 자료는 수임 후 정해진 방법으로만 주고받습니다</b
+                  ><small data-i18n="rule3_s"
                     >업무를 맡은 뒤 암호를 건 파일 등 별도로 안내드리는 방법으로
                     전달받습니다.</small
                   >
                 </li>
                 <li>
-                  <b>법정 보존기간이 지나면 파기합니다</b
-                  ><small
+                  <b data-i18n="rule4_b">법정 보존기간이 지나면 파기합니다</b
+                  ><small data-i18n="rule4_s"
                     >세법에 따른 보존기간이 지난 자료는 복구할 수 없는 방법으로
                     지웁니다.</small
                   >
@@ -1672,20 +1722,578 @@
     <footer class="band" style="padding-block: 40px">
       <div class="wrap">
         <div>
-          <b>정수회계사무소</b>
-          <p>대표공인회계사 김정수</p>
-          <p>경기도 고양시 일산동구 백마로 195 엠시티타워 섹션동 8005호</p>
+          <b data-i18n="ft_name">정수회계사무소</b>
+          <p data-i18n="ft_ceo">대표공인회계사 김정수</p>
+          <p data-i18n="ft_addr">
+            경기도 고양시 일산동구 백마로 195 엠시티타워 섹션동 8005호
+          </p>
         </div>
         <div>
-          <p>전화 031-911-9751 · 팩스 031-913-9751</p>
+          <p data-i18n="ft_tel">전화 031-911-9751 · 팩스 031-913-9751</p>
           <p>cpa@js-accounting.co.kr</p>
-          <p><a class="pp" href="privacy.html">개인정보 처리방침</a></p>
-          <p>© 2026 정수회계사무소</p>
+          <p>
+            <a class="pp" href="privacy.html" data-i18n="ft_pp"
+              >개인정보 처리방침</a
+            >
+          </p>
+          <p data-i18n="ft_copy">© 2026 정수회계사무소</p>
         </div>
       </div>
     </footer>
+
     <script>
       {
+        const I18N = {
+          ko: {
+            title: "정수회계사무소",
+            meta_desc:
+              "정수회계사무소는 EY·KPMG 세무본부 15년 경력의 대표 공인회계사가 법인세, 부가가치세·국제조세, 세무조사 대리, 회계 아웃소싱을 직접 수행하는 세무·회계 전문 회계사무소입니다.",
+            toggle_label: "EN",
+            toggle_aria: "Switch language to English",
+            brand_aria: "정수회계사무소 처음으로",
+            logo_alt: "JS CPA FIRM 로고",
+            brand_name: "정수회계사무소",
+            nav_aria: "주요 메뉴",
+            nav_about: "사무소 소개",
+            nav_services: "서비스",
+            nav_ceo: "대표 회계사",
+            nav_history: "연혁",
+            nav_clients: "고객",
+            nav_video: "영상",
+            nav_links: "세무·회계 자료",
+            nav_contact: "상담 문의",
+            hero_aria: "소개",
+            hero_h1: "정수회계사무소",
+            hero_sub: "세무·회계 전문 회계사무소",
+            hero_say:
+              "EY와 KPMG 세무본부에서 15년, 20년 이상 자문해 온 대표 공인회계사가 모든 업무를 직접 수행합니다.",
+            cta_contact: "상담 문의하기",
+            cta_services: "서비스 보기",
+            building_alt: "야간 조명이 켜진 건물 모서리",
+            stats_aria: "정수회계사무소 한눈에 보기",
+            stat1_v: "2016",
+            stat1_l: "설립",
+            stat1_d:
+              "외국계 기업과 소수의 고객에게 더 나은 서비스를 제공합니다.",
+            stat2_v: "15년",
+            stat2_l: "EY·KPMG 근무 경력",
+            stat2_d: "세계적인 회계법인 세무본부의 경험을 바탕으로 합니다.",
+            stat3_v: "20년+",
+            stat3_l: "회계·세무 자문 경력",
+            stat3_d: "다양한 산업 분야의 오랜 경험으로 자문합니다.",
+            stat4_v: "100%",
+            stat4_l: "대표 회계사 직접 수행",
+            stat4_d: "모든 자문은 대표 회계사가 직접 제공하거나 검수합니다.",
+            about_h2: "가치를 공유하는 고객과 함께합니다",
+            about_p1: "귀사의 번창하심을 기원합니다.",
+            about_p2:
+              "정수회계사무소는 가치를 공유하는 고객에게 세무 및 회계 분야의 전문 서비스를 제공하기 위해 2016년 설립되었습니다. 세계적인 회계법인 EY와 KPMG 세무본부에서의 15년 근무 경험을 바탕으로, 설립 후 지금까지 깊이 있는 회계·세무 서비스를 제공하고 있습니다.",
+            about_p3:
+              "저희는 많은 고객을 받기보다 고객승인절차(Client Acceptance)와 용역승인절차(Engagement Acceptance)를 거쳐, 저희와 가치를 공유하는 고객에게만 회계 및 세무 자문을 제공합니다. 고객에게 전달되는 모든 자문은 20년 이상의 경력을 가진 회계사가 직접 제공하며, 앞으로도 이 원칙을 지켜 나가겠습니다.",
+            about_sign: "정수회계사무소 대표공인회계사 <b>김정수</b>",
+            steps_h3: "업무 수임 절차",
+            step1_t: "고객승인절차",
+            step1_d:
+              "제안서를 보내기 전에 적합성, 윤리성, 독립성을 먼저 검토합니다.",
+            step2_t: "용역승인절차",
+            step2_d:
+              "각 용역은 건별로 업무 범위를 정하고 개별적으로 승인합니다.",
+            step3_t: "대표 회계사 직접 수행",
+            step3_d:
+              "수임한 업무는 주니어 직원에게 넘기지 않고 대표 회계사가 직접 수행합니다.",
+            svc_h2: "서비스 안내",
+            svc_lead:
+              "국내 법인의 설립부터 운영 전반까지 세무·회계를 지원합니다.",
+            svc1_t: "법인세 신고 및 자문",
+            svc1_d:
+              "법인의 연말 결산과 법인세 신고, 세무 처리 자문을 제공합니다.",
+            svc2_t: "부가가치세 및 국제조세",
+            svc2_d:
+              "외국인투자기업의 부가가치세 신고, 국경 간 거래, 원천징수와 조세조약 적용을 지원합니다.",
+            svc3_t: "세무조사 대리",
+            svc3_d:
+              "세무조사 때 국세청을 상대로 대리하며, 준비부터 대응, 사후 관리까지 지원합니다.",
+            svc4_t: "회계 아웃소싱",
+            svc4_d:
+              "프라이빗 어카운팅 서비스(Private Accounting Service)로 회계감사 대응, 회계 장부와 재무제표 작성을 맡습니다.",
+            svc5_t: "자금 관리 및 지급 대행",
+            svc5_d:
+              "요청하시는 경우 자금 관리와 지급 대행으로 자금부서의 역할을 수행합니다.",
+            svc6_t: "비영리단체 및 학술단체",
+            svc6_d:
+              "재단, 의학 학회, 국제학술대회 등 비영리 단체와 재단에 회계·세무 자문을 제공합니다.",
+            ceo_alt: "대표 공인회계사 김정수",
+            ceo_name: "김정수",
+            ceo_role: "정수회계사무소 대표",
+            cred_cpa_k: "공인회계사",
+            cred_cpa_v: "등록번호 7901",
+            cred_cta_k: "세무사",
+            cred_cta_v: "등록번호 16390",
+            ceo_h2: "대표 공인회계사",
+            ceo_lead:
+              "글로벌 회계법인 세무본부 이사 출신으로, 상장사 감사와 독립이사를 맡고 있습니다.",
+            tl1_y: "2016 – 현재",
+            tl1_w: "정수회계사무소 대표",
+            tl2_y: "2023 – 현재",
+            tl2_w: "㈜좋은사람들 독립이사 <small>코스닥 상장</small>",
+            tl3_y: "2021 – 2024",
+            tl3_w: "신일전자㈜ 감사 <small>코스피 상장</small>",
+            tl4_y: "2018 – 2021",
+            tl4_w: "한국재정정보원 비상임감사",
+            tl5_y: "2006 – 2016",
+            tl5_w: "EY한영 세무본부 이사",
+            tl6_y: "2002 – 2006",
+            tl6_w: "KPMG 새빛회계법인",
+            ceo_note: "파이낸셜뉴스 세무 칼럼 기고",
+            his_h2: "주요 연혁",
+            his_lead:
+              "설립 이후 주요 수행 업무와 대표 회계사의 감사 선임 이력입니다. 고객명은 업종과 규모로 표시합니다.",
+            yr1_y: "2016",
+            yr1_1: "정수회계사무소 설립 <small>1월</small>",
+            yr1_2: "글로벌 전자상거래 기업 한국법인 <small>세무자문</small>",
+            yr1_3: "글로벌 회계법인 세무자문 <small>현재까지 진행 중</small>",
+            yr2_y: "2017 – 2018",
+            yr2_1: "다국적 자동차 부품기업 한국법인 <small>회계자문</small>",
+            yr2_2: "세무조사 대리 <small>글로벌 회계법인</small>",
+            yr2_3:
+              "연결 매출 조 단위 제조 그룹 세무자문 <small>현재까지 진행 중</small>",
+            yr2_4:
+              "대표 회계사 한국재정정보원 비상임감사 선임 <small>개인 선임</small>",
+            yr3_y: "2019 – 2020",
+            yr3_1:
+              "국내 기업 회계 아웃소싱 <small>Private Accounting Service 계약 체결</small>",
+            yr3_2:
+              "의학 분야 아시아태평양 국제학술대회 <small>회계 및 세무자문 계약 체결</small>",
+            yr4_y: "2021 – 현재",
+            yr4_1: "대표 회계사 신일전자㈜ 감사 취임 <small>개인 선임</small>",
+            yr4_2:
+              "의학 분야 아시아태평양 국제학회 <small>회계 및 세무자문</small>",
+            yr4_3: "코스닥 상장사 세무자문 계약 체결",
+            yr4_4:
+              "부산·경남 지역 입주자대표회의 1,000여 곳 <small>세무 계약 체결</small>",
+            cl_h2: "함께하는 고객",
+            cl_lead:
+              "다국적 기업 자회사, 전문 서비스 기관, 비영리 기관과 함께합니다.",
+            cl1_big: "4곳",
+            cl1_t: "다국적 기업 한국법인",
+            cl1_1: "전자상거래",
+            cl1_2: "자동차 부품",
+            cl1_3: "반도체 장비",
+            cl2_big: "4개 분야",
+            cl2_t: "전문·기관 고객",
+            cl2_1: "글로벌 회계법인",
+            cl2_2: "코스닥 상장사",
+            cl2_3: "연결 매출 조 단위 제조 그룹",
+            cl2_4:
+              "공동주택 입주자대표회의 <small>부산·경남, 약 60만 세대</small>",
+            cl3_big: "8곳",
+            cl3_t: "학술단체 및 재단",
+            cl3_1:
+              "의학 분야 아시아태평양 국제학술대회·국제학회 <small>2곳</small>",
+            cl3_2: "국내 의학 학회 <small>5곳</small>",
+            cl3_3: "의료 분야 재단 <small>1곳</small>",
+            cl_fn:
+              "고객사명은 고객의 동의를 받은 경우에만 공개합니다. 수행 사례는 상담 때 자세히 안내해 드립니다.",
+            vid_h2: "영상으로 보는 세무",
+            vid_lead:
+              "대표 회계사가 실무에서 자주 받는 질문을 짧은 영상으로 설명합니다.",
+            vid_ch: "유튜브 채널 바로가기",
+            vid_em: "정수회계사무소 세무이야기",
+            vid1_t: "비상장주식 평가, 근거가 있는 평가액",
+            vid2_t: "외국 전문가 용역 대가, 한국에서 과세될까?",
+            vid2_d: "조세조약 검색 앱 무료 배포",
+            vid3_t: "부가가치세의 개요",
+            vid3_d: "재화·용역·사업자·과세기간",
+            vid_fn:
+              "영상 제목은 예시이며, 누르면 정수회계사무소 유튜브 채널로 이동합니다.",
+            lk_h2: "세무·회계 자료 바로가기",
+            lk_lead:
+              "세법과 회계기준 원문, 해석례, 감리 사례, 공시를 확인할 수 있는 공공기관 사이트입니다.",
+            lk_tax: "세무",
+            lk_t1_b: "국가법령정보센터",
+            lk_t1_s: "법제처 · 법령, 시행령, 판례, 조약 원문",
+            lk_t2_b: "국세법령정보시스템",
+            lk_t2_s: "국세청 · 세법 조문, 해석례, 심판·판례, 서식",
+            lk_t3_b: "조세심판원",
+            lk_t3_s: "심판청구 안내와 결정례 검색",
+            lk_t4_b: "홈택스",
+            lk_t4_s: "국세 신고·납부, 전자세금계산서, 민원증명",
+            lk_t5_b: "위택스",
+            lk_t5_s: "지방세 신고·납부와 지방소득세",
+            lk_t6_b: "국세청",
+            lk_t6_s: "세무 일정, 신고 안내, 세법 개정 소식",
+            lk_acc: "회계",
+            lk_a1_b: "한국회계기준원",
+            lk_a1_s: "K-IFRS, 일반기업회계기준, 질의회신",
+            lk_a2_b: "금융감독원",
+            lk_a2_s: "회계심사·감리 지적사례, 회계 감독 소식",
+            lk_a3_b: "DART 전자공시",
+            lk_a3_s: "감사보고서, 사업보고서, 재무제표 공시",
+            lk_a4_b: "한국공인회계사회",
+            lk_a4_s: "회계감사기준, 회계 실무 자료",
+            lk_fn:
+              "각 사이트는 해당 기관이 운영하며, 구체적인 사안의 판단은 상담을 통해 확인해 주세요.",
+            ct_h2: "도움이 필요하시면 언제든 문의해 주세요",
+            ct_lead:
+              "업무를 시작하기 전에 요구사항을 충분히 상담하고, 업무 범위를 명확히 정한 제안서를 드립니다.",
+            ct_tel_k: "전화",
+            ct_fax_k: "팩스",
+            ct_mail_k: "이메일",
+            ct_addr_k: "사무실",
+            ct_addr_v:
+              "경기도 고양시 일산동구 백마로 195<br />엠시티타워 섹션동 8005호",
+            ct_map: "네이버 지도에서 보기",
+            req_h3: "상담 요청 방법",
+            req_p:
+              "홈페이지에서는 이름이나 연락처를 입력받지 않습니다. 전화나 이메일로 편하게 연락해 주세요.",
+            way_tel: "전화",
+            way_mail: "이메일로 상담 요청",
+            tpl_1: "이메일 버튼을 누르면 아래 항목이 적힌 메일 창이 열립니다.",
+            tpl_2: "회사·기관명, 업종과 규모, 필요한 업무, 회신받을 연락처",
+            priv_h3: "고객 정보 보호 원칙",
+            rule1_b: "홈페이지에서 개인정보를 받지 않습니다",
+            rule1_s:
+              "회원가입, 로그인, 상담 신청서가 없고, 방문 분석이나 광고용 쿠키도 쓰지 않습니다.",
+            rule2_b: "필요한 정보만, 필요한 때에 받습니다",
+            rule2_s:
+              "첫 상담에는 회사 개요와 필요한 업무만 여쭙습니다. 주민등록번호, 계좌번호, 세무 서류는 이메일로 보내지 마세요.",
+            rule3_b: "세무 자료는 수임 후 정해진 방법으로만 주고받습니다",
+            rule3_s:
+              "업무를 맡은 뒤 암호를 건 파일 등 별도로 안내드리는 방법으로 전달받습니다.",
+            rule4_b: "법정 보존기간이 지나면 파기합니다",
+            rule4_s:
+              "세법에 따른 보존기간이 지난 자료는 복구할 수 없는 방법으로 지웁니다.",
+            ft_name: "정수회계사무소",
+            ft_ceo: "대표공인회계사 김정수",
+            ft_addr:
+              "경기도 고양시 일산동구 백마로 195 엠시티타워 섹션동 8005호",
+            ft_tel: "전화 031-911-9751 · 팩스 031-913-9751",
+            ft_pp: "개인정보 처리방침",
+            ft_copy: "© 2026 정수회계사무소",
+            mailto:
+              "mailto:cpa@js-accounting.co.kr?subject=%5B%EC%83%81%EB%8B%B4%20%EC%9A%94%EC%B2%AD%5D%20%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A0%95%EC%88%98%ED%9A%8C%EA%B3%84%EC%82%AC%EB%AC%B4%EC%86%8C%EC%97%90%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A1.%20%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A2.%20%EC%97%85%EC%A2%85%EA%B3%BC%20%EA%B7%9C%EB%AA%A8%28%EB%A7%A4%EC%B6%9C%2C%20%EC%9E%84%EC%A7%81%EC%9B%90%20%EC%88%98%20%EB%93%B1%20%EB%8C%80%EB%9E%B5%29%3A%0A3.%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%97%85%EB%AC%B4%28%EB%B2%95%EC%9D%B8%EC%84%B8%2C%20%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%C2%B7%EA%B5%AD%EC%A0%9C%EC%A1%B0%EC%84%B8%2C%20%EC%84%B8%EB%AC%B4%EC%A1%B0%EC%82%AC%2C%20%ED%9A%8C%EA%B3%84%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EB%93%B1%29%3A%0A4.%20%ED%9A%8C%EC%8B%A0%EB%B0%9B%EC%9D%84%20%EC%97%B0%EB%9D%BD%EC%B2%98%EC%99%80%20%ED%8E%B8%ED%95%9C%20%EC%8B%9C%EA%B0%84%3A%0A%0A%E2%80%BB%20%EC%A3%BC%EB%AF%BC%EB%93%B1%EB%A1%9D%EB%B2%88%ED%98%B8%2C%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%2C%20%EC%84%B8%EB%AC%B4%20%EC%84%9C%EB%A5%98%EB%8A%94%20%EC%9D%B4%20%EB%A9%94%EC%9D%BC%EC%97%90%20%EB%84%A3%EC%A7%80%20%EB%A7%90%EC%95%84%20%EC%A3%BC%EC%84%B8%EC%9A%94.",
+          },
+          en: {
+            title: "JS CPA Firm · Tax & Accounting Advisory",
+            meta_desc:
+              "JS CPA Firm provides hands-on corporate tax, VAT, international tax, tax audit defense, and accounting outsourcing led by a CPA with 15+ years at EY and KPMG Tax.",
+            toggle_label: "KO",
+            toggle_aria: "한국어로 전환",
+            brand_aria: "JS CPA Firm Home",
+            logo_alt: "JS CPA FIRM Logo",
+            brand_name: "JS CPA Firm",
+            nav_aria: "Primary Navigation",
+            nav_about: "About",
+            nav_services: "Services",
+            nav_ceo: "Managing CPA",
+            nav_history: "History",
+            nav_clients: "Clients",
+            nav_video: "Videos",
+            nav_links: "Tax & Accounting Links",
+            nav_contact: "Contact",
+            hero_aria: "Introduction",
+            hero_h1: "JS CPA Firm",
+            hero_sub: "Tax & Accounting Advisory Practice",
+            hero_say:
+              "Every engagement is led directly by our Managing CPA with 15 years at EY and KPMG Tax and over 20 years of advisory experience.",
+            cta_contact: "Request Consultation",
+            cta_services: "Explore Services",
+            building_alt: "Corner of a building illuminated at night",
+            stats_aria: "JS CPA Firm at a Glance",
+            stat1_v: "2016",
+            stat1_l: "Established",
+            stat1_d:
+              "Focused on delivering dedicated service to foreign-invested and select clients.",
+            stat2_v: "15 Yrs",
+            stat2_l: "EY & KPMG Tax Experience",
+            stat2_d:
+              "Built on senior tax practice experience at global accounting firms.",
+            stat3_v: "20+ Yrs",
+            stat3_l: "Tax & Accounting Advisory",
+            stat3_d:
+              "Backed by long-standing experience across diverse industries.",
+            stat4_v: "100%",
+            stat4_l: "Partner-Led Execution",
+            stat4_d:
+              "All advice is delivered or directly reviewed by the Managing CPA.",
+            about_h2: "Partnering with Clients Who Share Our Values",
+            about_p1: "Wishing your organization continued prosperity.",
+            about_p2:
+              "JS CPA Firm was established in 2016 to provide specialized tax and accounting services to clients who share our values. Drawing on 15 years of experience in the tax practices of EY and KPMG, we have delivered in-depth tax and accounting counsel since our founding.",
+            about_p3:
+              "Rather than maximizing client volume, we apply Client Acceptance and Engagement Acceptance reviews so we serve clients aligned with our principles. Every advisory deliverable is provided directly by a CPA with over 20 years of experience—a commitment we uphold without exception.",
+            about_sign: "Managing CPA, JS CPA Firm <b>Jungsoo Kim</b>",
+            steps_h3: "Engagement Acceptance Process",
+            step1_t: "Client Acceptance",
+            step1_d:
+              "We review fit, integrity, and independence before sending a proposal.",
+            step2_t: "Engagement Acceptance",
+            step2_d:
+              "Each engagement is scoped individually and approved on a matter-by-matter basis.",
+            step3_t: "Direct Partner Execution",
+            step3_d:
+              "Accepted work is not delegated to junior staff; our Managing CPA executes it directly.",
+            svc_h2: "Services",
+            svc_lead:
+              "Supporting Korean entities from establishment through ongoing tax and accounting operations.",
+            svc1_t: "Corporate Tax Filing & Advisory",
+            svc1_d:
+              "Year-end closing, corporate income tax returns, and tax treatment advisory.",
+            svc2_t: "VAT & International Tax",
+            svc2_d:
+              "VAT filings for foreign-invested companies, cross-border transactions, withholding tax, and tax treaty application.",
+            svc3_t: "Tax Audit Representation",
+            svc3_d:
+              "Representing taxpayers before the National Tax Service across audit preparation, response, and post-audit follow-up.",
+            svc4_t: "Accounting Outsourcing",
+            svc4_d:
+              "Private Accounting Service covering audit readiness, bookkeeping, and financial statement preparation.",
+            svc5_t: "Treasury & Payment Administration",
+            svc5_d:
+              "Acting as an outsourced treasury function for cash management and payment execution upon request.",
+            svc6_t: "Nonprofits & Academic Societies",
+            svc6_d:
+              "Tax and accounting advisory for foundations, medical societies, and international academic congresses.",
+            ceo_alt: "Managing CPA Jungsoo Kim",
+            ceo_name: "Jungsoo Kim",
+            ceo_role: "Managing CPA, JS CPA Firm",
+            cred_cpa_k: "CPA (Korea)",
+            cred_cpa_v: "Reg. No. 7901",
+            cred_cta_k: "Licensed Tax Accountant",
+            cred_cta_v: "Reg. No. 16390",
+            ceo_h2: "Managing CPA",
+            ceo_lead:
+              "Former Tax Director at a global accounting firm, serving as statutory auditor and independent director for listed companies.",
+            tl1_y: "2016 – Present",
+            tl1_w: "Managing CPA, JS CPA Firm",
+            tl2_y: "2023 – Present",
+            tl2_w:
+              "Independent Director, Goodpeople Co., Ltd. <small>KOSDAQ-listed</small>",
+            tl3_y: "2021 – 2024",
+            tl3_w:
+              "Statutory Auditor, Shinil Electronics Co., Ltd. <small>KOSPI-listed</small>",
+            tl4_y: "2018 – 2021",
+            tl4_w:
+              "Non-Standing Auditor, Korea Public Finance Information Service",
+            tl5_y: "2006 – 2016",
+            tl5_w: "Tax Director, EY Han Young",
+            tl6_y: "2002 – 2006",
+            tl6_w: "KPMG Saebit Accounting Corp.",
+            ceo_note: "Contributing Tax Columnist, Financial News",
+            his_h2: "Key Milestones",
+            his_lead:
+              "Selected engagements since founding and audit appointments of the Managing CPA. Clients are identified by industry and scale.",
+            yr1_y: "2016",
+            yr1_1: "Established JS CPA Firm <small>January</small>",
+            yr1_2:
+              "Korean subsidiary of a global e-commerce company <small>Tax advisory</small>",
+            yr1_3:
+              "Tax advisory for a global accounting firm <small>Ongoing</small>",
+            yr2_y: "2017 – 2018",
+            yr2_1:
+              "Korean subsidiary of a multinational auto parts maker <small>Accounting advisory</small>",
+            yr2_2:
+              "Tax audit representation <small>Global accounting firm</small>",
+            yr2_3:
+              "Tax advisory for a KRW trillion-scale manufacturing group <small>Ongoing</small>",
+            yr2_4:
+              "Appointed Non-Standing Auditor, Korea Public Finance Information Service <small>Individual appointment</small>",
+            yr3_y: "2019 – 2020",
+            yr3_1:
+              "Accounting outsourcing for Korean companies <small>Private Accounting Service engagements</small>",
+            yr3_2:
+              "Asia-Pacific international medical congress <small>Accounting & tax advisory engagements</small>",
+            yr4_y: "2021 – Present",
+            yr4_1:
+              "Appointed Statutory Auditor, Shinil Electronics Co., Ltd. <small>Individual appointment</small>",
+            yr4_2:
+              "Asia-Pacific international medical society <small>Accounting & tax advisory</small>",
+            yr4_3: "Tax advisory engagement for a KOSDAQ-listed company",
+            yr4_4:
+              "Over 1,000 apartment HOA entities in Busan & Gyeongnam <small>Tax service agreements</small>",
+            cl_h2: "Clients We Serve",
+            cl_lead:
+              "Working with subsidiaries of multinational enterprises, professional institutions, and nonprofit organizations.",
+            cl1_big: "4",
+            cl1_t: "Korean Subsidiaries of MNCs",
+            cl1_1: "E-Commerce",
+            cl1_2: "Automotive Parts",
+            cl1_3: "Semiconductor Equipment",
+            cl2_big: "4 Sectors",
+            cl2_t: "Professional & Institutional",
+            cl2_1: "Global Accounting Firm",
+            cl2_2: "KOSDAQ-Listed Company",
+            cl2_3: "KRW Trillion-Scale Manufacturing Group",
+            cl2_4:
+              "Apartment HOAs <small>Busan & Gyeongnam, ~600,000 households</small>",
+            cl3_big: "8",
+            cl3_t: "Academic Societies & Foundations",
+            cl3_1:
+              "Asia-Pacific Medical Congress & Society <small>2 organizations</small>",
+            cl3_2: "Domestic Medical Societies <small>5 organizations</small>",
+            cl3_3: "Healthcare Foundation <small>1 organization</small>",
+            cl_fn:
+              "Client names are disclosed only with client consent. Specific case details are shared during consultation.",
+            vid_h2: "Tax Insights on Video",
+            vid_lead:
+              "Short video explanations covering practical questions frequently raised with our Managing CPA.",
+            vid_ch: "Visit YouTube Channel",
+            vid_em: "JS CPA Firm Tax Talk",
+            vid1_t: "Unlisted Share Valuation: Defensible Fair Value",
+            vid2_t: "Are Foreign Experts' Service Fees Taxed in Korea?",
+            vid2_d: "Free tax treaty lookup app available",
+            vid3_t: "Overview of Korean VAT",
+            vid3_d: "Supplies, taxpayers, and taxable periods",
+            vid_fn:
+              "Titles are illustrative summaries; clicking opens the JS CPA Firm YouTube channel.",
+            lk_h2: "Official Tax & Accounting Resources",
+            lk_lead:
+              "Public and regulatory portals for statutory texts, rulings, audit cases, and disclosures.",
+            lk_tax: "Taxation",
+            lk_t1_b: "Korea Law Translation / Info Center",
+            lk_t1_s:
+              "MOLEG · Statutes, enforcement decrees, court rulings, treaties",
+            lk_t2_b: "NTS Tax Law Information System",
+            lk_t2_s:
+              "National Tax Service · Tax code, rulings, tax tribunal/court cases, forms",
+            lk_t3_b: "Tax Tribunal",
+            lk_t3_s: "Tax appeal guidance and decision search",
+            lk_t4_b: "Hometax",
+            lk_t4_s:
+              "National tax filing/payment, e-tax invoices, certificates",
+            lk_t5_b: "WETAX",
+            lk_t5_s: "Local tax filing/payment and local income tax",
+            lk_t6_b: "National Tax Service (NTS)",
+            lk_t6_s: "Tax calendar, filing notices, and tax law updates",
+            lk_acc: "Accounting",
+            lk_a1_b: "KASB",
+            lk_a1_s:
+              "Korea Accounting Standards Board · K-IFRS, K-GAAP, interpretations",
+            lk_a2_b: "FSS",
+            lk_a2_s:
+              "Financial Supervisory Service · Accounting review/audit cases & supervision",
+            lk_a3_b: "DART",
+            lk_a3_s:
+              "Electronic Disclosure System · Audit reports, annual filings, financial statements",
+            lk_a4_b: "KICPA",
+            lk_a4_s:
+              "Korean Institute of CPAs · Auditing standards & practice resources",
+            lk_fn:
+              "Each portal is operated by its respective institution; please consult us regarding specific matters.",
+            ct_h2: "Get in Touch Anytime",
+            ct_lead:
+              "We discuss your requirements thoroughly before starting and provide a proposal with a clearly defined scope.",
+            ct_tel_k: "Tel",
+            ct_fax_k: "Fax",
+            ct_mail_k: "Email",
+            ct_addr_k: "Office",
+            ct_addr_v:
+              "#8005, Section Bldg., MCity Tower, 195 Baekma-ro,<br />Ilsandong-gu, Goyang-si, Gyeonggi-do, Korea",
+            ct_map: "View on Naver Map",
+            req_h3: "How to Request a Consultation",
+            req_p:
+              "This website does not collect names or contact details through forms. Please reach out directly by phone or email.",
+            way_tel: "Phone",
+            way_mail: "Email Inquiry",
+            tpl_1:
+              "Clicking the email button opens a pre-formatted message with these items:",
+            tpl_2:
+              "Company/organization name, industry & approximate scale, scope needed, and reply contact",
+            priv_h3: "Client Data Protection Principles",
+            rule1_b: "No personal data collected on this website",
+            rule1_s:
+              "There is no sign-up, login, or web inquiry form, and we do not use analytics or advertising cookies.",
+            rule2_b: "Only necessary information, only when needed",
+            rule2_s:
+              "For initial inquiries, we only ask for a brief overview and needed scope. Do not email resident registration numbers, bank account numbers, or tax documents.",
+            rule3_b:
+              "Tax records are exchanged only via agreed post-engagement channels",
+            rule3_s:
+              "Once engaged, we receive files through designated methods such as password-protected files.",
+            rule4_b: "Disposed of once statutory retention periods expire",
+            rule4_s:
+              "Records past statutory tax retention periods are irretrievably destroyed.",
+            ft_name: "JS CPA Firm",
+            ft_ceo: "Managing CPA Jungsoo Kim",
+            ft_addr:
+              "#8005, Section Bldg., MCity Tower, 195 Baekma-ro, Ilsandong-gu, Goyang-si, Gyeonggi-do",
+            ft_tel: "Tel +82-31-911-9751 (031-911-9751) · Fax 031-913-9751",
+            ft_pp: "Privacy Policy",
+            ft_copy: "© 2026 JS CPA Firm",
+            mailto:
+              "mailto:cpa@js-accounting.co.kr?subject=%5BConsultation%20Inquiry%5D%20Company%20%2F%20Organization%20Name&body=Hello%2C%20I%20would%20like%20to%20request%20a%20consultation%20with%20JS%20CPA%20Firm.%0A%0A1.%20Company%20%2F%20Organization%20Name%3A%0A2.%20Industry%20and%20Approximate%20Scale%20%28revenue%2C%20headcount%2C%20etc.%29%3A%0A3.%20Services%20Needed%20%28Corporate%20Tax%2C%20VAT%20%26%20International%20Tax%2C%20Tax%20Audit%2C%20Accounting%20Outsourcing%2C%20etc.%29%3A%0A4.%20Preferred%20Contact%20Details%20and%20Time%20for%20Reply%3A%0A%0A%2A%20Please%20do%20not%20include%20RRNs%2C%20bank%20account%20numbers%2C%20or%20tax%20documents%20in%20this%20email.",
+          },
+        };
+
+        const STORAGE_KEY = "js_cpa_lang";
+
+        function detectInitialLang() {
+          const params = new URLSearchParams(location.search);
+          const qLang = (params.get("lang") || "").toLowerCase();
+          if (qLang === "en" || qLang === "ko") return qLang;
+
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === "en" || saved === "ko") return saved;
+          } catch (_) {}
+
+          const navLang = (navigator.language || "").toLowerCase();
+          return navLang.startsWith("ko") ? "ko" : "en";
+        }
+
+        function applyLang(lang) {
+          const dict = I18N[lang] || I18N.ko;
+          document.documentElement.lang = lang;
+          document.title = dict.title;
+
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) metaDesc.setAttribute("content", dict.meta_desc);
+
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.dataset.i18n;
+            if (dict[key] !== undefined) el.textContent = dict[key];
+          });
+
+          document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+            const key = el.dataset.i18nHtml;
+            if (dict[key] !== undefined) el.innerHTML = dict[key];
+          });
+
+          document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+            const key = el.dataset.i18nAlt;
+            if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+          });
+
+          document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+            const key = el.dataset.i18nAria;
+            if (dict[key] !== undefined)
+              el.setAttribute("aria-label", dict[key]);
+          });
+
+          const mailLink = document.getElementById("mailInquiryLink");
+          if (mailLink && dict.mailto) mailLink.href = dict.mailto;
+
+          const btn = document.getElementById("langToggle");
+          if (btn) {
+            btn.textContent = dict.toggle_label;
+            btn.setAttribute("aria-label", dict.toggle_aria);
+          }
+
+          try {
+            localStorage.setItem(STORAGE_KEY, lang);
+          } catch (_) {}
+        }
+
+        const toggleBtn = document.getElementById("langToggle");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const next = document.documentElement.lang === "en" ? "ko" : "en";
+            applyLang(next);
+          });
+        }
+
+        applyLang(detectInitialLang());
+
         for (const b of document.querySelectorAll("[data-share]")) {
           b.addEventListener("click", async () => {
             const url = b.dataset.share,
@@ -1694,6 +2302,7 @@
             const say = (t) => {
               if (st) st.textContent = t;
             };
+            const isEn = document.documentElement.lang === "en";
             try {
               if (navigator.share && matchMedia("(pointer:coarse)").matches) {
                 await navigator.share({ title, url });
@@ -1702,11 +2311,17 @@
               }
               await navigator.clipboard.writeText(url);
               say(
-                "링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 보내세요.",
+                isEn
+                  ? "Link copied to clipboard."
+                  : "링크를 복사했습니다. 카카오톡이나 문자에 붙여넣어 보내세요.",
               );
             } catch (e) {
               if (e && e.name === "AbortError") return;
-              say("복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.");
+              say(
+                isEn
+                  ? "Clipboard access is blocked. Please copy the URL above manually."
+                  : "복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.",
+              );
             }
           });
         }

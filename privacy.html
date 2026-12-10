@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -45,6 +45,7 @@
         color: var(--ink);
         font:
           16px/1.75 "Noto Sans KR",
+          "Noto Sans",
           system-ui,
           sans-serif;
         overflow-x: clip;
@@ -72,11 +73,39 @@
         font-size: 17px;
         font-weight: 800;
       }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
       .bar a {
         color: #fff;
         text-decoration: none;
         font-size: 15px;
-        padding: 10px 0;
+        padding: 8px 0;
+      }
+      .bar a:hover,
+      .bar a:focus-visible {
+        color: var(--gold);
+      }
+      .lang-btn {
+        background: transparent;
+        color: #fff;
+        border: 1px solid #ffffff48;
+        border-radius: 6px;
+        padding: 7px 11px;
+        font:
+          700 13px/1 "Noto Sans",
+          "Noto Sans KR",
+          sans-serif;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .lang-btn:hover,
+      .lang-btn:focus-visible {
+        border-color: var(--gold);
+        color: var(--gold);
+        outline: none;
       }
       main {
         max-width: 880px;
@@ -189,138 +218,163 @@
   <body>
     <header>
       <div class="bar">
-        <b>정수회계사무소</b><a href="index.html">← 홈페이지로</a>
+        <b data-i18n="firm_name">정수회계사무소</b>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="lang-btn"
+            id="langToggle"
+            aria-label="Switch language to English"
+          >
+            EN
+          </button>
+          <a id="homeLink" href="index.html" data-i18n="back_home"
+            >← 홈페이지로</a
+          >
+        </div>
       </div>
     </header>
     <main>
-      <h1>개인정보 처리방침</h1>
-      <p class="intro">
+      <h1 data-i18n="h1">개인정보 처리방침</h1>
+      <p class="intro" data-i18n="intro">
         정수회계사무소(이하 "사무소")는 「개인정보 보호법」 제30조에 따라
         정보주체의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여
         다음과 같이 개인정보 처리방침을 수립·공개합니다.
       </p>
 
       <div class="draft">
-        <b>초안입니다. 게시 전에 아래 사항을 확인해 주세요.</b>
+        <b data-i18n="draft_b"
+          >초안입니다. 게시 전에 아래 사항을 확인해 주세요.</b
+        >
         <ol>
-          <li>
+          <li data-i18n="draft_1">
             사무소가 쓰는 세무·회계 프로그램, 클라우드, 이메일 서비스 가운데
             고객 정보를 저장하는 곳이 있으면 제6조에 수탁자로 적어야 합니다.
             해외 서비스라면 국외 이전 사항도 함께 적어야 합니다.
           </li>
-          <li>
+          <li data-i18n="draft_2">
             상담 문의 메일의 보관 기간(제3조, 초안은 1년)과 개인정보
             보호책임자(제10조)를 확정해 주세요.
           </li>
-          <li>게시일을 시행일로 적어 주세요.</li>
+          <li data-i18n="draft_3">게시일을 시행일로 적어 주세요.</li>
         </ol>
       </div>
 
-      <div class="sum" aria-label="요약">
+      <div class="sum" data-i18n-aria="sum_aria" aria-label="요약">
         <div>
-          <b>홈페이지</b
-          ><span>개인정보를 입력받지 않고 쿠키를 쓰지 않습니다.</span>
+          <b data-i18n="sum1_b">홈페이지</b
+          ><span data-i18n="sum1_s"
+            >개인정보를 입력받지 않고 쿠키를 쓰지 않습니다.</span
+          >
         </div>
         <div>
-          <b>상담</b
-          ><span>전화·이메일로 주신 연락처와 문의 내용만 회신에 씁니다.</span>
+          <b data-i18n="sum2_b">상담</b
+          ><span data-i18n="sum2_s"
+            >전화·이메일로 주신 연락처와 문의 내용만 회신에 씁니다.</span
+          >
         </div>
         <div>
-          <b>업무 수행</b
-          ><span
+          <b data-i18n="sum3_b">업무 수행</b
+          ><span data-i18n="sum3_s"
             >세무·회계 업무에 필요한 범위에서만 처리하고 법정 기간 후
             파기합니다.</span
           >
         </div>
       </div>
 
-      <h2>제1조 개인정보의 처리 목적</h2>
-      <p>
+      <h2 data-i18n="art1_h2">제1조 개인정보의 처리 목적</h2>
+      <p data-i18n="art1_p">
         사무소는 다음 목적을 위해서만 개인정보를 처리하며, 목적이 바뀌면
         「개인정보 보호법」 제18조에 따라 필요한 조치를 합니다.
       </p>
       <ol>
-        <li>
+        <li data-i18n="art1_1">
           상담 문의 회신: 전화·이메일로 받은 문의에 대한 답변과 제안서 제공
         </li>
-        <li>
+        <li data-i18n="art1_2">
           세무·회계 용역 수행: 기장, 결산, 법인세·부가가치세 등 신고, 세무조사
           대리, 회계 아웃소싱, 자금 관리 및 지급 대행, 자문
         </li>
-        <li>법령상 의무 이행: 세법에 따른 신고와 장부·증거서류 보존 등</li>
+        <li data-i18n="art1_3">
+          법령상 의무 이행: 세법에 따른 신고와 장부·증거서류 보존 등
+        </li>
       </ol>
 
-      <h2>제2조 처리하는 개인정보 항목</h2>
+      <h2 data-i18n="art2_h2">제2조 처리하는 개인정보 항목</h2>
       <div class="scroll">
         <table>
           <thead>
             <tr>
-              <th>구분</th>
-              <th>항목</th>
-              <th>수집 방법</th>
+              <th data-i18n="t2_th1">구분</th>
+              <th data-i18n="t2_th2">항목</th>
+              <th data-i18n="t2_th3">수집 방법</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>상담 문의</td>
-              <td>
+              <td data-i18n="t2_r1_c1">상담 문의</td>
+              <td data-i18n="t2_r1_c2">
                 이름, 회사·기관명, 연락처(전화번호 또는 이메일), 문의 내용
               </td>
-              <td>정보주체가 보낸 이메일 또는 전화</td>
+              <td data-i18n="t2_r1_c3">정보주체가 보낸 이메일 또는 전화</td>
             </tr>
             <tr>
-              <td>용역 계약</td>
-              <td>대표자와 담당자의 이름, 직위, 연락처</td>
-              <td>계약 체결 시 고객사 제공</td>
+              <td data-i18n="t2_r2_c1">용역 계약</td>
+              <td data-i18n="t2_r2_c2">대표자와 담당자의 이름, 직위, 연락처</td>
+              <td data-i18n="t2_r2_c3">계약 체결 시 고객사 제공</td>
             </tr>
             <tr>
-              <td>용역 수행</td>
-              <td>
+              <td data-i18n="t2_r3_c1">용역 수행</td>
+              <td data-i18n="t2_r3_c2">
                 세무 신고와 회계 처리에 필요한 임직원, 주주, 거래처 정보 등.
                 주민등록번호 등 고유식별정보는 법령에 근거가 있는 경우에만
                 처리합니다.
               </td>
-              <td>수임 후 고객사가 정해진 방법으로 전달</td>
+              <td data-i18n="t2_r3_c3">
+                수임 후 고객사가 정해진 방법으로 전달
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>
+      <p data-i18n="art2_p">
         홈페이지는 회원가입, 로그인, 상담 신청서가 없으며 방문자의 개인정보를
         입력받지 않습니다.
       </p>
 
-      <h2>제3조 개인정보의 처리 및 보유 기간</h2>
+      <h2 data-i18n="art3_h2">제3조 개인정보의 처리 및 보유 기간</h2>
       <ul>
-        <li>
+        <li data-i18n="art3_1">
           상담 문의: 상담 종료 후 1년. 계약으로 이어지면 아래 용역 기준을
           따릅니다.
         </li>
-        <li>
+        <li data-i18n="art3_2">
           용역 계약과 수행 자료: 계약 종료 시까지. 다만 세법에 따라 보존해야
           하는 장부와 증거서류는 「국세기본법」 제85조의3에 따라 해당 국세의
           법정신고기한이 지난 날부터 5년(역외거래는 7년) 동안 보존합니다.
         </li>
-        <li>다른 법령이 더 긴 보존을 정한 경우에는 그 기간을 따릅니다.</li>
+        <li data-i18n="art3_3">
+          다른 법령이 더 긴 보존을 정한 경우에는 그 기간을 따릅니다.
+        </li>
       </ul>
 
-      <h2>제4조 개인정보의 파기 절차 및 방법</h2>
-      <p>
+      <h2 data-i18n="art4_h2">제4조 개인정보의 파기 절차 및 방법</h2>
+      <p data-i18n="art4_p">
         보유 기간이 지나거나 처리 목적을 이루면 지체 없이 파기합니다. 전자
         파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄하거나
         소각합니다. 법령에 따라 계속 보존해야 하는 정보는 다른 정보와 분리하여
         보관합니다.
       </p>
 
-      <h2>제5조 개인정보의 제3자 제공</h2>
-      <p>
+      <h2 data-i18n="art5_h2">제5조 개인정보의 제3자 제공</h2>
+      <p data-i18n="art5_p">
         사무소는 정보주체의 동의가 있거나 법률에 특별한 규정이 있는 경우(예:
         세법에 따른 과세관청 신고·제출) 외에는 개인정보를 제3자에게 제공하지
         않습니다.
       </p>
 
-      <h2>제6조 개인정보 처리의 위탁과 국외 이전</h2>
-      <p>
+      <h2 data-i18n="art6_h2">제6조 개인정보 처리의 위탁과 국외 이전</h2>
+      <p data-i18n="art6_p">
         사무소가 개인정보 처리 업무를 외부에 맡기는 경우, 수탁자와 위탁 업무의
         내용을 이 방침에 공개하고 「개인정보 보호법」 제26조에 따라
         관리·감독합니다. 개인정보를 국외로 이전하는 경우에는 같은 법 제28조의8에
@@ -328,75 +382,359 @@
         공개합니다.
       </p>
 
-      <h2>제7조 정보주체의 권리·의무와 행사 방법</h2>
-      <p>
+      <h2 data-i18n="art7_h2">제7조 정보주체의 권리·의무와 행사 방법</h2>
+      <p data-i18n="art7_p">
         정보주체는 언제든지 개인정보의 열람, 정정·삭제, 처리정지와 동의 철회를
         요구할 수 있습니다. 아래 제10조의 연락처로 서면, 전화, 이메일로
         요청하시면 지체 없이 조치합니다. 다만 법령에서 보존을 정한 정보는 삭제를
         요구할 수 없습니다.
       </p>
 
-      <h2>제8조 개인정보의 안전성 확보 조치</h2>
+      <h2 data-i18n="art8_h2">제8조 개인정보의 안전성 확보 조치</h2>
       <ul>
-        <li>관리적 조치: 내부 관리계획 수립, 업무 담당자 최소화와 정기 교육</li>
-        <li>
+        <li data-i18n="art8_1">
+          관리적 조치: 내부 관리계획 수립, 업무 담당자 최소화와 정기 교육
+        </li>
+        <li data-i18n="art8_2">
           기술적 조치: 접근 권한 관리, 비밀번호와 파일 암호화, 보안 프로그램
           설치와 갱신, 접속 기록 보관
         </li>
-        <li>물리적 조치: 서류 보관함 잠금, 사무실 출입 통제</li>
+        <li data-i18n="art8_3">
+          물리적 조치: 서류 보관함 잠금, 사무실 출입 통제
+        </li>
       </ul>
 
-      <h2>제9조 개인정보 자동 수집 장치의 설치·운영과 거부</h2>
-      <p>
+      <h2 data-i18n="art9_h2">
+        제9조 개인정보 자동 수집 장치의 설치·운영과 거부
+      </h2>
+      <p data-i18n="art9_p">
         사무소 홈페이지는 쿠키 등 이용자 정보를 자동으로 수집하는 장치를
-        설치·운영하지 않습니다. 무료 세무 프로그램은 이용자가 입력한 값을 다음
-        방문 때 다시 보여 주기 위해 이용자 브라우저의 저장소(localStorage)에만
+        설치·운영하지 않습니다. 언어 설정이나 무료 세무 프로그램의 입력값을 다음
+        방문 때 유지하기 위해 이용자 브라우저의 저장소(localStorage)에만
         보관하며, 이 값은 사무소로 전송되지 않습니다. 브라우저 설정에서 사이트
         데이터를 삭제하면 지워집니다. 홈페이지 안의 유튜브, 네이버 지도 등 외부
         사이트 링크를 누르면 해당 사이트의 방침이 적용됩니다.
       </p>
 
-      <h2>제10조 개인정보 보호책임자</h2>
+      <h2 data-i18n="art10_h2">제10조 개인정보 보호책임자</h2>
       <div class="scroll">
         <table>
           <thead>
             <tr>
-              <th>구분</th>
-              <th>성명·직위</th>
-              <th>연락처</th>
+              <th data-i18n="t10_th1">구분</th>
+              <th data-i18n="t10_th2">성명·직위</th>
+              <th data-i18n="t10_th3">연락처</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>개인정보 보호책임자</td>
-              <td>김정수 대표공인회계사</td>
+              <td data-i18n="t10_r1_c1">개인정보 보호책임자</td>
+              <td data-i18n="t10_r1_c2">김정수 대표공인회계사</td>
               <td>031-911-9751 · cpa@js-accounting.co.kr</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>제11조 권익침해 구제 방법</h2>
-      <p>
+      <h2 data-i18n="art11_h2">제11조 권익침해 구제 방법</h2>
+      <p data-i18n="art11_p">
         개인정보 침해에 대한 신고나 상담이 필요하시면 아래 기관에 문의하실 수
         있습니다.
       </p>
       <ul>
-        <li>개인정보 침해신고센터: (국번 없이) 118, privacy.kisa.or.kr</li>
-        <li>개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr</li>
-        <li>대검찰청: (국번 없이) 1301, www.spo.go.kr</li>
-        <li>경찰청: (국번 없이) 182, ecrm.police.go.kr</li>
+        <li data-i18n="art11_1">
+          개인정보 침해신고센터: (국번 없이) 118, privacy.kisa.or.kr
+        </li>
+        <li data-i18n="art11_2">
+          개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr
+        </li>
+        <li data-i18n="art11_3">대검찰청: (국번 없이) 1301, www.spo.go.kr</li>
+        <li data-i18n="art11_4">경찰청: (국번 없이) 182, ecrm.police.go.kr</li>
       </ul>
 
-      <h2>제12조 개인정보 처리방침의 변경</h2>
-      <p>
+      <h2 data-i18n="art12_h2">제12조 개인정보 처리방침의 변경</h2>
+      <p data-i18n="art12_p">
         이 방침을 바꾸는 경우 시행 전에 홈페이지에 변경 내용과 시행일을 알리고,
         이전 방침도 계속 확인할 수 있게 합니다.
       </p>
-      <p class="meta">
+      <p class="meta" data-i18n="meta">
         시행일: 게시일에 확정 · 정수회계사무소 · 경기도 고양시 일산동구 백마로
         195 엠시티타워 섹션동 8005호
       </p>
     </main>
+
+    <script>
+      {
+        const I18N = {
+          ko: {
+            title: "개인정보 처리방침 · 정수회계사무소",
+            toggle_label: "EN",
+            toggle_aria: "Switch language to English",
+            firm_name: "정수회계사무소",
+            back_home: "← 홈페이지로",
+            home_href: "index.html",
+            h1: "개인정보 처리방침",
+            intro:
+              '정수회계사무소(이하 "사무소")는 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보 처리방침을 수립·공개합니다.',
+            draft_b: "초안입니다. 게시 전에 아래 사항을 확인해 주세요.",
+            draft_1:
+              "사무소가 쓰는 세무·회계 프로그램, 클라우드, 이메일 서비스 가운데 고객 정보를 저장하는 곳이 있으면 제6조에 수탁자로 적어야 합니다. 해외 서비스라면 국외 이전 사항도 함께 적어야 합니다.",
+            draft_2:
+              "상담 문의 메일의 보관 기간(제3조, 초안은 1년)과 개인정보 보호책임자(제10조)를 확정해 주세요.",
+            draft_3: "게시일을 시행일로 적어 주세요.",
+            sum_aria: "요약",
+            sum1_b: "홈페이지",
+            sum1_s: "개인정보를 입력받지 않고 쿠키를 쓰지 않습니다.",
+            sum2_b: "상담",
+            sum2_s: "전화·이메일로 주신 연락처와 문의 내용만 회신에 씁니다.",
+            sum3_b: "업무 수행",
+            sum3_s:
+              "세무·회계 업무에 필요한 범위에서만 처리하고 법정 기간 후 파기합니다.",
+            art1_h2: "제1조 개인정보의 처리 목적",
+            art1_p:
+              "사무소는 다음 목적을 위해서만 개인정보를 처리하며, 목적이 바뀌면 「개인정보 보호법」 제18조에 따라 필요한 조치를 합니다.",
+            art1_1:
+              "상담 문의 회신: 전화·이메일로 받은 문의에 대한 답변과 제안서 제공",
+            art1_2:
+              "세무·회계 용역 수행: 기장, 결산, 법인세·부가가치세 등 신고, 세무조사 대리, 회계 아웃소싱, 자금 관리 및 지급 대행, 자문",
+            art1_3:
+              "법령상 의무 이행: 세법에 따른 신고와 장부·증거서류 보존 등",
+            art2_h2: "제2조 처리하는 개인정보 항목",
+            t2_th1: "구분",
+            t2_th2: "항목",
+            t2_th3: "수집 방법",
+            t2_r1_c1: "상담 문의",
+            t2_r1_c2:
+              "이름, 회사·기관명, 연락처(전화번호 또는 이메일), 문의 내용",
+            t2_r1_c3: "정보주체가 보낸 이메일 또는 전화",
+            t2_r2_c1: "용역 계약",
+            t2_r2_c2: "대표자와 담당자의 이름, 직위, 연락처",
+            t2_r2_c3: "계약 체결 시 고객사 제공",
+            t2_r3_c1: "용역 수행",
+            t2_r3_c2:
+              "세무 신고와 회계 처리에 필요한 임직원, 주주, 거래처 정보 등. 주민등록번호 등 고유식별정보는 법령에 근거가 있는 경우에만 처리합니다.",
+            t2_r3_c3: "수임 후 고객사가 정해진 방법으로 전달",
+            art2_p:
+              "홈페이지는 회원가입, 로그인, 상담 신청서가 없으며 방문자의 개인정보를 입력받지 않습니다.",
+            art3_h2: "제3조 개인정보의 처리 및 보유 기간",
+            art3_1:
+              "상담 문의: 상담 종료 후 1년. 계약으로 이어지면 아래 용역 기준을 따릅니다.",
+            art3_2:
+              "용역 계약과 수행 자료: 계약 종료 시까지. 다만 세법에 따라 보존해야 하는 장부와 증거서류는 「국세기본법」 제85조의3에 따라 해당 국세의 법정신고기한이 지난 날부터 5년(역외거래는 7년) 동안 보존합니다.",
+            art3_3:
+              "다른 법령이 더 긴 보존을 정한 경우에는 그 기간을 따릅니다.",
+            art4_h2: "제4조 개인정보의 파기 절차 및 방법",
+            art4_p:
+              "보유 기간이 지나거나 처리 목적을 이루면 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄하거나 소각합니다. 법령에 따라 계속 보존해야 하는 정보는 다른 정보와 분리하여 보관합니다.",
+            art5_h2: "제5조 개인정보의 제3자 제공",
+            art5_p:
+              "사무소는 정보주체의 동의가 있거나 법률에 특별한 규정이 있는 경우(예: 세법에 따른 과세관청 신고·제출) 외에는 개인정보를 제3자에게 제공하지 않습니다.",
+            art6_h2: "제6조 개인정보 처리의 위탁과 국외 이전",
+            art6_p:
+              "사무소가 개인정보 처리 업무를 외부에 맡기는 경우, 수탁자와 위탁 업무의 내용을 이 방침에 공개하고 「개인정보 보호법」 제26조에 따라 관리·감독합니다. 개인정보를 국외로 이전하는 경우에는 같은 법 제28조의8에 따른 근거와 이전받는 자, 국가, 항목, 시기와 방법, 보유 기간을 이 방침에 공개합니다.",
+            art7_h2: "제7조 정보주체의 권리·의무와 행사 방법",
+            art7_p:
+              "정보주체는 언제든지 개인정보의 열람, 정정·삭제, 처리정지와 동의 철회를 요구할 수 있습니다. 아래 제10조의 연락처로 서면, 전화, 이메일로 요청하시면 지체 없이 조치합니다. 다만 법령에서 보존을 정한 정보는 삭제를 요구할 수 없습니다.",
+            art8_h2: "제8조 개인정보의 안전성 확보 조치",
+            art8_1:
+              "관리적 조치: 내부 관리계획 수립, 업무 담당자 최소화와 정기 교육",
+            art8_2:
+              "기술적 조치: 접근 권한 관리, 비밀번호와 파일 암호화, 보안 프로그램 설치와 갱신, 접속 기록 보관",
+            art8_3: "물리적 조치: 서류 보관함 잠금, 사무실 출입 통제",
+            art9_h2: "제9조 개인정보 자동 수집 장치의 설치·운영과 거부",
+            art9_p:
+              "사무소 홈페이지는 쿠키 등 이용자 정보를 자동으로 수집하는 장치를 설치·운영하지 않습니다. 언어 설정이나 무료 세무 프로그램의 입력값을 다음 방문 때 유지하기 위해 이용자 브라우저의 저장소(localStorage)에만 보관하며, 이 값은 사무소로 전송되지 않습니다. 브라우저 설정에서 사이트 데이터를 삭제하면 지워집니다. 홈페이지 안의 유튜브, 네이버 지도 등 외부 사이트 링크를 누르면 해당 사이트의 방침이 적용됩니다.",
+            art10_h2: "제10조 개인정보 보호책임자",
+            t10_th1: "구분",
+            t10_th2: "성명·직위",
+            t10_th3: "연락처",
+            t10_r1_c1: "개인정보 보호책임자",
+            t10_r1_c2: "김정수 대표공인회계사",
+            art11_h2: "제11조 권익침해 구제 방법",
+            art11_p:
+              "개인정보 침해에 대한 신고나 상담이 필요하시면 아래 기관에 문의하실 수 있습니다.",
+            art11_1:
+              "개인정보 침해신고센터: (국번 없이) 118, privacy.kisa.or.kr",
+            art11_2: "개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr",
+            art11_3: "대검찰청: (국번 없이) 1301, www.spo.go.kr",
+            art11_4: "경찰청: (국번 없이) 182, ecrm.police.go.kr",
+            art12_h2: "제12조 개인정보 처리방침의 변경",
+            art12_p:
+              "이 방침을 바꾸는 경우 시행 전에 홈페이지에 변경 내용과 시행일을 알리고, 이전 방침도 계속 확인할 수 있게 합니다.",
+            meta: "시행일: 게시일에 확정 · 정수회계사무소 · 경기도 고양시 일산동구 백마로 195 엠시티타워 섹션동 8005호",
+          },
+          en: {
+            title: "Privacy Policy · JS CPA Firm",
+            toggle_label: "KO",
+            toggle_aria: "한국어로 전환",
+            firm_name: "JS CPA Firm",
+            back_home: "← Back to Home",
+            home_href: "index.html?lang=en",
+            h1: "Privacy Policy",
+            intro:
+              'Pursuant to Article 30 of the Personal Information Protection Act (PIPA) of the Republic of Korea, JS CPA Firm (the "Firm") establishes and discloses this Privacy Policy to protect the personal data of data subjects and promptly handle related grievances.',
+            draft_b:
+              "Draft Notice — Please verify the following items before publication:",
+            draft_1:
+              "If any tax/accounting software, cloud storage, or email service used by the Firm stores client personal data, list the service provider as a processor in Article 6 (and include overseas transfer details if hosted outside Korea).",
+            draft_2:
+              "Confirm the retention period for consultation inquiry emails (Article 3, currently 1 year in draft) and the Personal Information Protection Officer (Article 10).",
+            draft_3:
+              "Enter the publication date as the effective date at the bottom.",
+            sum_aria: "Summary",
+            sum1_b: "Website",
+            sum1_s:
+              "No personal data is collected via web forms, and no tracking cookies are used.",
+            sum2_b: "Consultations",
+            sum2_s:
+              "Contact details and inquiry details shared by phone or email are used solely to reply.",
+            sum3_b: "Engagements",
+            sum3_s:
+              "Processed strictly within the scope of tax/accounting services and destroyed after statutory periods.",
+            art1_h2: "Article 1. Purpose of Processing Personal Information",
+            art1_p:
+              "The Firm processes personal information solely for the following purposes. If any purpose changes, the Firm will take necessary measures in accordance with Article 18 of PIPA.",
+            art1_1:
+              "Responding to Consultation Inquiries: Replying to phone or email inquiries and providing service proposals.",
+            art1_2:
+              "Performing Tax & Accounting Services: Bookkeeping, financial closing, corporate income tax and VAT filings, tax audit representation, accounting outsourcing, treasury and payment administration, and advisory services.",
+            art1_3:
+              "Fulfilling Legal Obligations: Statutory tax filings and retention of accounting books and supporting records under tax laws.",
+            art2_h2: "Article 2. Categories of Personal Information Processed",
+            t2_th1: "Category",
+            t2_th2: "Items Processed",
+            t2_th3: "Collection Method",
+            t2_r1_c1: "Consultation Inquiries",
+            t2_r1_c2:
+              "Name, company/organization name, contact details (phone number or email), and inquiry details",
+            t2_r1_c3: "Sent directly by the data subject via email or phone",
+            t2_r2_c1: "Service Contracts",
+            t2_r2_c2:
+              "Names, titles, and contact details of representatives and persons in charge",
+            t2_r2_c3: "Provided by the client upon entering into an engagement",
+            t2_r3_c1: "Engagement Execution",
+            t2_r3_c2:
+              "Information on officers/employees, shareholders, and counterparties required for tax filings and accounting. Unique identifiers such as Resident Registration Numbers are processed only where explicitly authorized by statute.",
+            t2_r3_c3:
+              "Transmitted by the client after engagement via designated secure channels",
+            art2_p:
+              "This website has no membership registration, login, or inquiry forms and does not collect personal information from visitors.",
+            art3_h2:
+              "Article 3. Processing and Retention Period of Personal Information",
+            art3_1:
+              "Consultation Inquiries: Retained for 1 year after the inquiry concludes. If an engagement is entered into, the engagement retention rules below apply.",
+            art3_2:
+              "Engagement Contracts & Working Records: Retained until the engagement ends. However, books and supporting records required under tax statutes are retained for 5 years (7 years for cross-border transactions) from the day following the statutory filing due date pursuant to Article 85-3 of the Framework Act on National Taxes.",
+            art3_3:
+              "Where other applicable laws mandate a longer retention period, such statutory period governs.",
+            art4_h2:
+              "Article 4. Procedures and Methods for Destruction of Personal Information",
+            art4_p:
+              "Personal information is destroyed without delay once the retention period expires or the processing purpose is achieved. Electronic files are permanently erased using irrecoverable technical methods, and paper documents are shredded or incinerated. Information that must continue to be retained under statute is stored separately from other records.",
+            art5_h2:
+              "Article 5. Provision of Personal Information to Third Parties",
+            art5_p:
+              "The Firm does not provide personal information to third parties except with the consent of the data subject or where specifically required by law (e.g., statutory tax filings and submissions to tax authorities).",
+            art6_h2:
+              "Article 6. Entrustment of Processing and Cross-Border Transfers",
+            art6_p:
+              "If the Firm entrusts personal information processing tasks to an external service provider, the processor and entrusted scope will be disclosed in this Policy and supervised in accordance with Article 26 of PIPA. If personal information is transferred overseas, the legal basis under Article 28-8 of PIPA, recipient, destination country, items transferred, timing and method, and retention period will be disclosed in this Policy.",
+            art7_h2:
+              "Article 7. Rights and Obligations of Data Subjects and How to Exercise Them",
+            art7_p:
+              "Data subjects may at any time request access to, correction or deletion of, suspension of processing of, or withdrawal of consent regarding their personal information. Requests may be submitted in writing, by phone, or by email using the contact details in Article 10 below, and the Firm will act without delay. However, deletion cannot be requested for records required to be retained by law.",
+            art8_h2:
+              "Article 8. Measures to Ensure Security of Personal Information",
+            art8_1:
+              "Administrative Measures: Establishing internal management plans, minimizing authorized personnel, and conducting regular training.",
+            art8_2:
+              "Technical Measures: Access permission controls, password and file encryption, installation and updates of security software, and retention of access logs.",
+            art8_3:
+              "Physical Measures: Locking document storage cabinets and controlling office access.",
+            art9_h2: "Article 9. Automatic Data Collection Tools and Opt-Out",
+            art9_p:
+              "The Firm's website does not install or operate cookies or other tools that automatically collect user information. Browser storage (localStorage) is used solely on the user's device to remember language preferences or inputs in free tax utilities across visits, and such data is never transmitted to the Firm. You can clear this data at any time by deleting site data in your browser settings. Clicking external links such as YouTube or Naver Map is governed by those third-party sites' privacy policies.",
+            art10_h2: "Article 10. Personal Information Protection Officer",
+            t10_th1: "Role",
+            t10_th2: "Name & Title",
+            t10_th3: "Contact",
+            t10_r1_c1: "Personal Information Protection Officer",
+            t10_r1_c2: "Jungsoo Kim, Managing CPA",
+            art11_h2:
+              "Article 11. Remedies for Infringement of Rights and Interests",
+            art11_p:
+              "If you need to report or seek counseling regarding a personal information infringement, you may contact the following institutions:",
+            art11_1:
+              "Personal Information Infringement Report Center (KISA): 118 (toll-free in Korea), privacy.kisa.or.kr",
+            art11_2:
+              "Personal Information Dispute Mediation Committee: 1833-6972, www.kopico.go.kr",
+            art11_3:
+              "Supreme Prosecutors' Office: 1301 (toll-free in Korea), www.spo.go.kr",
+            art11_4:
+              "Korean National Police Agency: 182 (toll-free in Korea), ecrm.police.go.kr",
+            art12_h2: "Article 12. Amendments to This Privacy Policy",
+            art12_p:
+              "Any amendments to this Policy will be announced on the website along with the changes and effective date prior to taking effect, and previous versions will remain accessible.",
+            meta: "Effective Date: To be confirmed upon publication · JS CPA Firm · #8005, Section Bldg., MCity Tower, 195 Baekma-ro, Ilsandong-gu, Goyang-si, Gyeonggi-do, Korea",
+          },
+        };
+
+        const STORAGE_KEY = "js_cpa_lang";
+
+        function detectInitialLang() {
+          const params = new URLSearchParams(location.search);
+          const qLang = (params.get("lang") || "").toLowerCase();
+          if (qLang === "en" || qLang === "ko") return qLang;
+
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === "en" || saved === "ko") return saved;
+          } catch (_) {}
+
+          const navLang = (navigator.language || "").toLowerCase();
+          return navLang.startsWith("ko") ? "ko" : "en";
+        }
+
+        function applyLang(lang) {
+          const dict = I18N[lang] || I18N.ko;
+          document.documentElement.lang = lang;
+          document.title = dict.title;
+
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.dataset.i18n;
+            if (dict[key] !== undefined) el.textContent = dict[key];
+          });
+
+          document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+            const key = el.dataset.i18nAria;
+            if (dict[key] !== undefined)
+              el.setAttribute("aria-label", dict[key]);
+          });
+
+          const homeLink = document.getElementById("homeLink");
+          if (homeLink && dict.home_href) homeLink.href = dict.home_href;
+
+          const btn = document.getElementById("langToggle");
+          if (btn) {
+            btn.textContent = dict.toggle_label;
+            btn.setAttribute("aria-label", dict.toggle_aria);
+          }
+
+          try {
+            localStorage.setItem(STORAGE_KEY, lang);
+          } catch (_) {}
+        }
+
+        const toggleBtn = document.getElementById("langToggle");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const next = document.documentElement.lang === "en" ? "ko" : "en";
+            applyLang(next);
+          });
+        }
+
+        applyLang(detectInitialLang());
+      }
+    </script>
   </body>
 </html>
